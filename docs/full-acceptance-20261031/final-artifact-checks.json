@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-01T04:54:12.414Z",
+  "downloadedAuditMatchesChain": true,
+  "downloadedReceiptMatchesChain": true,
+  "packageEntries": [
+    "assets/main-C8tkO5l_.js",
+    "assets/main-CpIFap8L.css",
+    "assets/recovery-service-DtPV5_vv.js",
+    "assets/recovery-VabLs4ss.js",
+    "index.html",
+    "recovery.html",
+    "contract.json",
+    "deployment.conflux.json"
+  ],
+  "packageBytes": 172958,
+  "packageSha256": "7157f07e12deff928ce74d04ba50883650479f548363b91d410c810397135a0c",
+  "artifactSha256": "992182c05a5e51d511417fd5299c337637eb70a9c942571634522203bf100732"
+}

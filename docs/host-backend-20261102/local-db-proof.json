@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-02T04:18:48.092Z",
+  "scope": "Independent demo database on administrator host",
+  "profile": {
+    "address": "0x2628c9909bbbab3a651ee4ccce046a65317b54b9",
+    "display_name": "主机数据库联调成功"
+  },
+  "sessionDigestsOnly": true
+}

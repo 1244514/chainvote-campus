@@ -1,0 +1,31 @@
+{
+  "chainId": 71,
+  "contract": "0x63bbf6167d3b72287f79d8072007f0545667336e",
+  "generatedAt": "2026-11-01T04:49:00.253Z",
+  "ok": true,
+  "errors": [],
+  "electionId": 1,
+  "snapshotBlock": 7,
+  "snapshotHash": "0xc6e22d4cdd304f1df7103d7edf9d4051b1bd777e89e4ad7577b018c5ba122a7e",
+  "chainTotal": 1,
+  "eventTotal": 1,
+  "uniqueVoters": 1,
+  "counts": [
+    0,
+    1
+  ],
+  "options": [
+    "同意",
+    "不同意"
+  ],
+  "logs": [
+    {
+      "voter": "0x43E1C96295F986aA825eA3b3862c82CbC082599B",
+      "optionId": 1,
+      "timestamp": 1793509078,
+      "transactionHash": "0x22ab93c97c1f6059d59f83637854dd8597c58cf83ed06a10d59a7eaf5b47a8d5",
+      "blockNumber": 6,
+      "logIndex": 0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-04T05:39:05.371Z",
+  "website": {
+    "httpStatus": 200
+  },
+  "api": {
+    "httpStatus": 503,
+    "body": "{\"error\":\"Administrator host is temporarily unavailable\"}"
+  }
+}

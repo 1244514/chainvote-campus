@@ -1,0 +1,29 @@
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 正式站忽略旧网络、合约、节点和后端配置，保留其他存储键 (0.7843ms)
+✔ 替换链接中的任一网络、合约或节点参数均不能切换正式系统 (0.2585ms)
+✔ 旧版正式分享链接仍兼容，新分享链接只含活动编号且不携带钱包地址 (0.3892ms)
+✔ 读取、签名与回执恢复策略拒绝非正式目标；相同字节码的新合约也不能接入 (0.5711ms)
+✔ 开发维护必须显式启用，测试配置和分享独立于正式站 (1.3675ms)
+✔ 访客和身份读取失败时不显示管理员/组织方/部署入口 (0.4593ms)
+✔ 管理员、组织方、普通账户菜单各自独立；管理员资格不等于投票资格 (0.2909ms)
+✔ 组织方撤销后保留原草稿入口，切换账户或锁定后旧身份不能复用 (0.2535ms)
+✔ 投票按钮按每场资格、时间、是否已投票和身份读取状态决定 (0.1628ms)
+✔ 资格管理只向原创建者显示，发布后任何身份都没有编辑入口 (0.1618ms)
+✔ 管理员表单与备用部署即使被直接渲染，也对非管理员返回空内容 (0.1733ms)
+✔ 真实EVM：授权、撤销、创建者保留、资格冻结及投票前权限复查 (1002.2248ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1402.0782

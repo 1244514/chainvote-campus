@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-04T05:40:22.089Z",
+  "phase": "after",
+  "publicUrl": "https://chainvote-host-api.1163557278.workers.dev",
+  "site": "https://chainvote-campus-2026.pages.dev",
+  "health": {
+    "ok": true,
+    "service": "chainvote-profile-api",
+    "storage": "sqlite",
+    "votingAuthority": "smart-contract",
+    "dataScope": "host"
+  },
+  "ok": true,
+  "wallet": "0x6AB85B9C3Fe07a50150c4851700d33f65044449a",
+  "profile": {
+    "address": "0x6ab85b9c3fe07a50150c4851700d33f65044449a",
+    "displayName": "固定入口重启持久化验收",
+    "updatedAt": 1793631238180
+  },
+  "anonymousDenied": true,
+  "untrustedOriginDenied": true,
+  "privateFilesDenied": true,
+  "replayDenied": true,
+  "accountIsolation": true,
+  "logoutRevoked": true,
+  "persistentAfterRestart": true,
+  "scope": "Public HTTPS from administrator computer through Cloudflare; no independent second-device test"
+}

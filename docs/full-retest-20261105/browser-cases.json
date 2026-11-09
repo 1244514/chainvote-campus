@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-05T05:50:47.613Z",
+  "count": 20,
+  "passed": 20,
+  "cases": [
+    {
+      "case": "Browser deployment sets administrator and role menus",
+      "ok": true
+    },
+    {
+      "case": "Administrator grants organizer through signed browser transaction",
+      "ok": true
+    },
+    {
+      "case": "Empty eligibility list blocks publication before signing",
+      "ok": true
+    },
+    {
+      "case": "Administrator cannot see another creator eligibility controls",
+      "ok": true
+    },
+    {
+      "case": "Cancel signature does not revoke organizer",
+      "ok": true
+    },
+    {
+      "case": "Revoked organizer cannot create but retains own draft access",
+      "ok": true
+    },
+    {
+      "case": "Duplicate voter normalized; add and remove eligibility; read back one eligible voter",
+      "ok": true
+    },
+    {
+      "case": "Publishing freezes eligibility and removes draft controls",
+      "ok": true
+    },
+    {
+      "case": "Eligible voter casts signed ballot; tally updates and repeat voting button disabled",
+      "ok": true
+    },
+    {
+      "case": "Personal vote retrieved from chain and receipt downloaded",
+      "ok": true
+    },
+    {
+      "case": "Browser audit after deadline matches vote and downloadable report",
+      "ok": true
+    },
+    {
+      "case": "Official deployment rejects visitor network/RPC/contract override",
+      "ok": true
+    },
+    {
+      "case": "Actual browser backup import across origins; wrong password denied, same address restored",
+      "ok": true
+    },
+    {
+      "case": "Backend outage is shown in browser and save button disabled",
+      "ok": true
+    },
+    {
+      "case": "Host restart and page reload retain saved profile after fresh wallet signature",
+      "ok": true
+    },
+    {
+      "case": "Duplicate backup import rejected without overwriting existing account",
+      "ok": true
+    },
+    {
+      "case": "Real FISCO browser connects on existing allowed origin and audits block 22",
+      "ok": true
+    },
+    {
+      "case": "Real FISCO deployment receipt recovery verifies and restores correct contract",
+      "ok": true
+    },
+    {
+      "case": "Official Conflux browser audit matches tally at block 267048273",
+      "ok": true
+    },
+    {
+      "case": "Logout, lock and restore original selected account",
+      "ok": true
+    }
+  ],
+  "scope": "Browser writes on isolated Ganache; official Conflux and FISCO read-only; real host profile database",
+  "originalSelectionRestored": true,
+  "lockedAtEnd": true
+}

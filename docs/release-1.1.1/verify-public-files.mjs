@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const origin='https://chainvote-campus-2026.pages.dev/';
+const dir='docs/release-1.1.1/';
+const entries=JSON.parse(fs.readFileSync('docs/full-acceptance-20261031/package-entries.json','utf8').replace(/^\uFEFF/,''));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const files=await Promise.all(entries.map(async entry=>{
+ const path=entry.FullName.replaceAll('\\','/');
+ const response=await fetch(new URL(path,origin),{signal:AbortSignal.timeout(30000),cache:'no-store'});
+ assert.equal(response.status,200,path+' HTTP status');
+ const online=Buffer.from(await response.arrayBuffer()),local=fs.readFileSync('dist/'+path);
+ assert.equal(sha(online),sha(local),path+' differs from accepted build');
+ return {path,httpStatus:response.status,bytes:online.length,sha256:sha(online),matchesLocal:true};
+}));
+const deployment=await(await fetch(new URL('deployment.conflux.json',origin),{signal:AbortSignal.timeout(30000)})).json();
+assert.equal(deployment.chainId,71);
+assert.equal(deployment.address.toLowerCase(),'0x32b252b0edbd4699375efb3e1075faea8aef2ead');
+const bundle=fs.readFileSync('dist/'+files.find(x=>/^assets\/main-.*\.js$/.test(x.path)).path,'utf8');
+const version=bundle.match(/const\s+([A-Za-z_$]\w*)="(\d+\.\d+\.\d+)",[A-Za-z_$]\w*=\{version:\1\}/)?.[2];
+assert.equal(version,'1.1.1');
+assert(bundle.includes('尚未创建或导入账户'));
+assert(bundle.includes('chainvote-broadcast-journal-v1'));
+const result={at:new Date().toISOString(),origin,version,ok:true,files,contract:deployment.address,chainId:deployment.chainId,packageSha256:sha(fs.readFileSync('releases/chainvote-pages-v1.1.1.zip'))};
+fs.writeFileSync(dir+'public-files-verified.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify({version,ok:true,matchedFiles:files.length,contract:deployment.address}));

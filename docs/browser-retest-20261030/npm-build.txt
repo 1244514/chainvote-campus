@@ -1,0 +1,21 @@
+
+> chainvote-campus@1.0.0 build
+> npm run compile && vite build
+
+
+> chainvote-campus@1.0.0 compile
+> node scripts/compile.mjs
+
+CampusVoting compiled: 0.8.30+commit.73712a01.Emscripten.clang bytecode 7906 bytes
+vite v6.4.1 building for production...
+transforming...
+✓ 160 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.60 kB │ gzip:  0.43 kB
+dist/recovery.html                  0.95 kB │ gzip:  0.69 kB
+dist/assets/main-CpIFap8L.css      16.17 kB │ gzip:  4.51 kB
+dist/assets/recovery-CAz8GnEf.js    1.20 kB │ gzip:  0.79 kB
+dist/assets/main-DBPZy5XO.js      135.99 kB │ gzip: 55.68 kB
+dist/assets/chain-D6kyNvWY.js     263.28 kB │ gzip: 99.56 kB
+✓ built in 844ms

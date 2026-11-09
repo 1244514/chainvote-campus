@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-01T08:26:23.1995225Z",
+  "version": "1.2.0",
+  "automationPassed": 73,
+  "automationFailed": 0,
+  "browserFinalCases": 17,
+  "browserFinalPassed": 17,
+  "publicWriteTransactions": 0,
+  "contractSourceChanged": false,
+  "published": true,
+  "packageHash": "CB305C5F0FDF803A1CBA9DF18FE2C716D2813FA1626DE9F3DD084D5B9444C6EB",
+  "publishedAt": "2026-11-01T08:31:29.869Z",
+  "deploymentId": "3799da17-acea-4a15-aaf9-4bb55f5e79c2"
+}

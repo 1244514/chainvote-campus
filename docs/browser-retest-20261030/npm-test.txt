@@ -1,0 +1,85 @@
+
+> chainvote-campus@1.0.0 test
+> node --test --test-concurrency=1 test/*.test.mjs
+
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ chain-71 signing path deploys and completes voting on an in-process EVM (1089.3263ms)
+✔ new installations use public testnet; saved FISCO settings remain intact (0.7275ms)
+✔ Conflux transactions use chain 71 and a quoted legacy testnet fee (0.6516ms)
+✔ Conflux calldata floor is applied before checking the maximum balance cost (0.4682ms)
+✔ mainnets and mismatched RPCs are rejected before estimating or sending (0.2826ms)
+✔ public testnet rejects missing gas pricing, value transfers and changed sender (1.5318ms)
+✔ browser wallet provides public-testnet funding without an extension (0.272ms)
+✔ Confura result-size rejection splits the log query without treating rate limits as range limits (1.0506ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 真实 EVM：部署字节码、管理员与部署区块可校验 (252.0179ms)
+✔ 组织方授权只允许管理员操作 (257.4998ms)
+✔ 未授权地址无法创建活动；已授权组织方可以创建 (380.8428ms)
+✔ 创建校验：时间、选项数量、重复选项与说明上限 (162.0998ms)
+✔ 资格名单去重与移除，不会错误累计人数 (479.4445ms)
+✔ 其他组织方和管理员不能篡改别人活动的名单 (368.5404ms)
+✔ 没有合资格投票者不能发布 (256.3709ms)
+✔ 草稿不能投票，开始时间过后也不能补发布 (328.8716ms)
+✔ 发布冻结资格；开始前拒绝投票；状态由链上时间决定 (479.4002ms)
+✔ 无资格、无效选项与重复投票由合约拒绝 (538.1991ms)
+✔ 多场投票互相隔离，同一地址可在不同场次各投一票 (997.9113ms)
+✔ 投票截止边界：等于 endsAt 时拒绝投票 (450.4004ms)
+✔ 链上事件复算、说明哈希与回执一致，可处理平票和零票 (849.2833ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 无扩展完整流程：创建加密账户、领取测试币、签名部署、发布、投票、恢复账户与复核 (2392.5402ms)
+✔ 本地测试币水龙头拒绝公共 RPC 与非本地链 (51.3627ms)
+✔ FISCO exact-block logs avoid range false negatives and preserve election and wallet filters (11.389ms)
+✔ an old Air block cannot allow publishing after the wall-clock deadline (0.7923ms)
+✔ 旧网络配置迁移后不复用 Sepolia 地址 (0.1713ms)
+✔ 不将以太坊或模拟链认作 FISCO BCOS (0.3923ms)
+✔ 仅允许本机HTTP或远程HTTPS，不接受URL密码 (0.1934ms)
+✔ 执行配额预检、网络保护和禁止转账 (0.8117ms)
+✔ 回执确认不读取含超大 nonce 的交易对象 (1.1413ms)
+✔ 错误交易哈希或区块不匹配时拒绝确认 (0.4487ms)
+✔ 保留执行失败回执，并在未打包时明确超时 (0.8909ms)
+✔ BCOS code 16 retains the on-chain InvalidTime reason despite ethers missing revert data (2.2747ms)
+✔ RPC 区块范围受限时分段重试，完整返回并排序 (1.0196ms)
+✔ RPC 断网不重试，持续限流只有限重试原区间 (2480.7684ms)
+✔ ethers 封装的公共 RPC 短暂限流后恢复，保留完整事件 (351.4928ms)
+✔ 资料服务健康检查，不保存投票权威数据 (22.7931ms)
+✔ 匿名请求不能读写钱包资料 (3.2387ms)
+✔ 跨域请求被拒绝 (9.978ms)
+✔ 钱包归属签名登录、SQLite 昵称保存及一次性 nonce 防重放 (78.1423ms)
+✔ 错误钱包签名不能登录其他地址 (36.4729ms)
+✔ 请求体大小限制 (1.9271ms)
+✔ 网页账户加密落盘、锁定后拒绝签名、正确密码恢复同一地址 (1131.5509ms)
+✔ 加密备份在新设备恢复，重复导入被拒绝，切换账户会锁定 (1098.7157ms)
+✔ 篡改地址、超大文件和恶意 scrypt 参数不会进入解密流程 (374.2712ms)
+✔ 弱密码与存储失败不会留下可用账户；损坏的旧数据不被覆盖 (363.5349ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18119.0966

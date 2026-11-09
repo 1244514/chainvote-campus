@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-01T07:45:48.732Z",
+  "origin": "https://chainvote-campus-2026.pages.dev/",
+  "version": "1.1.1",
+  "ok": true,
+  "files": [
+    {
+      "path": "assets/main-C8tkO5l_.js",
+      "httpStatus": 200,
+      "bytes": 146838,
+      "sha256": "1761635000a5750b4d0d85f62a14f66b043bc61375f9b98f7b731c507588d363",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/main-CpIFap8L.css",
+      "httpStatus": 200,
+      "bytes": 16174,
+      "sha256": "03582c5e0f5f5ae68f3d54c3c01669415a7cff01d5fec6e906009289e0fdcfda",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/recovery-service-DtPV5_vv.js",
+      "httpStatus": 200,
+      "bytes": 270533,
+      "sha256": "d9e400e1caec7f8aa1206881765037a634655d30880122930c42d86c02680642",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/recovery-VabLs4ss.js",
+      "httpStatus": 200,
+      "bytes": 1348,
+      "sha256": "1c86821dbc81dcf03d7a5b920ead3d538fcc23588549ecc348bae52f990b94e1",
+      "matchesLocal": true
+    },
+    {
+      "path": "index.html",
+      "httpStatus": 200,
+      "bytes": 609,
+      "sha256": "823a14dd7f8f2ba348b12347aa2289aa0a07ca845e1afeee2c112440f55fbbb6",
+      "matchesLocal": true
+    },
+    {
+      "path": "recovery.html",
+      "httpStatus": 200,
+      "bytes": 1170,
+      "sha256": "244076ca6e72c3376b5cba1f54ad7fdfe949711c11662bfc4df5f0ffed09d814",
+      "matchesLocal": true
+    },
+    {
+      "path": "contract.json",
+      "httpStatus": 200,
+      "bytes": 37652,
+      "sha256": "992182c05a5e51d511417fd5299c337637eb70a9c942571634522203bf100732",
+      "matchesLocal": true
+    },
+    {
+      "path": "deployment.conflux.json",
+      "httpStatus": 200,
+      "bytes": 654,
+      "sha256": "51e3df9d676ce790ad77f5894a9f83e096e49c8eaacff5eb1a74cb71f16a7e3b",
+      "matchesLocal": true
+    }
+  ],
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "chainId": 71,
+  "packageSha256": "7157f07e12deff928ce74d04ba50883650479f548363b91d410c810397135a0c"
+}

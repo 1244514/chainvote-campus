@@ -1,0 +1,122 @@
+
+> chainvote-campus@1.1.1 test
+> node --test --test-concurrency=1 test/*.test.mjs
+
+✔ 自动锁定：闲置超时清除签名能力，活动触碰会重新计时（虚拟时钟） (1031.2445ms)
+✔ 交易日志：保留所有未确认记录，按链隔离，已确认记录有界 (3.1906ms)
+✔ 并发提交：同一账户两个并发调用最多只能广播一次 (67.972ms)
+✔ 串行签名在锁内重新读取 nonce，忽略调用者的旧值 (37.8119ms)
+✔ 无账户与已锁定账户显示不同状态 (1.3281ms)
+✔ 资料登录：过期 challenge 无法使用 (148.9336ms)
+✔ 资料登录：会话到期后需要重新签名登录 (90.942ms)
+✔ 资料服务：第 121 次每分钟请求受到限流 (1129.9935ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✖ chain-71 signing path deploys and completes voting on an in-process EVM (73448.9947ms)
+✔ new installations use public testnet; saved FISCO settings remain intact (1.7738ms)
+✔ Conflux transactions use chain 71 and a quoted legacy testnet fee (1.6404ms)
+✔ Conflux calldata floor is applied before checking the maximum balance cost (1.1627ms)
+✔ mainnets and mismatched RPCs are rejected before estimating or sending (1.1411ms)
+✔ public testnet rejects missing gas pricing, value transfers and changed sender (4.8503ms)
+✔ browser wallet provides public-testnet funding without an extension (0.6965ms)
+✔ Confura result-size rejection splits the log query without treating rate limits as range limits (2.6619ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 真实 EVM：部署字节码、管理员与部署区块可校验 (515.2242ms)
+✔ 组织方授权只允许管理员操作 (551.8896ms)
+✔ 未授权地址无法创建活动；已授权组织方可以创建 (1043.7912ms)
+✔ 创建校验：时间、选项数量、重复选项与说明上限 (486.4197ms)
+✔ 资格名单去重与移除，不会错误累计人数 (1899.358ms)
+✔ 其他组织方和管理员不能篡改别人活动的名单 (1117.8694ms)
+✔ 没有合资格投票者不能发布 (808.8ms)
+✔ 草稿不能投票，开始时间过后也不能补发布 (1066.2657ms)
+✔ 发布冻结资格；开始前拒绝投票；状态由链上时间决定 (1540.0624ms)
+✔ 无资格、无效选项与重复投票由合约拒绝 (1919.9509ms)
+✔ 多场投票互相隔离，同一地址可在不同场次各投一票 (2912.6925ms)
+✔ 投票截止边界：等于 endsAt 时拒绝投票 (1334.6657ms)
+✔ 链上事件复算、说明哈希与回执一致，可处理平票和零票 (3021.9225ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 无扩展完整流程：创建加密账户、领取测试币、签名部署、发布、投票、恢复账户与复核 (5630.0898ms)
+✔ 本地测试币水龙头拒绝公共 RPC 与非本地链 (249.4962ms)
+✔ FISCO exact-block logs avoid range false negatives and preserve election and wallet filters (38.5784ms)
+✔ an old Air block cannot allow publishing after the wall-clock deadline (2.2156ms)
+✔ 旧网络配置迁移后不复用 Sepolia 地址 (0.3438ms)
+✔ 不将以太坊或模拟链认作 FISCO BCOS (0.8534ms)
+✔ 仅允许本机HTTP或远程HTTPS，不接受URL密码 (0.3356ms)
+✔ 执行配额预检、网络保护和禁止转账 (1.6414ms)
+✔ 回执确认不读取含超大 nonce 的交易对象 (3.9925ms)
+✔ 错误交易哈希或区块不匹配时拒绝确认 (1.5641ms)
+✔ 保留执行失败回执，并在未打包时明确超时 (1.4752ms)
+✔ BCOS code 16 retains the on-chain InvalidTime reason despite ethers missing revert data (9.2572ms)
+✔ RPC 区块范围受限时分段重试，完整返回并排序 (2.9403ms)
+✔ RPC 断网不重试，持续限流只有限重试原区间 (2475.6441ms)
+✔ ethers 封装的公共 RPC 短暂限流后恢复，保留完整事件 (367.6865ms)
+✔ 资料服务健康检查，不保存投票权威数据 (74.0138ms)
+✔ 匿名请求不能读写钱包资料 (11.4056ms)
+✔ 跨域请求被拒绝 (4.8426ms)
+✔ 钱包归属签名登录、SQLite 昵称保存及一次性 nonce 防重放 (169.2149ms)
+✔ 错误钱包签名不能登录其他地址 (35.0381ms)
+✔ 请求体大小限制 (23.0617ms)
+✔ pagination covers older elections without gaps when new elections arrive between pages (4.9488ms)
+✔ form redraws retain working fields and vote choice, isolate accounts and never retain passwords (0.4926ms)
+✔ large eligibility lists partition without loss or duplication (0.3946ms)
+✔ RPC queue serializes callers, backs off throttle and never retries writes or deterministic errors (1.3062ms)
+✔ managed HTTP provider retries RPC throttles for reads and does not rebroadcast writes (1754.302ms)
+✔ transaction hash survives a lost broadcast reply and blocks accidental duplicate sends after reload (140.4082ms)
+✔ storage failure prevents broadcasting and malformed journals are preserved (19.3457ms)
+✔ 网页账户加密落盘、锁定后拒绝签名、正确密码恢复同一地址 (2984.8909ms)
+✔ 加密备份在新设备恢复，重复导入被拒绝，切换账户会锁定 (5898.5373ms)
+✔ 篡改地址、超大文件和恶意 scrypt 参数不会进入解密流程 (1801.3038ms)
+✔ 弱密码与存储失败不会留下可用账户；损坏的旧数据不被覆盖 (1815.6133ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 60
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 126999.1498
+
+✖ failing tests:
+
+test at test\conflux-flow.test.mjs:15:1
+✖ chain-71 signing path deploys and completes voting on an in-process EVM (73448.9947ms)
+  Error: missing revert data (action="estimateGas", data=null, reason=null, transaction={ "data": "0xf2fc53f30000000000000000000000000000000000000000000000000000000000000001", "from": "0xC0BF11cD6C2a2126A3980Bd4b0c4C4CfEC78e475", "to": "0x035864EE90a72AcA8AAd3f66EbD2DF42A51795eb" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.17.0)
+      at makeError (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/node_modules/ethers/lib.esm/utils/errors.js:132:21)
+      at getBuiltinCallException (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/node_modules/ethers/lib.esm/abi/abi-coder.js:102:12)
+      at AbiCoder.getBuiltinCallException (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/node_modules/ethers/lib.esm/abi/abi-coder.js:203:16)
+      at BrowserProvider.getRpcError (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/node_modules/ethers/lib.esm/providers/provider-jsonrpc.js:691:32)
+      at BrowserProvider.getRpcError (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/node_modules/ethers/lib.esm/providers/provider-browser.js:75:22)
+      at file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/node_modules/ethers/lib.esm/providers/provider-jsonrpc.js:298:45 {
+    code: 'CALL_EXCEPTION',
+    action: 'estimateGas',
+    data: null,
+    reason: null,
+    transaction: { to: '0x035864EE90a72AcA8AAd3f66EbD2DF42A51795eb', data: '0xf2fc53f30000000000000000000000000000000000000000000000000000000000000001', from: '0xC0BF11cD6C2a2126A3980Bd4b0c4C4CfEC78e475' },
+    invocation: null,
+    revert: null,
+    shortMessage: 'missing revert data',
+    info: { error: { code: -32000, data: [Object], message: 'VM Exception while processing transaction: revert StartPassed' }, payload: { method: 'eth_estimateGas', params: [Array], id: 183, jsonrpc: '2.0' } }
+  }

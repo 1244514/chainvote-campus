@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-02T15:00:09.305Z",
+  "version": "1.3.0",
+  "site": "https://chainvote-campus-2026.pages.dev",
+  "testAddress": "0x55442f31Da97D7158cd9d4EA05d3b8D3e5Dad5Db",
+  "connected": true,
+  "signIn": true,
+  "saveNickname": true,
+  "logout": true,
+  "signInAgainReadsSavedName": true,
+  "lockClearsForm": true,
+  "originalSelectedAccountRestored": true,
+  "noChainWrites": true
+}

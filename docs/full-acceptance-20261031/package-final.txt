@@ -1,0 +1,29 @@
+
+> chainvote-campus@1.1.1 package:pages
+> npm run build && powershell.exe -NoProfile -File scripts/package-pages.ps1
+
+
+> chainvote-campus@1.1.1 build
+> npm run compile && vite build
+
+
+> chainvote-campus@1.1.1 compile
+> node scripts/compile.mjs
+
+CampusVoting compiled: 0.8.30+commit.73712a01.Emscripten.clang bytecode 7906 bytes
+vite v6.4.5 building for production...
+transforming...
+✓ 165 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                             0.61 kB │ gzip:   0.43 kB
+dist/recovery.html                          1.17 kB │ gzip:   0.77 kB
+dist/assets/main-CpIFap8L.css              16.17 kB │ gzip:   4.51 kB
+dist/assets/recovery-VabLs4ss.js            1.35 kB │ gzip:   0.81 kB
+dist/assets/main-C8tkO5l_.js              146.84 kB │ gzip:  59.28 kB
+dist/assets/recovery-service-DtPV5_vv.js  270.53 kB │ gzip: 101.84 kB
+✓ built in 901ms
+{
+    "Path":  "C:\\Users\\i5125\\Desktop\\实践2\\chainvote\\releases\\chainvote-pages-v1.1.1.zip",
+    "Hash":  "7157F07E12DEFF928CE74D04BA50883650479F548363B91D410C810397135A0C"
+}

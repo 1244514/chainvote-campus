@@ -1,0 +1,12 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "992182C05A5E51D511417FD5299C337637EB70A9C942571634522203BF100732",
+    "Path": "C:\\Users\\i5125\\Desktop\\实践2\\chainvote\\public\\contract.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "51E3DF9D676CE790AD77F5894A9F83E096E49C8EAACFF5EB1A74CB71F16A7E3B",
+    "Path": "C:\\Users\\i5125\\Desktop\\实践2\\chainvote\\public\\deployment.conflux.json"
+  }
+]

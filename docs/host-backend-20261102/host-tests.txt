@@ -1,0 +1,59 @@
+✔ 隧道只信任显式启用的回环代理地址，不信任普通转发头 (3.9706ms)
+✔ 允许来源必须是完整HTTPS来源，不能有账号、查询参数或路径 (0.3122ms)
+✔ 代理后的访客按各自IP限流，不能把全部访客当成同一回环地址 (1749.8929ms)
+✔ 会话退出立即失效，资料只能按登录钱包读取和修改 (122.2924ms)
+✔ 同一个验证请求并发重放只能创建一个会话 (17.295ms)
+✔ 不同网页来源不能交叉使用登录挑战和会话 (47.6449ms)
+✖ 同源GET没有Origin头时，可信隧道Host仍定位正确的会话来源 (28.4471ms)
+✔ 昵称验证拒绝非字符串和控制字符，返回内容为不缓存的JSON (79.5531ms)
+✔ 隧道模式禁止本机资金接口，即使伪造localhost来源 (16.0037ms)
+✔ 会话仅保存摘要，旧数据库资料保留且旧会话可安全迁移 (76.8015ms)
+✖ 在线备份包含WAL中已确认数据，备份可独立打开 (7.9931ms)
+✔ 公开网页白名单不泄露数据库、源码、环境文件或维护标记 (115.6876ms)
+✔ 资料界面不把HTML昵称当标签，未解锁和离线时禁用登录 (1.2111ms)
+✔ 正式后端地址只能由可信配置指定，拒绝HTTP、凭证和路径 (1.6693ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2522.5333
+
+✖ failing tests:
+
+test at test\host-backend.test.mjs:55:1
+✖ 同源GET没有Origin头时，可信隧道Host仍定位正确的会话来源 (28.4471ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  401 !== 200
+  
+      at fixture.origins (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/test/host-backend.test.mjs:57:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async fixture (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/test/host-backend.test.mjs:19:6)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 401,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\host-backend.test.mjs:78:1
+✖ 在线备份包含WAL中已确认数据，备份可独立打开 (7.9931ms)
+  Error: no such column: "persisted" - should this be a string literal in single-quotes?
+      at TestContext.<anonymous> (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/test/host-backend.test.mjs:79:94)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }

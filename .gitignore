@@ -1,0 +1,39 @@
+node_modules/
+dist/
+artifacts/
+data/
+.env
+.env.*
+!.env.example
+tools/
+.openai/
+.wrangler/
+deployments/local.json
+public/deployment.local.json
+test-results/
+*.log
+.sites/
+infra/fisco/runtime/
+deployments/fisco.json
+public/deployment.fisco.json
+
+# Generated release archives and private local state are not source code.
+/releases/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# Keep original acceptance screenshots locally; they can contain account UI.
+docs/**/*.png
+docs/**/*.jpg
+docs/**/*.jpeg
+docs/free-domain-20261102/
+
+# One-time bootstrap config; current VPC binding is in wrangler.jsonc.
+/workers/wrangler.code-only.jsonc

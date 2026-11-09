@@ -1,0 +1,129 @@
+{
+  "at": "2026-11-05T05:53:32.055Z",
+  "version": "1.3.0",
+  "functionalTests": {
+    "automatedPassed": 95,
+    "automatedFailed": 0,
+    "browserScenariosPassed": 20,
+    "browserScenariosFailed": 0
+  },
+  "host": {
+    "running": true,
+    "pid": 71968,
+    "url": "https://chainvote-host-api.1163557278.workers.dev",
+    "health": {
+      "ok": true,
+      "service": "chainvote-profile-api",
+      "storage": "sqlite",
+      "votingAuthority": "smart-contract",
+      "dataScope": "host"
+    }
+  },
+  "sqliteLiveAndRestoredProfilePresent": true,
+  "artifactsUnchanged": true,
+  "localEvm": {
+    "at": "2026-11-05T05:42:52.629Z",
+    "scope": "Isolated Ganache EVM; browser-generated wallets and signed transactions; test-only network adapter",
+    "chainId": 31337,
+    "runtimeMatched": true,
+    "organizerRevoked": true,
+    "creatorAndAdminNotEligible": true,
+    "voterVoted": true,
+    "electionEnded": true,
+    "receiptAndAuditDownloadsMatchChain": true,
+    "voteHash": "0x36c5be11401af0970809b638334412c8a6b2cf06365c851afa5491c09310ad06",
+    "voteNonce": 0,
+    "audit": {
+      "ok": true,
+      "errors": [],
+      "electionId": 1,
+      "snapshotBlock": 13,
+      "snapshotHash": "0x8bbdb8c470d29e99b676bbc445d862ea6460dda5e8a3755c494c1eb679d1c091",
+      "chainTotal": 1,
+      "eventTotal": 1,
+      "uniqueVoters": 1,
+      "counts": [
+        1,
+        0
+      ],
+      "options": [
+        "方案甲",
+        "方案乙"
+      ],
+      "logs": [
+        {
+          "voter": "0x2392b3dCecd108784176cbaeFeedBCDc6c7F0F4d",
+          "optionId": 0,
+          "timestamp": 1793858766,
+          "transactionHash": "0x36c5be11401af0970809b638334412c8a6b2cf06365c851afa5491c09310ad06",
+          "blockNumber": 12,
+          "logIndex": 0
+        }
+      ]
+    }
+  },
+  "conflux": {
+    "runtimeMatched": true,
+    "auditOk": true,
+    "browserSnapshot": 267048273
+  },
+  "fisco": {
+    "realNodeCount": 4,
+    "block": 22,
+    "auditOk": true,
+    "scope": "Fresh real-node and browser read/audit/recovery; no new FISCO write transaction"
+  },
+  "dependencyAudit": {
+    "runtime": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 5,
+      "critical": 1,
+      "total": 7
+    }
+  },
+  "temporaryServices": [
+    {
+      "port": 5174,
+      "listening": false
+    },
+    {
+      "port": 5187,
+      "listening": false
+    },
+    {
+      "port": 56079,
+      "listening": false
+    },
+    {
+      "port": 56081,
+      "listening": false
+    },
+    {
+      "port": 18545,
+      "listening": false
+    },
+    {
+      "port": 18546,
+      "listening": false
+    },
+    {
+      "port": 18547,
+      "listening": false
+    },
+    {
+      "port": 18548,
+      "listening": false
+    }
+  ],
+  "scope": "All clients on administrator computer; no second-device WAN acceptance, load test or independent security audit"
+}

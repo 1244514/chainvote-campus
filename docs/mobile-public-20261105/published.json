@@ -1,0 +1,49 @@
+{
+  "at": "2026-11-05T06:21:39.367Z",
+  "chainId": 71,
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "phone": "0xb303fFf6d84d845FD529F23b2a3E5643cFfdc1A1",
+  "phoneBalanceCFX": "999.99665536",
+  "election": {
+    "id": 3,
+    "organizer": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+    "title": "手机公网验收 2026-11-05",
+    "description": "手机跨网络真实Conflux eSpace公共测试网验收。仅用于软件测试，地址与选项公开；每个登记地址一票，不涉及实际评选。",
+    "descriptionHash": "0xacd28fbfd19b638ee983048d3881cdbe14d5c744443265437d6c480b64515227",
+    "startsAt": 1793859420,
+    "endsAt": 1793945820,
+    "published": true,
+    "eligibleCount": 1,
+    "totalVotes": 1,
+    "options": [
+      "手机访问与投票正常",
+      "发现问题，需继续修复"
+    ],
+    "counts": [
+      1,
+      0
+    ],
+    "phase": 2
+  },
+  "phoneEligible": true,
+  "phoneHasVoted": true,
+  "phoneChoice": 0,
+  "actions": [
+    {
+      "action": "created",
+      "transactionHash": "0xc963c586baa1006fe7f2c3e4a02746d29b49269c89743f9bfb2d115ec0d7b304",
+      "block": 267050280
+    },
+    {
+      "action": "eligibility",
+      "transactionHash": "0x4a5538fb60ace608b9a90ead16c122f3a65c804c4e16fe0696644a8fd8f21299",
+      "block": 267050355
+    },
+    {
+      "action": "published",
+      "transactionHash": "0x1ccbe00db797fe749470ce41f7417eec58bec91d684b06405d98c8fa3b16b604",
+      "block": 267050400
+    }
+  ],
+  "link": "https://chainvote-campus-2026.pages.dev/?election=3"
+}

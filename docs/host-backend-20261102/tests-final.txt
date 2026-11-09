@@ -1,0 +1,135 @@
+
+> chainvote-campus@1.3.0 test
+> node --test --test-concurrency=1 test/*.test.mjs
+
+✔ 自动锁定：闲置超时清除签名能力，活动触碰会重新计时（虚拟时钟） (391.2544ms)
+✔ 交易日志：保留所有未确认记录，按链隔离，已确认记录有界 (1.8756ms)
+✔ 并发提交：同一账户两个并发调用最多只能广播一次 (43.5436ms)
+✔ 串行签名在锁内重新读取 nonce，忽略调用者的旧值 (9.2673ms)
+✔ 无账户与已锁定账户显示不同状态 (0.3889ms)
+✔ 资料登录：过期 challenge 无法使用 (49.5808ms)
+✔ 资料登录：会话到期后需要重新签名登录 (48.9768ms)
+✔ 资料服务：第 121 次每分钟请求受到限流 (1758.5524ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ chain-71 signing path deploys and completes voting on an in-process EVM (12788.0089ms)
+✔ new installations use public testnet; saved FISCO settings remain intact (0.7305ms)
+✔ Conflux transactions use chain 71 and a quoted legacy testnet fee (0.6671ms)
+✔ Conflux calldata floor is applied before checking the maximum balance cost (0.4768ms)
+✔ mainnets and mismatched RPCs are rejected before estimating or sending (0.3052ms)
+✔ public testnet rejects missing gas pricing, value transfers and changed sender (1.4884ms)
+✔ browser wallet provides public-testnet funding without an extension (0.2938ms)
+✔ Confura result-size rejection splits the log query without treating rate limits as range limits (1.0255ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 真实 EVM：部署字节码、管理员与部署区块可校验 (247.7548ms)
+✔ 组织方授权只允许管理员操作 (271.5461ms)
+✔ 未授权地址无法创建活动；已授权组织方可以创建 (413.0455ms)
+✔ 创建校验：时间、选项数量、重复选项与说明上限 (186.7756ms)
+✔ 资格名单去重与移除，不会错误累计人数 (604.7819ms)
+✔ 其他组织方和管理员不能篡改别人活动的名单 (428.9701ms)
+✔ 没有合资格投票者不能发布 (286.1051ms)
+✔ 草稿不能投票，开始时间过后也不能补发布 (420.5524ms)
+✔ 发布冻结资格；开始前拒绝投票；状态由链上时间决定 (633.9686ms)
+✔ 无资格、无效选项与重复投票由合约拒绝 (634.0806ms)
+✔ 多场投票互相隔离，同一地址可在不同场次各投一票 (1080.4801ms)
+✔ 投票截止边界：等于 endsAt 时拒绝投票 (512.6021ms)
+✔ 链上事件复算、说明哈希与回执一致，可处理平票和零票 (1018.7284ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 无扩展完整流程：创建加密账户、领取测试币、签名部署、发布、投票、恢复账户与复核 (2727.3072ms)
+✔ 本地测试币水龙头拒绝公共 RPC 与非本地链 (55.209ms)
+✔ FISCO exact-block logs avoid range false negatives and preserve election and wallet filters (12.2116ms)
+✔ an old Air block cannot allow publishing after the wall-clock deadline (0.8808ms)
+✔ 旧网络配置迁移后不复用 Sepolia 地址 (0.1863ms)
+✔ 不将以太坊或模拟链认作 FISCO BCOS (0.4588ms)
+✔ 仅允许本机HTTP或远程HTTPS，不接受URL密码 (0.2202ms)
+✔ 执行配额预检、网络保护和禁止转账 (0.8947ms)
+✔ 隧道只信任显式启用的回环代理地址，不信任普通转发头 (3.5136ms)
+✔ 允许来源必须是完整HTTPS来源，不能有账号、查询参数或路径 (0.3101ms)
+✔ 代理后的访客按各自IP限流，不能把全部访客当成同一回环地址 (1739.5149ms)
+✔ 会话退出立即失效，资料只能按登录钱包读取和修改 (169.7726ms)
+✔ 同一个验证请求并发重放只能创建一个会话 (23.0465ms)
+✔ 不同网页来源不能交叉使用登录挑战和会话 (53.8635ms)
+✔ 同源GET没有Origin头时，可信隧道Host仍定位正确的会话来源 (17.3434ms)
+✔ 昵称验证拒绝非字符串和控制字符，返回内容为不缓存的JSON (60.3021ms)
+✔ 隧道模式禁止本机资金接口，即使伪造localhost来源 (11.0014ms)
+✔ 会话仅保存摘要，旧数据库资料保留且旧会话可安全迁移 (84.4877ms)
+✔ 在线备份包含WAL中已确认数据，备份可独立打开 (17.8489ms)
+✔ 公开网页白名单不泄露数据库、源码、环境文件或维护标记 (136.7993ms)
+✔ 资料界面不把HTML昵称当标签，未解锁和离线时禁用登录 (0.5117ms)
+✔ 正式后端地址只能由可信配置指定，拒绝HTTP、凭证和路径 (0.7287ms)
+✔ 回执确认不读取含超大 nonce 的交易对象 (1.1231ms)
+✔ 错误交易哈希或区块不匹配时拒绝确认 (0.4404ms)
+✔ 保留执行失败回执，并在未打包时明确超时 (1.1441ms)
+This version of µWS is not compatible with your Node.js build:
+
+Error: Cannot find module '../binaries/uws_win32_x64_137.node'
+Require stack:
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\node_modules\@trufflesuite\uws-js-unofficial\src\uws.js
+- C:\Users\i5125\Desktop\实践2\chainvote\node_modules\ganache\dist\node\core.js
+Falling back to a NodeJS implementation; performance may be degraded.
+
+
+✔ 正式站忽略旧网络、合约、节点和后端配置，保留其他存储键 (0.8056ms)
+✔ 替换链接中的任一网络、合约或节点参数均不能切换正式系统 (0.2426ms)
+✔ 旧版正式分享链接仍兼容，新分享链接只含活动编号且不携带钱包地址 (0.2542ms)
+✔ 读取、签名与回执恢复策略拒绝非正式目标；相同字节码的新合约也不能接入 (0.7362ms)
+✔ 开发维护必须显式启用，测试配置和分享独立于正式站 (1.0843ms)
+✔ 访客和身份读取失败时不显示管理员/组织方/部署入口 (1.204ms)
+✔ 管理员、组织方、普通账户菜单各自独立；管理员资格不等于投票资格 (0.2828ms)
+✔ 组织方撤销后保留原草稿入口，切换账户或锁定后旧身份不能复用 (0.1691ms)
+✔ 投票按钮按每场资格、时间、是否已投票和身份读取状态决定 (0.147ms)
+✔ 资格管理只向原创建者显示，发布后任何身份都没有编辑入口 (0.1662ms)
+✔ 管理员表单与备用部署即使被直接渲染，也对非管理员返回空内容 (0.2656ms)
+✔ 真实EVM：授权、撤销、创建者保留、资格冻结及投票前权限复查 (1174.6471ms)
+✔ BCOS code 16 retains the on-chain InvalidTime reason despite ethers missing revert data (2.543ms)
+✔ RPC 区块范围受限时分段重试，完整返回并排序 (1.9822ms)
+✔ RPC 断网不重试，持续限流只有限重试原区间 (2478.8059ms)
+✔ ethers 封装的公共 RPC 短暂限流后恢复，保留完整事件 (356.5147ms)
+✔ 资料服务健康检查，不保存投票权威数据 (22.0304ms)
+✔ 匿名请求不能读写钱包资料 (3.1443ms)
+✔ 跨域请求被拒绝 (4.1001ms)
+✔ 钱包归属签名登录、SQLite 昵称保存及一次性 nonce 防重放 (114.4696ms)
+✔ 错误钱包签名不能登录其他地址 (32.7643ms)
+✔ 请求体大小限制 (1.9503ms)
+✔ pagination covers older elections without gaps when new elections arrive between pages (2.386ms)
+✔ form redraws retain working fields and vote choice, isolate accounts and never retain passwords (0.3367ms)
+✔ large eligibility lists partition without loss or duplication (0.1937ms)
+✔ RPC queue serializes callers, backs off throttle and never retries writes or deterministic errors (0.8104ms)
+✔ managed HTTP provider retries RPC throttles for reads and does not rebroadcast writes (1619.2034ms)
+✔ transaction hash survives a lost broadcast reply and blocks accidental duplicate sends after reload (44.572ms)
+✔ storage failure prevents broadcasting and malformed journals are preserved (12.0331ms)
+✔ 网页账户加密落盘、锁定后拒绝签名、正确密码恢复同一地址 (1082.7405ms)
+✔ 加密备份在新设备恢复，重复导入被拒绝，切换账户会锁定 (1144.8294ms)
+✔ 篡改地址、超大文件和恶意 scrypt 参数不会进入解密流程 (362.1027ms)
+✔ 弱密码与存储失败不会留下可用账户；损坏的旧数据不被覆盖 (378.7967ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39617.416

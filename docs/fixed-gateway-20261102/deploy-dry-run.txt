@@ -1,0 +1,12 @@
+
+ ⛅️ wrangler 4.156.1
+────────────────────
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+Total Upload: 4.46 KiB / gzip: 1.66 KiB
+Your Worker has access to the following bindings:
+Binding                                                              Resource                  
+env.HOST_API (01a19b99-a1c5-7870-a35f-cccc31097b84)                  VPC Service               
+env.FRONTEND_ORIGIN ("https://chainvote-campus-2026.pages.dev")      Environment Variable      
+
+--dry-run: exiting now.

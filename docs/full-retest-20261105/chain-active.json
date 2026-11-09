@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-05T05:37:59.939Z",
+  "scope": "ISOLATED LOCAL EVM, NOT PUBLIC TESTNET; read-only eth_call checks",
+  "stage": "active",
+  "checks": [
+    {
+      "label": "发布后名单冻结",
+      "ok": true,
+      "expected": "RulesFrozen",
+      "actual": "RulesFrozen"
+    },
+    {
+      "label": "管理员没有自动投票资格",
+      "ok": true,
+      "expected": "NotEligible",
+      "actual": "NotEligible"
+    },
+    {
+      "label": "创建者没有自动投票资格",
+      "ok": true,
+      "expected": "NotEligible",
+      "actual": "NotEligible"
+    },
+    {
+      "label": "无效选项拒绝",
+      "ok": true,
+      "expected": "InvalidOption",
+      "actual": "InvalidOption"
+    }
+  ]
+}

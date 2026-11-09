@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const origin='https://chainvote-campus-2026.pages.dev/';
+const dir='docs/release-1.2.0/';
+const entries=JSON.parse(fs.readFileSync('docs/role-system-20261101/package-entries.json','utf8').replace(/^\uFEFF/,''));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const packageSha256=sha(fs.readFileSync('releases/chainvote-pages-v1.2.0.zip'));
+assert.equal(packageSha256,'cb305c5f0fdf803a1cba9df18fe2c716d2813fa1626de9f3dd084d5b9444c6eb');
+const files=await Promise.all(entries.map(async entry=>{
+ const path=entry.FullName.replaceAll('\\','/');
+ const response=await fetch(new URL(path,origin),{signal:AbortSignal.timeout(30000),cache:'no-store'});
+ assert.equal(response.status,200,path+' HTTP status');
+ const online=Buffer.from(await response.arrayBuffer()),local=fs.readFileSync('dist/'+path);
+ assert.equal(sha(online),sha(local),path+' differs from accepted build');
+ return {path,httpStatus:response.status,bytes:online.length,sha256:sha(online),matchesLocal:true};
+}));
+assert.equal(files.length,8);
+const deployment=JSON.parse(fs.readFileSync('dist/deployment.conflux.json','utf8'));
+assert.equal(deployment.chainId,71);
+assert.equal(deployment.address.toLowerCase(),'0x32b252b0edbd4699375efb3e1075faea8aef2ead');
+const bundle=fs.readFileSync('dist/'+files.find(x=>/^assets\/main-.*\.js$/.test(x.path)).path,'utf8');
+const version=bundle.match(/const\s+([A-Za-z_$]\w*)="(\d+\.\d+\.\d+)",[A-Za-z_$]\w*=\{version:\1\}/)?.[2];
+assert.equal(version,'1.2.0');assert(bundle.includes('管理员中心'));assert(bundle.includes('我的参与'));
+const result={at:new Date().toISOString(),origin,version,ok:true,files,contract:deployment.address,chainId:deployment.chainId,packageSha256};
+fs.writeFileSync(dir+'public-files-verified.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify({version,ok:true,matchedFiles:files.length,contract:deployment.address}));

@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-31T15:25:09.117Z",
+  "scope": "ISOLATED LOCAL EVM, NOT PUBLIC TESTNET; read-only eth_call checks",
+  "stage": "draft",
+  "checks": [
+    {
+      "label": "管理员不能修改别人活动的资格",
+      "ok": true,
+      "expected": "NotCreator",
+      "actual": "NotCreator"
+    },
+    {
+      "label": "投票者不能创建活动",
+      "ok": true,
+      "expected": "NotOrganizer",
+      "actual": "NotOrganizer"
+    },
+    {
+      "label": "空名单不能发布",
+      "ok": true,
+      "expected": "NoVoters",
+      "actual": "NoVoters"
+    },
+    {
+      "label": "草稿不能投票",
+      "ok": true,
+      "expected": "NotPublished",
+      "actual": "NotPublished"
+    },
+    {
+      "label": "资格批次不能超过150",
+      "ok": true,
+      "expected": "InvalidBatch",
+      "actual": "InvalidBatch"
+    },
+    {
+      "label": "资格不能使用零地址",
+      "ok": true,
+      "expected": "ZeroAddress",
+      "actual": "ZeroAddress"
+    }
+  ]
+}

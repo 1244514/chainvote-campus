@@ -1,0 +1,13 @@
+{
+  "network": "conflux",
+  "chainId": 71,
+  "rpc": "https://evmtestnet.confluxrpc.com",
+  "address": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "deploymentBlock": 266461800,
+  "transactionHash": "0xfabebca91181da925b5e3050edfa4c237c574b1c8bc62521c4fb3a7ef0e85b34",
+  "admin": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+  "status": 1,
+  "runtimeBytecodeVerifiedBy": "Browser application before exporting this deployment record",
+  "verification": "Browser success display and downloaded deployment metadata inspected; independent RPC and explorer retrieval unavailable in the execution environment.",
+  "recordedAt": "2026-10-29T14:57:44.266Z"
+}

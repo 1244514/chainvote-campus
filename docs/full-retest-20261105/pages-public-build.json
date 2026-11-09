@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-05T05:53:32.990Z",
+  "origin": "https://chainvote-campus-2026.pages.dev",
+  "files": [
+    {
+      "file": "index.html",
+      "bytes": 604,
+      "sha256": "aeb2d81a8695bab361ea0704d991679f6239ce49815e0caefc4415a2631f74c8",
+      "matches": true
+    },
+    {
+      "file": "recovery.html",
+      "bytes": 1165,
+      "sha256": "5663391e9200f2a77b356f83167a81e5a6172db5e5ec64adc2e07ebe83599e41",
+      "matches": true
+    },
+    {
+      "file": "contract.json",
+      "bytes": 37652,
+      "sha256": "992182c05a5e51d511417fd5299c337637eb70a9c942571634522203bf100732",
+      "matches": true
+    },
+    {
+      "file": "deployment.conflux.json",
+      "bytes": 654,
+      "sha256": "51e3df9d676ce790ad77f5894a9f83e096e49c8eaacff5eb1a74cb71f16a7e3b",
+      "matches": true
+    },
+    {
+      "file": "assets/main-DiKBPDgX.css",
+      "bytes": 16759,
+      "sha256": "a34cbedde2c5ec014a3462d4e2fba428bf69b6f0c8bf3e92a98c0a37cd2b6d1e",
+      "matches": true
+    },
+    {
+      "file": "assets/main-Dy8frRwG.js",
+      "bytes": 163213,
+      "sha256": "81eaa010463a37a23694761f6e04af889dea231618ad9772f1920e7db966a603",
+      "matches": true
+    },
+    {
+      "file": "assets/recovery-BJtprMRx.js",
+      "bytes": 1835,
+      "sha256": "8462f6285480e0508a63a384bcaa79613f6c8e1de1a7307f88e1925eae3b0ff6",
+      "matches": true
+    },
+    {
+      "file": "assets/site-policy-cNKiew9C.js",
+      "bytes": 273026,
+      "sha256": "e4619415500bddfcf910a3d5bfc96affa4f685805a8dbfa378ed7b328f12ea55",
+      "matches": true
+    }
+  ]
+}

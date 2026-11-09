@@ -1,0 +1,447 @@
+{
+  "measuredAt": "2026-11-05T06:57:45.576Z",
+  "units": "Logical file bytes; 1 KiB=1024 bytes; 1 MiB=1048576 bytes; no contents of private files read",
+  "directories": [
+    {
+      "name": "src",
+      "bytes": 146232,
+      "count": 19
+    },
+    {
+      "name": "contracts",
+      "bytes": 6283,
+      "count": 1
+    },
+    {
+      "name": "server",
+      "bytes": 12479,
+      "count": 6
+    },
+    {
+      "name": "workers",
+      "bytes": 16482,
+      "count": 6
+    },
+    {
+      "name": "scripts",
+      "bytes": 29703,
+      "count": 21
+    },
+    {
+      "name": "config",
+      "bytes": 165,
+      "count": 2
+    },
+    {
+      "name": "test",
+      "bytes": 69252,
+      "count": 15
+    },
+    {
+      "name": "public",
+      "bytes": 38927,
+      "count": 4
+    },
+    {
+      "name": "deployments",
+      "bytes": 1685,
+      "count": 3
+    },
+    {
+      "name": "artifacts",
+      "bytes": 49970,
+      "count": 2
+    },
+    {
+      "name": "dist",
+      "bytes": 495566,
+      "count": 11
+    },
+    {
+      "name": "releases",
+      "bytes": 703284,
+      "count": 4
+    },
+    {
+      "name": "data",
+      "bytes": 989168,
+      "count": 34
+    },
+    {
+      "name": "docs",
+      "bytes": 6081809,
+      "count": 359
+    },
+    {
+      "name": "test-results",
+      "bytes": 73593244,
+      "count": 433
+    },
+    {
+      "name": "infra",
+      "bytes": 507037847,
+      "count": 336
+    },
+    {
+      "name": "tools",
+      "bytes": 233604930,
+      "count": 1638
+    },
+    {
+      "name": "node_modules",
+      "bytes": 375160094,
+      "count": 11011
+    },
+    {
+      "name": ".openai",
+      "bytes": 106,
+      "count": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "src/access.js",
+      "bytes": 3391
+    },
+    {
+      "path": "src/chain.js",
+      "bytes": 10855
+    },
+    {
+      "path": "src/confirm-dialog.js",
+      "bytes": 1259
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 72713
+    },
+    {
+      "path": "src/networks.js",
+      "bytes": 2124
+    },
+    {
+      "path": "src/profile-ui.js",
+      "bytes": 1801
+    },
+    {
+      "path": "src/receipt.js",
+      "bytes": 1264
+    },
+    {
+      "path": "src/recovery-service.js",
+      "bytes": 1163
+    },
+    {
+      "path": "src/recovery.js",
+      "bytes": 2539
+    },
+    {
+      "path": "src/role-ui.js",
+      "bytes": 7260
+    },
+    {
+      "path": "src/rpc-provider.js",
+      "bytes": 2493
+    },
+    {
+      "path": "src/site-policy.js",
+      "bytes": 288
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 16855
+    },
+    {
+      "path": "src/system-policy.js",
+      "bytes": 2718
+    },
+    {
+      "path": "src/transaction.js",
+      "bytes": 2328
+    },
+    {
+      "path": "src/tx-journal.js",
+      "bytes": 2921
+    },
+    {
+      "path": "src/ui-state.js",
+      "bytes": 1626
+    },
+    {
+      "path": "src/wallet-ui.js",
+      "bytes": 6144
+    },
+    {
+      "path": "src/wallet-vault.js",
+      "bytes": 6490
+    },
+    {
+      "path": "contracts/CampusVoting.sol",
+      "bytes": 6283
+    },
+    {
+      "path": "server/app.mjs",
+      "bytes": 8133
+    },
+    {
+      "path": "server/backup.mjs",
+      "bytes": 528
+    },
+    {
+      "path": "server/index.mjs",
+      "bytes": 339
+    },
+    {
+      "path": "server/local-faucet.mjs",
+      "bytes": 1000
+    },
+    {
+      "path": "server/public-files.mjs",
+      "bytes": 1582
+    },
+    {
+      "path": "server/security.mjs",
+      "bytes": 897
+    },
+    {
+      "path": "workers/host-gateway.mjs",
+      "bytes": 3881
+    },
+    {
+      "path": "workers/wrangler.code-only.jsonc",
+      "bytes": 270
+    },
+    {
+      "path": "workers/wrangler.example.jsonc",
+      "bytes": 333
+    },
+    {
+      "path": "workers/wrangler.jsonc",
+      "bytes": 385
+    },
+    {
+      "path": "scripts/backup-host.mjs",
+      "bytes": 416
+    },
+    {
+      "path": "scripts/check-fisco.mjs",
+      "bytes": 630
+    },
+    {
+      "path": "scripts/compile.mjs",
+      "bytes": 1375
+    },
+    {
+      "path": "scripts/conflux.mjs",
+      "bytes": 5228
+    },
+    {
+      "path": "scripts/deploy.mjs",
+      "bytes": 1887
+    },
+    {
+      "path": "scripts/fixed-host-status.cmd",
+      "bytes": 62
+    },
+    {
+      "path": "scripts/host-common.mjs",
+      "bytes": 1443
+    },
+    {
+      "path": "scripts/host-demo.mjs",
+      "bytes": 4669
+    },
+    {
+      "path": "scripts/host-fixed.mjs",
+      "bytes": 5216
+    },
+    {
+      "path": "scripts/host-status.cmd",
+      "bytes": 61
+    },
+    {
+      "path": "scripts/local-chain.mjs",
+      "bytes": 722
+    },
+    {
+      "path": "scripts/package-pages.ps1",
+      "bytes": 1262
+    },
+    {
+      "path": "scripts/seed-local.mjs",
+      "bytes": 3139
+    },
+    {
+      "path": "scripts/start-fisco.mjs",
+      "bytes": 704
+    },
+    {
+      "path": "scripts/start-fixed-host.cmd",
+      "bytes": 61
+    },
+    {
+      "path": "scripts/start-host-demo.cmd",
+      "bytes": 59
+    },
+    {
+      "path": "scripts/start-host.mjs",
+      "bytes": 465
+    },
+    {
+      "path": "scripts/start-local.mjs",
+      "bytes": 1274
+    },
+    {
+      "path": "scripts/stop-fixed-host.cmd",
+      "bytes": 60
+    },
+    {
+      "path": "scripts/stop-host-demo.cmd",
+      "bytes": 59
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "bytes": 911
+    },
+    {
+      "path": "config/backend.public.json",
+      "bytes": 69
+    },
+    {
+      "path": "config/host.example.json",
+      "bytes": 96
+    },
+    {
+      "path": "test/acceptance-regressions.test.mjs",
+      "bytes": 5419
+    },
+    {
+      "path": "test/conflux-flow.test.mjs",
+      "bytes": 4112
+    },
+    {
+      "path": "test/conflux.test.mjs",
+      "bytes": 3602
+    },
+    {
+      "path": "test/contract.test.mjs",
+      "bytes": 8268
+    },
+    {
+      "path": "test/embedded-flow.test.mjs",
+      "bytes": 4246
+    },
+    {
+      "path": "test/fisco-logs.test.mjs",
+      "bytes": 1856
+    },
+    {
+      "path": "test/fisco.test.mjs",
+      "bytes": 2718
+    },
+    {
+      "path": "test/fixed-gateway.test.mjs",
+      "bytes": 4076
+    },
+    {
+      "path": "test/host-backend.test.mjs",
+      "bytes": 10384
+    },
+    {
+      "path": "test/receipt.test.mjs",
+      "bytes": 1488
+    },
+    {
+      "path": "test/role-system.test.mjs",
+      "bytes": 8302
+    },
+    {
+      "path": "test/rpc.test.mjs",
+      "bytes": 2347
+    },
+    {
+      "path": "test/server.test.mjs",
+      "bytes": 2509
+    },
+    {
+      "path": "test/stability.test.mjs",
+      "bytes": 6476
+    },
+    {
+      "path": "test/wallet.test.mjs",
+      "bytes": 3449
+    },
+    {
+      "path": "index.html",
+      "bytes": 426
+    },
+    {
+      "path": "recovery.html",
+      "bytes": 1058
+    },
+    {
+      "path": "diagnostics.html",
+      "bytes": 2895
+    },
+    {
+      "path": "verification.html",
+      "bytes": 5447
+    },
+    {
+      "path": "package.json",
+      "bytes": 1907
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 66434
+    },
+    {
+      "path": "vite.config.js",
+      "bytes": 501
+    },
+    {
+      "path": "README.md",
+      "bytes": 4000
+    },
+    {
+      "path": ".env.example",
+      "bytes": 397
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 202
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1079
+    },
+    {
+      "path": "data/app.sqlite",
+      "bytes": 28672
+    },
+    {
+      "path": "public/contract.json",
+      "bytes": 37652
+    },
+    {
+      "path": "public/deployment.conflux.json",
+      "bytes": 654
+    },
+    {
+      "path": "releases/chainvote-pages-v1.3.0.zip",
+      "bytes": 179656
+    }
+  ],
+  "core": {
+    "count": 26,
+    "bytes": 164994
+  },
+  "ownedSourceAndTests": {
+    "count": 68,
+    "bytes": 268983
+  },
+  "workspace": {
+    "bytes": 1198121572,
+    "count": 13917
+  }
+}

@@ -1,0 +1,33 @@
+✔ 自动锁定：闲置超时清除签名能力，活动触碰会重新计时（虚拟时钟） (353.8608ms)
+✔ 交易日志：保留所有未确认记录，按链隔离，已确认记录有界 (1.698ms)
+✖ 并发提交：同一账户两个并发调用最多只能广播一次 (38.3688ms)
+✔ 资料登录：过期 challenge 无法使用 (55.8735ms)
+✔ 资料登录：会话到期后需要重新签名登录 (54.5939ms)
+✔ 资料服务：第 121 次每分钟请求受到限流 (1454.872ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2179.5273
+
+✖ failing tests:
+
+test at docs\full-acceptance-20261031\additional-tests.mjs:24:1
+✖ 并发提交：同一账户两个并发调用最多只能广播一次 (38.3688ms)
+  AssertionError [ERR_ASSERTION]: same-account concurrent broadcasts must be serialized
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/i5125/Desktop/%E5%AE%9E%E8%B7%B52/chainvote/docs/full-acceptance-20261031/additional-tests.mjs:29:9)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

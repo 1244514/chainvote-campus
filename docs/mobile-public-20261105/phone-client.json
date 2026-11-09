@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2026-11-05T06:25:42.636Z",
+  "device": "Another mobile phone",
+  "network": "Cellular mobile data",
+  "provenance": "User explicitly reported phone voting complete and answered 手机流量",
+  "independentChainEvidence": "vote-confirmed.json",
+  "phoneReceiptDownload": "Not separately confirmed by user"
+}

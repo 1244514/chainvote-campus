@@ -1,0 +1,123 @@
+{
+  "scope": "LOCAL EVM ONLY — NOT SEPOLIA",
+  "chainId": 31337,
+  "deployment": {
+    "chainId": 31337,
+    "address": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+    "deploymentBlock": 1,
+    "transactionHash": "0x989e3f81be5ef5aeeec69a7b130a3ddc86f5980e9c8fe3edb4524a98de373465",
+    "admin": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+    "runtimeCodeHash": "0x4a85d9a07c616006598a376a4d07fe98c9d4d691b4779297677e52922aa4cc3b",
+    "deployedAt": "2026-10-28T06:18:18.414Z"
+  },
+  "transactions": [
+    {
+      "electionId": 1,
+      "voter": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+      "transactionHash": "0x18594786d21d29b27ce5e7e95cfbea717affeb22196bb2bcf4dc343a0009f0f5",
+      "blockNumber": 8
+    },
+    {
+      "electionId": 1,
+      "voter": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+      "transactionHash": "0x893ef6e28e7478123ad738c925b2be188ab2af1a3564bedb339866754152fcab",
+      "blockNumber": 9
+    },
+    {
+      "electionId": 1,
+      "voter": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+      "transactionHash": "0xd0891f074235b36d848fb74b6e64428157bbdb6bd1a912a9e72a2add3ceda2ed",
+      "blockNumber": 10
+    },
+    {
+      "electionId": 1,
+      "voter": "0xd03ea8624C8C5987235048901fB614fDcA89b117",
+      "transactionHash": "0x63ad63aa9753c5c6911098f3e69d88dcec37e54b8e1d28541a614680d981b7f8",
+      "blockNumber": 11
+    },
+    {
+      "electionId": 1,
+      "voter": "0x95cED938F7991cd0dFcb48F0a06a40FA1aF46EBC",
+      "transactionHash": "0x1df21ff9e8eede20b585e8b09a3cd247ebc64bc2fad0224359c787bb5a85ae4d",
+      "blockNumber": 12
+    },
+    {
+      "electionId": 2,
+      "voter": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+      "transactionHash": "0xb7e47f4e6171147d27c60555fd91a76ba92c932c7c2faa40eaea97b4acb6701f",
+      "blockNumber": 19
+    },
+    {
+      "electionId": 2,
+      "voter": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+      "transactionHash": "0x9c3d7bfe1cd1ebaea186542ed34625d9edc536231eb509d142986020bdfedc4d",
+      "blockNumber": 20
+    },
+    {
+      "electionId": 2,
+      "voter": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+      "transactionHash": "0x7342be62036b7caabcdf7aa8ab5f9673d8e44d9aa49e63176f4d6a6d23ab0d1a",
+      "blockNumber": 21
+    },
+    {
+      "electionId": 2,
+      "voter": "0xd03ea8624C8C5987235048901fB614fDcA89b117",
+      "transactionHash": "0x1ac0f960a55dae97fea4e6f69fa66b4824d0d071b56ef2aff025d919376cd8ca",
+      "blockNumber": 22
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "errors": [],
+    "electionId": 2,
+    "snapshotBlock": 29,
+    "snapshotHash": "0xb31e891429fac1c68733b33d74ed55fb28ed360e8dee051421b803b1a5cfe37d",
+    "chainTotal": 4,
+    "eventTotal": 4,
+    "uniqueVoters": 4,
+    "counts": [
+      1,
+      2,
+      1
+    ],
+    "options": [
+      "城市与自然",
+      "科技与想象",
+      "传统与新生"
+    ],
+    "logs": [
+      {
+        "voter": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+        "optionId": 1,
+        "timestamp": 1793168535,
+        "transactionHash": "0xb7e47f4e6171147d27c60555fd91a76ba92c932c7c2faa40eaea97b4acb6701f",
+        "blockNumber": 19,
+        "logIndex": 0
+      },
+      {
+        "voter": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "optionId": 2,
+        "timestamp": 1793168535,
+        "transactionHash": "0x9c3d7bfe1cd1ebaea186542ed34625d9edc536231eb509d142986020bdfedc4d",
+        "blockNumber": 20,
+        "logIndex": 0
+      },
+      {
+        "voter": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+        "optionId": 0,
+        "timestamp": 1793168535,
+        "transactionHash": "0x7342be62036b7caabcdf7aa8ab5f9673d8e44d9aa49e63176f4d6a6d23ab0d1a",
+        "blockNumber": 21,
+        "logIndex": 0
+      },
+      {
+        "voter": "0xd03ea8624C8C5987235048901fB614fDcA89b117",
+        "optionId": 1,
+        "timestamp": 1793168535,
+        "transactionHash": "0x1ac0f960a55dae97fea4e6f69fa66b4824d0d071b56ef2aff025d919376cd8ca",
+        "blockNumber": 22,
+        "logIndex": 0
+      }
+    ]
+  }
+}

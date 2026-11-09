@@ -1,0 +1,79 @@
+{
+  "at": "2026-11-05T05:31:01.956Z",
+  "scope": "Fresh read-only queries against actual public Conflux testnet",
+  "chainId": 71,
+  "address": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "runtimeMatched": true,
+  "admin": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+  "electionCount": 2,
+  "election1": {
+    "id": 1,
+    "organizer": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+    "title": "ChainVote 端到端测试 2026-10-30",
+    "description": "公共测试网功能验收：验证草稿、资格名单、发布、单次投票与链上独立核验。本活动仅供测试。",
+    "descriptionHash": "0x83d7f0b095c3e71df708eae821210b399bd44b506d2b0f3500d0cf82c5fc324d",
+    "startsAt": 1793286720,
+    "endsAt": 1793287800,
+    "published": true,
+    "eligibleCount": 1,
+    "totalVotes": 1,
+    "options": [
+      "功能验证通过",
+      "需要继续完善"
+    ],
+    "counts": [
+      1,
+      0
+    ],
+    "phase": 3
+  },
+  "election2": {
+    "id": 2,
+    "organizer": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+    "title": "ChainVote v1.1 全流程实测 2026-10-30",
+    "description": "真实 Conflux 公共测试网回归：创建草稿、空名单发布拦截、资格增删、发布锁定、投票、刷新恢复及公开计票。本活动仅用于软件测试。",
+    "descriptionHash": "0xc8f0a2b6d261f8505045b95d925ca5e0afe3cab5d2024b2da1cdda862c433156",
+    "startsAt": 1793340420,
+    "endsAt": 1793340600,
+    "published": true,
+    "eligibleCount": 1,
+    "totalVotes": 1,
+    "options": [
+      "全流程验证通过",
+      "发现问题待修复"
+    ],
+    "counts": [
+      1,
+      0
+    ],
+    "phase": 3
+  },
+  "audit2": {
+    "ok": true,
+    "errors": [],
+    "electionId": 2,
+    "snapshotBlock": 267047687,
+    "snapshotHash": "0x5254ae42352bac4a1cd167f07629c46929a85965d214a2b5954a373002688b6f",
+    "chainTotal": 1,
+    "eventTotal": 1,
+    "uniqueVoters": 1,
+    "counts": [
+      1,
+      0
+    ],
+    "options": [
+      "全流程验证通过",
+      "发现问题待修复"
+    ],
+    "logs": [
+      {
+        "voter": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "optionId": 0,
+        "timestamp": 1793340492,
+        "transactionHash": "0x6a7bbeaed0610ecd7d37a0b373fa8c0a72ad95820ff05240e727fe1001e7ed9d",
+        "blockNumber": 266518305,
+        "logIndex": 0
+      }
+    ]
+  }
+}

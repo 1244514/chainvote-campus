@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import solc from 'solc';
+const source = fs.readFileSync(new URL('../contracts/CampusVoting.sol', import.meta.url), 'utf8');
+const input = {language:'Solidity', sources:{'CampusVoting.sol':{content:source}}, settings:{optimizer:{enabled:true,runs:200},evmVersion:'paris',outputSelection:{'*':{'*':['abi','evm.bytecode.object','evm.deployedBytecode.object','evm.deployedBytecode.immutableReferences','metadata']}}}};
+const output=JSON.parse(solc.compile(JSON.stringify(input)));
+for(const e of output.errors??[]) console[e.severity==='error'?'error':'warn'](e.formattedMessage);
+if(output.errors?.some(e=>e.severity==='error')) process.exit(1);
+const c=output.contracts['CampusVoting.sol'].CampusVoting;
+const artifact={contractName:'CampusVoting',compiler:solc.version(),abi:c.abi,bytecode:'0x'+c.evm.bytecode.object,deployedBytecode:'0x'+c.evm.deployedBytecode.object,immutableReferences:c.evm.deployedBytecode.immutableReferences};
+fs.mkdirSync('artifacts',{recursive:true});fs.mkdirSync('public',{recursive:true});
+fs.writeFileSync('artifacts/CampusVoting.json',JSON.stringify(artifact,null,2));
+fs.writeFileSync('public/contract.json',JSON.stringify(artifact));
+fs.writeFileSync('artifacts/standard-input.json',JSON.stringify(input,null,2));
+console.log('CampusVoting compiled:',solc.version(),'bytecode',c.evm.bytecode.object.length/2,'bytes');

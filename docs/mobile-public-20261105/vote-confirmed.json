@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-11-05T06:23:13.629Z",
+  "scope": "Independent read-only RPC confirmation of phone-reported public-testnet vote",
+  "chainId": 71,
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "electionId": 3,
+  "phone": "0xb303fFf6d84d845FD529F23b2a3E5643cFfdc1A1",
+  "optionIndex": 0,
+  "optionText": "手机访问与投票正常",
+  "transactionHash": "0x56039749e269564a9ab0ac51e328f44bd5b5389fdf9084c15c3d1298e9f7b63d",
+  "receiptStatus": 1,
+  "blockNumber": 267050715,
+  "blockHash": "0x9d8529286e239c67864841fb7b2ae0a0bc432bf85a6ae791299d6c380d1b51e8",
+  "voteTimestamp": 1793859573,
+  "confirmationsAtSnapshot": 219,
+  "chainCounts": [
+    1,
+    0
+  ],
+  "chainTotal": 1,
+  "eventCount": 1,
+  "repeatVoteDeniedByReadOnlyCall": true,
+  "gasUsed": "162316",
+  "gasPrice": "20000000000",
+  "snapshotBlock": 267050933,
+  "explorer": "https://evmtestnet.confluxscan.org/tx/0x56039749e269564a9ab0ac51e328f44bd5b5389fdf9084c15c3d1298e9f7b63d",
+  "gasUsedTimesGasPriceCFX": "0.00324632"
+}

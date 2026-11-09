@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-05T05:39:18.899Z",
+  "scope": "ISOLATED LOCAL EVM, NOT PUBLIC TESTNET; read-only eth_call checks",
+  "stage": "voted",
+  "checks": [
+    {
+      "label": "重复投票拒绝",
+      "ok": true,
+      "expected": "AlreadyVoted",
+      "actual": "AlreadyVoted"
+    },
+    {
+      "label": "选票读取与选择一致",
+      "ok": true
+    }
+  ]
+}

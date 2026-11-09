@@ -1,0 +1,48 @@
+{
+  "name": "chainvote-campus",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "build": "npm run compile && vite build",
+    "dev": "vite --host 127.0.0.1",
+    "dev:maintenance": "vite --mode maintenance --host 127.0.0.1",
+    "build:maintenance": "npm run compile && vite build --mode maintenance --outDir test-results/maintenance-dist",
+    "server": "node server/index.mjs",
+    "host:start": "node scripts/start-host.mjs",
+    "host:demo": "npm run build && node scripts/host-demo.mjs start",
+    "host:status": "node scripts/host-demo.mjs status",
+    "host:stop": "node scripts/host-demo.mjs stop",
+    "host:backup": "node scripts/backup-host.mjs",
+    "fixed:start": "node scripts/host-fixed.mjs start",
+    "fixed:status": "node scripts/host-fixed.mjs status",
+    "fixed:stop": "node scripts/host-fixed.mjs stop",
+    "chain": "node scripts/local-chain.mjs",
+    "deploy:local": "node scripts/deploy.mjs --local",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "start": "node scripts/start-fisco.mjs",
+    "deploy:fisco": "node scripts/deploy.mjs --fisco",
+    "start:evm-test": "node scripts/start-local.mjs",
+    "check:fisco": "node scripts/check-fisco.mjs",
+    "check:conflux": "node --env-file-if-exists=.env scripts/conflux.mjs check",
+    "deploy:conflux": "npm run compile && node --env-file-if-exists=.env scripts/conflux.mjs deploy",
+    "verify:conflux": "node --env-file-if-exists=.env scripts/conflux.mjs verify",
+    "package:pages": "npm run build && powershell.exe -NoProfile -File scripts/package-pages.ps1"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  },
+  "devDependencies": {
+    "ganache": "7.9.2",
+    "solc": "0.8.30",
+    "vite": "6.4.5"
+  },
+  "overrides": {
+    "tmp": "0.2.7"
+  }
+}

@@ -1,0 +1,18 @@
+
+ ⛅️ wrangler 4.156.1
+────────────────────
+Total Upload: 4.46 KiB / gzip: 1.66 KiB
+Worker Startup Time: 2 ms
+Your Worker has access to the following bindings:
+Binding                                                              Resource                  
+env.FRONTEND_ORIGIN ("https://chainvote-campus-2026.pages.dev")      Environment Variable      
+
+Uploaded chainvote-host-api (3.78 sec)
+▲ [WARNING] Because your 'workers.dev' route is enabled and your 'preview_urls' setting is not in your wrangler.code-only.jsonc, Preview URLs will be enabled for this deployment by default.
+
+  To override this setting, you can disable Preview URLs by explicitly setting 'preview_urls = false' in your wrangler.code-only.jsonc.
+
+
+Deployed chainvote-host-api triggers (1.22 sec)
+  https://chainvote-host-api.1163557278.workers.dev
+Current Version ID: 9034a70c-b03d-48ca-ba8e-518b0d9243c0

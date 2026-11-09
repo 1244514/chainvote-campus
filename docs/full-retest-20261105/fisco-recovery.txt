@@ -1,0 +1,20 @@
+- main:
+  - heading "部署回执恢复" [level=1]
+  - paragraph: 查询 Conflux 或 FISCO 的部署回执，无需解锁账户，不会发送交易。网络、字节码与部署区块均核验通过后才恢复配置。
+  - paragraph:
+    - text: 区块链网络
+    - combobox "区块链网络":
+      - option "Conflux eSpace 公共测试网 · 71"
+      - option "FISCO BCOS 联盟链 · 20200" [selected]
+  - paragraph:
+    - text: RPC 地址
+    - textbox "RPC 地址": http://127.0.0.1:18546
+  - paragraph:
+    - text: 交易哈希
+    - textbox "交易哈希": "0x7aa245121fd056ca3959beb2b1073524c004d0cfaaa81bb5b38b5268d632412b"
+  - button "查询并核验"
+  - status: "部署成功，已恢复测试合约地址：0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD；区块 #6"
+  - generic: "{ \"blockHash\": \"0xd4b98ae120e13ced4520b724330a0831d7b74db5d00b078ffb6faf54ffebe7ee\", \"blockNumber\": \"0x6\", \"contractAddress\": \"0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD\", \"cumulativeGasUsed\": \"0x285df\", \"effectiveGasPrice\": \"0x0\", \"from\": \"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\", \"gasUsed\": \"0x285df\", \"logs\": [ { \"address\": \"0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD\", \"blockHash\": \"0xd4b98ae120e13ced4520b724330a0831d7b74db5d00b078ffb6faf54ffebe7ee\", \"blockNumber\": \"0x6\", \"data\": \"0x0000000000000000000000000000000000000000000000000000000000000001\", \"logIndex\": \"0x0\", \"removed\": false, \"topics\": [ \"0x25484c1b616fc81e4db0da6f37f28e988eaa67e1e29658548deb214e2b2e9706\", \"0x0000000000000000000000007c876574e1a062d943d8acd94edc56e9441bfe17\" ], \"transactionHash\": \"0x7aa245121fd056ca3959beb2b1073524c004d0cfaaa81bb5b38b5268d632412b\", \"transactionIndex\": \"0x307830\" } ], \"logsBloom\": \"0x00000000000000000000000000000000001000000000000000000000000000000000080000000000000000000000000000000000000080000000000000010000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000\", \"status\": \"0x1\", \"to\": null, \"transactionHash\": \"0x7aa245121fd056ca3959beb2b1073524c004d0cfaaa81bb5b38b5268d632412b\", \"transactionIndex\": \"0x0\", \"type\": \"0x0\" }"
+  - paragraph:
+    - link "返回投票系统":
+      - /url: /

@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-02T04:30:11.195Z",
+  "status": "running",
+  "version": "1.3.0",
+  "temporary": true,
+  "publicUrl": "https://call-oils-beaches-regarded.trycloudflare.com",
+  "apiHealth": "https://call-oils-beaches-regarded.trycloudflare.com/api/health",
+  "controllerPid": 37668,
+  "loopbackOnly": true,
+  "port": 8787,
+  "database": "C:\\Users\\i5125\\Desktop\\实践2\\chainvote\\data\\host-demo.sqlite",
+  "databaseUploaded": false,
+  "formalPagesVersion": "1.2.0",
+  "formalPagesUpdated": false,
+  "testsPassed": 87,
+  "publicApiChecksPassed": true,
+  "persistenceAfterRestartVerified": true,
+  "secondPhysicalDeviceVerified": false,
+  "firewallChanged": false,
+  "autoStartInstalled": false
+}

@@ -1,0 +1,20 @@
+
+ ⛅️ wrangler 4.156.1
+────────────────────
+Total Upload: 4.46 KiB / gzip: 1.66 KiB
+Your Worker has access to the following bindings:
+Binding                                                              Resource                  
+env.HOST_API (01a19b99-a1c5-7870-a35f-cccc31097b84)                  VPC Service               
+env.FRONTEND_ORIGIN ("https://chainvote-campus-2026.pages.dev")      Environment Variable      
+
+
+X [ERROR] A request to the Cloudflare API (/accounts/52d9ffd387ef293c3e10e780d6b98423/workers/scripts/chainvote-host-api/versions) failed.
+
+  Workers VPC binding configuration failed because your credentials are not authorized for the requested VPC resource. Use a user session or API token with access to Workers VPC and the referenced resource. [code: 10196]
+  To learn more about this error, visit: https://developers.cloudflare.com/workers-vpc/get-started/
+
+  
+  If you think this is a bug, please open an issue at: https://github.com/cloudflare/workers-sdk/issues/new/choose
+
+
+🪵  Logs were written to "C:\Users\i5125\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-11-02_14-51-04_528.log"

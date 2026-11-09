@@ -1,0 +1,87 @@
+{
+  "at": "2026-11-05T05:47:06.773Z",
+  "scope": "Real WSL FISCO BCOS 3.16.4 read-only verification; no fresh deployment or vote transaction",
+  "chainId": 20200,
+  "nodes": [
+    {
+      "port": 18545,
+      "version": "FISCO-BCOS-Web3RPC/3.16.4-MinSizeRel/Linux/g++/fb904507481607d24ca07a2743444ddf77500798",
+      "block": 22,
+      "hash": "0xfec0d3ecae80abb40e3ee743570c891d8ac175d4b543b9bcade13577b26b8b6c"
+    },
+    {
+      "port": 18546,
+      "version": "FISCO-BCOS-Web3RPC/3.16.4-MinSizeRel/Linux/g++/fb904507481607d24ca07a2743444ddf77500798",
+      "block": 22,
+      "hash": "0xfec0d3ecae80abb40e3ee743570c891d8ac175d4b543b9bcade13577b26b8b6c"
+    },
+    {
+      "port": 18547,
+      "version": "FISCO-BCOS-Web3RPC/3.16.4-MinSizeRel/Linux/g++/fb904507481607d24ca07a2743444ddf77500798",
+      "block": 22,
+      "hash": "0xfec0d3ecae80abb40e3ee743570c891d8ac175d4b543b9bcade13577b26b8b6c"
+    },
+    {
+      "port": 18548,
+      "version": "FISCO-BCOS-Web3RPC/3.16.4-MinSizeRel/Linux/g++/fb904507481607d24ca07a2743444ddf77500798",
+      "block": 22,
+      "hash": "0xfec0d3ecae80abb40e3ee743570c891d8ac175d4b543b9bcade13577b26b8b6c"
+    }
+  ],
+  "runtimeMatched": true,
+  "admin": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+  "electionCount": 3,
+  "election2": {
+    "id": 2,
+    "organizer": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+    "title": "FISCO 全流程验证 · 第二场",
+    "description": "本场用于验证国产联盟链上的创建、发布、一址一票、链上回执及独立计票。仅为功能测试。",
+    "descriptionHash": "0x79e7396d767f7a3578145ac292f7fef9329ca7eb73f1e89a407b5c39956dde11",
+    "startsAt": 1793190960,
+    "endsAt": 1793191320,
+    "published": true,
+    "eligibleCount": 1,
+    "totalVotes": 1,
+    "options": [
+      "方案甲",
+      "方案乙",
+      "方案丙"
+    ],
+    "counts": [
+      0,
+      1,
+      0
+    ],
+    "phase": 3
+  },
+  "audit": {
+    "ok": true,
+    "errors": [],
+    "electionId": 2,
+    "snapshotBlock": 22,
+    "snapshotHash": "0xfec0d3ecae80abb40e3ee743570c891d8ac175d4b543b9bcade13577b26b8b6c",
+    "chainTotal": 1,
+    "eventTotal": 1,
+    "uniqueVoters": 1,
+    "counts": [
+      0,
+      1,
+      0
+    ],
+    "options": [
+      "方案甲",
+      "方案乙",
+      "方案丙"
+    ],
+    "logs": [
+      {
+        "voter": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "optionId": 1,
+        "timestamp": 1793191089,
+        "transactionHash": "0x2fc30ee74d9f51f2341c063f4c48e05d27d485247a4cdeadfa71215ba5b8ffd6",
+        "blockNumber": 17,
+        "logIndex": 0
+      }
+    ]
+  }
+}

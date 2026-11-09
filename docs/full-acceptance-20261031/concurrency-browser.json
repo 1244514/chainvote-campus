@@ -1,0 +1,22 @@
+{
+  "scope": "LOCAL EVM two browser tabs, same voter, distinct ballots",
+  "votes": [
+    {
+      "electionId": 2,
+      "optionId": 0,
+      "hash": "0x3826a2e022d58160d8dd917e96e8976c8679fe5f6905a502829be4c53f44357d",
+      "nonce": 0,
+      "status": 1,
+      "block": 16
+    },
+    {
+      "electionId": 1,
+      "optionId": 0,
+      "hash": "0x194d806ece6b06731492db76987b1c21925c974e651cab82f8c5895d85fffd28",
+      "nonce": 1,
+      "status": 1,
+      "block": 17
+    }
+  ],
+  "ok": true
+}

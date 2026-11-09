@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FISCO 实链验证</title>
+<body><h1>FISCO 实链只读验证</h1><p>仅读取与模拟，不签名、不发送交易。</p>
+<label>活动编号 <input id="id" type="number" min="1" value="2"></label>
+<button id="verify">读取回执、复算计票并检查规则</button><button id="download" disabled>下载验证 JSON</button><button id="logs">检查原始投票日志查询</button><pre id="result"></pre>
+<script type="module">
+import {Contract,JsonRpcProvider} from 'ethers';
+import {auditElection,readElection,matchesRuntime} from './src/chain.js';
+import {checkFisco} from './src/networks.js';
+let report;
+const output=document.querySelector('#result'),account='0x7c876574e1a062D943d8AcD94edc56E9441BfE17',address='0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD';
+const stringify=value=>JSON.stringify(value,(_,v)=>typeof v==='bigint'?v.toString():v,2);
+document.querySelector('#logs').onclick=async()=>{
+ const rpc=async(method,params)=>{const r=await fetch('http://127.0.0.1:18546',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(10000),body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});return r.json();};
+ const results={receipt:await rpc('eth_getTransactionReceipt',['0x2fc30ee74d9f51f2341c063f4c48e05d27d485247a4cdeadfa71215ba5b8ffd6'])};
+ const topic=results.receipt.result?.logs?.[0]?.topics?.[0];
+ for(const [name,filter] of [['wideEmptyTopics',{fromBlock:'0x6',toBlock:'0x11',address,topics:[]}],['exactTopics',{fromBlock:'0x11',toBlock:'0x11',address,topics:[topic]}],['lowercaseEmpty',{fromBlock:'0x11',toBlock:'0x11',address:address.toLowerCase(),topics:[]}],['emptyTopics',{fromBlock:'0x11',toBlock:'0x11',address,topics:[]}]])results[name]=await rpc('eth_getLogs',[filter]);
+ output.textContent=stringify(results);
+};
+document.querySelector('#verify').onclick=async()=>{
+ let p;document.querySelector('#download').disabled=true;output.textContent='正在读取真实节点…';
+ try{
+  const id=Number(document.querySelector('#id').value),artifact=await fetch('/contract.json').then(r=>r.json());
+  p=new JsonRpcProvider('http://127.0.0.1:18546',undefined,{batchMaxCount:1});
+  const version=await checkFisco(p),c=new Contract(address,artifact.abi,p),e=await readElection(c,id),audit=await auditElection(c,p,id);
+  report={checkedAt:new Date().toISOString(),rpc:'http://127.0.0.1:18546',chainId:20200,version,address,election:e,audit,checks:[],receipts:[],nodes:[]};
+  const check=(name,pass,detail)=>report.checks.push({name,pass,detail});
+  check('运行字节码一致',matchesRuntime(await p.getCode(address),artifact));
+  check('活动已发布',e.published);
+  check('固定快照事件计票一致',audit.ok,audit.errors);
+  const rejected=async(name,fn,args,from,expected)=>{
+   try{await p.send('eth_call',[{from,to:address,data:c.interface.encodeFunctionData(fn,args)},'latest']);check(name,false,'调用意外成功');}
+   catch(err){const data=err.info?.error?.data||err.data;let reason;try{reason=c.interface.parseError(data)?.args?.[0];}catch{}check(name,reason===expected,{expected,reason:reason||err.shortMessage||err.message});}
+  };
+  await rejected('发布后资格名单锁定','setEligibility',[id,[account],false],account,'RulesFrozen');
+  await rejected('重复发布被拒绝','publishElection',[id],account,'AlreadyPublished');
+  await rejected('未授权账户不能管理组织方','setOrganizer',[account,true],'0x1111111111111111111111111111111111111111','NotAdmin');
+  if(e.phase===1||e.phase===3)await rejected('投票窗口外禁止投票','vote',[id,0],account,'VotingClosed');
+  if(e.phase===2){
+   await rejected('无资格地址不能投票','vote',[id,0],'0x1111111111111111111111111111111111111111','NotEligible');
+   if((await c.getVote(id,account))[0])await rejected('已投地址不能重复投票','vote',[id,0],account,'AlreadyVoted');
+  }
+  for(const block of [13,14,15]){
+   const b=await p.send('eth_getBlockByNumber',['0x'+block.toString(16),false]);
+   for(const hash of b?.transactions||[])report.receipts.push(await p.send('eth_getTransactionReceipt',[hash]));
+  }
+  for(const log of audit.logs)report.receipts.push(await p.send('eth_getTransactionReceipt',[log.transactionHash]));
+  report.nodes=await Promise.all([18545,18546,18547,18548].map(async port=>{
+   try{const response=await fetch('http://127.0.0.1:'+port,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(3000),body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getBlockByNumber',params:['0x'+audit.snapshotBlock.toString(16),false]})});const r=await response.json();return {port,snapshotBlock:audit.snapshotBlock,hash:r.result?.hash,match:r.result?.hash===audit.snapshotHash,error:r.error};}
+   catch(err){return {port,match:false,error:err.message};}
+  }));
+  report.ok=report.checks.every(c=>c.pass);output.textContent=stringify(report);document.querySelector('#download').disabled=false;
+ }catch(err){output.textContent=stringify({message:err.shortMessage||err.message,info:err.info,error:err.error,code:err.code});}finally{p?.destroy();}
+};
+document.querySelector('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stringify(report)],{type:'application/json'}));a.download='fisco-election-'+report.election.id+'-verification.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+</script></body></html>

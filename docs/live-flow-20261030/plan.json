@@ -1,0 +1,18 @@
+{
+  "title": "ChainVote v1.1 全流程实测 2026-10-30",
+  "starts": "2026-10-30T15:07",
+  "ends": "2026-10-30T15:10",
+  "network": 71,
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "account": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+  "qaAddress": "0x1D0E0506C9Cc86A5b9803b3f38B131de84Ed8d68",
+  "createHash": "0xa0251f63bbab6a349ac1313725d3cdd75ff4f4c000d55d7580fd432ea44461a3",
+  "addEligibilityHash": "0x67ca8ed90d4beea29e6217ef6a7c9bdd189d661c58431ff2a3feeaedab86664b",
+  "removeEligibilityHash": "0xeb482a2813a01df83077a3ec5928a832053e663359d1e74fc672de97151b9ef9",
+  "publishHash": "0x5d896b43b1a09303c75ac254a246de7e03de2847c4c356781e21de25d4c6b0c7",
+  "electionId": 2,
+  "publicActivityUrl": "https://chainvote-campus-2026.pages.dev/?network=conflux&rpc=https%3A%2F%2Fevmtestnet.confluxrpc.com&contract=0x32b252b0edbd4699375efb3e1075faea8aef2ead&election=2",
+  "voteHash": "0x6a7bbeaed0610ecd7d37a0b373fa8c0a72ad95820ff05240e727fe1001e7ed9d",
+  "finalBrowserSnapshot": 266518469,
+  "finalBrowserBlockHash": "0x012110b0ff25f4790535983a4734537aebc0ee3ec9209c9d60ce96b9f10ade33"
+}

@@ -1,0 +1,12 @@
+
+> chainvote-campus@1.1.0 check:fisco
+> node scripts/check-fisco.mjs
+
+{
+  "network": "FISCO BCOS",
+  "rpc": "http://127.0.0.1:18545",
+  "chainId": 20200,
+  "version": "FISCO-BCOS-Web3RPC/3.16.4-MinSizeRel/Linux/g++/fb904507481607d24ca07a2743444ddf77500798",
+  "blockNumber": 22,
+  "note": "Node read passed; not a deployment or voting test."
+}

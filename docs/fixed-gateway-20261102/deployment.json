@@ -1,0 +1,12 @@
+{
+  "version": "1.3.0",
+  "site": "https://chainvote-campus-2026.pages.dev",
+  "deploymentId": "afcb7168-591a-47ab-a2ec-cdfb766d65c1",
+  "api": "https://chainvote-host-api.1163557278.workers.dev",
+  "database": "data/app.sqlite",
+  "filesMatched": 8,
+  "testsPassed": 95,
+  "zipBytes": 179656,
+  "zipSha256": "B819F173B70DD68A22F738DBB1342DCCB9E00E833A327F82EC1E58A11A61B6F1",
+  "completedAt": "2026-11-02T15:00:42.125Z"
+}

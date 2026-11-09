@@ -1,0 +1,7 @@
+{
+  "at": "2026-11-02T04:28:15.4568389Z",
+  "failedTemporaryUrl": "https://entitled-laid-parcel-sing.trycloudflare.com",
+  "localAPIHealthy": true,
+  "publicFailure": "TLS connection closed in HTTPS client and browser",
+  "action": "Restart temporary tunnel, retain database; no firewall or proxy settings changed"
+}

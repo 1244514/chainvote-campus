@@ -1,0 +1,15 @@
+{
+  "scope": "LOCAL EVM TIME CONTROL ONLY",
+  "mode": "active",
+  "before": 1793461248,
+  "target": 1793462882,
+  "seconds": 1634,
+  "result": {
+    "ok": true,
+    "timestamp": 1793462917
+  },
+  "phases": [
+    2,
+    2
+  ]
+}

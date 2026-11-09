@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-01T07:47:38.240Z",
+  "version": "1.1.1",
+  "published": true,
+  "environment": "Production",
+  "deploymentId": "8efbec23-fa39-4815-97bc-0bb466e1008e",
+  "url": "https://chainvote-campus-2026.pages.dev/",
+  "browserVersionObserved": "1.1.1",
+  "elections": 2,
+  "totalVotes": 2,
+  "publicAudit": {
+    "electionId": 2,
+    "ok": true,
+    "snapshotBlock": 266701147,
+    "snapshotHash": "0xe02664b80f44cfbc52c9806ec662fc65602b0e224f994cb1e53873e6b738a5a3",
+    "chainTotal": 1,
+    "eventTotal": 1,
+    "uniqueVoters": 1,
+    "counts": [
+      1,
+      0
+    ]
+  },
+  "chainWritesThisRelease": false
+}

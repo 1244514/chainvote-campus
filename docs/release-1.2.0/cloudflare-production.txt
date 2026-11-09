@@ -1,0 +1,42 @@
+Deployments
+Metrics
+Custom domains
+Settings
+Create deployment
+Production
+Domains:
+chainvote-campus-2026.pages.dev
+Environment
+Source
+Deployment
+Status
+Production
+main
+https://3799da17.chainvote-campus-2026.pages.dev
+2 minutes ago
+Details
+All deployments
+Environment
+Source
+Deployment
+Status
+Production
+main
+https://3799da17.chainvote-campus-2026.pages.dev
+2 minutes ago
+Details
+Production
+main
+https://8efbec23.chainvote-campus-2026.pages.dev
+an hour ago
+Details
+Production
+main
+https://992b0a9f.chainvote-campus-2026.pages.dev
+2 days ago
+Details
+Production
+main
+https://251a33d3.chainvote-campus-2026.pages.dev
+2 days ago
+Details

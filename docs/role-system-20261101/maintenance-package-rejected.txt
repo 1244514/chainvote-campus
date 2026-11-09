@@ -1,0 +1,8 @@
+Maintenance builds must not be published to the official Pages project
+At C:\Users\i5125\Desktop\实践2\chainvote\test-results\role-system-20261101\package-negative\scripts\package-pages.ps1:5 
+char:69
++ ... ntenance') {throw 'Maintenance builds must not be published to the of ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Maintenance bui...l Pages project:String) [], RuntimeException
+    + FullyQualifiedErrorId : Maintenance builds must not be published to the official Pages project
+ 

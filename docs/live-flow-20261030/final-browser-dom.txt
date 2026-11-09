@@ -1,0 +1,88 @@
+- complementary:
+  - link "ChainVote EVERY VOTE COUNTS":
+    - /url: "#"
+    - text: ChainVote
+    - generic: EVERY VOTE COUNTS
+  - generic: WORKSPACE
+  - navigation "主导航":
+    - button "投票广场":
+      - text: 投票广场
+    - button "我的选票":
+      - text: 我的选票
+    - button "我的账户":
+      - text: 我的账户
+    - button "组织方工作台":
+      - text: 组织方工作台
+    - button "链上核验":
+      - text: 链上核验
+    - button "网络与部署":
+      - text: 网络与部署
+    - button "使用指南":
+      - text: 使用指南
+  - strong: 每一票，都有据可查。
+  - text: 规则由智能合约执行
+  - text: 结果可独立复核
+  - generic: CHAINVOTE
+  - generic: v1.1.0
+- banner:
+  - text: 工作空间
+  - generic: /
+  - strong: 链上核验
+  - button "Conflux eSpace 公共测试网 已连接": Conflux eSpace 公共测试网 已连接
+  - button "创建账户":
+    - text: 创建账户
+- main:
+  - generic: ONCHAIN GOVERNANCE
+  - heading "每个结果，都可以复算。" [level=1]
+  - paragraph: 从合约部署区块起读取投票事件，在同一区块快照下独立核对票数。
+  - heading "选择核验活动" [level=2]
+  - generic: 活动编号
+  - spinbutton "活动编号": "2"
+  - button "开始链上核验":
+    - text: 开始链上核验
+  - paragraph: 核验过程只读取区块链，无需连接钱包或支付 Gas。结果仅代表所示快照区块。
+  - strong: 核验通过 · 链上统计与事件记录一致
+  - generic: 合约总票数
+  - generic: "1"
+  - generic: 事件复算票数
+  - generic: "1"
+  - generic: 独立投票地址
+  - generic: "1"
+  - generic: 核验区块
+  - generic: "266518469"
+  - paragraph: 区块哈希：0x012110b0ff25f4790535983a4734537aebc0ee3ec9209c9d60ce96b9f10ade33
+  - table:
+    - rowgroup:
+      - row "选项 合约事件复算":
+        - columnheader "选项"
+        - columnheader "合约事件复算"
+    - rowgroup:
+      - row "全流程验证通过 1 票":
+        - cell "全流程验证通过"
+        - cell "1 票"
+      - row "发现问题待修复 0 票":
+        - cell "发现问题待修复"
+        - cell "0 票"
+  - button "下载核验报告":
+    - text: 下载核验报告
+  - heading "公开选票记录" [level=2]
+  - table:
+    - rowgroup:
+      - row "投票者地址 选项 区块 交易":
+        - columnheader "投票者地址"
+        - columnheader "选项"
+        - columnheader "区块"
+        - columnheader "交易"
+    - rowgroup:
+      - 'row "0x7c876574…fE17 全流程验证通过 #266518305 0x6a7bbeaed0…ed9d"':
+        - cell "0x7c876574…fE17"
+        - cell "全流程验证通过"
+        - cell "#266518305"
+        - cell "0x6a7bbeaed0…ed9d":
+          - link "0x6a7bbeaed0…ed9d":
+            - /url: https://evmtestnet.confluxscan.org/tx/0x6a7bbeaed0610ecd7d37a0b373fa8c0a72ad95820ff05240e727fe1001e7ed9d
+            - text: 0x6a7bbeaed0…ed9d
+  - paragraph: 页面最多展示最近 100 条，下载报告包含本次核验的全部记录。
+- contentinfo:
+  - generic: © 2026 ChainVote · 校园电子投票
+  - generic: 公开可核验 · 钱包自主签名 · 每场每地址一票

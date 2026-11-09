@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {WalletVault} from '../../src/wallet-vault.js';
+const walletPath='C:/Users/i5125/Downloads/chainvote-wallet-0x938aFD15de6BfEf8972150DCCcC74Ea4102e8D26.json';
+const reportPath='C:/Users/i5125/Downloads/chainvote-audit-2 (2).json';
+const state=new Map(),storage={getItem:key=>state.get(key)??null,setItem:(key,value)=>state.set(key,value)};
+const vault=new WalletVault(storage);
+vault.importBackup(fs.readFileSync(walletPath,'utf8'));
+assert.equal(vault.unlocked,false);
+await vault.unlock('QA-reopen-20261104!');
+assert.equal(vault.active.address,'0x938aFD15de6BfEf8972150DCCcC74Ea4102e8D26');
+vault.lock();
+const report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
+assert.equal(report.ok,true);assert.equal(report.chainTotal,1);assert.equal(report.eventTotal,1);assert.deepEqual(report.counts,[1,0]);
+fs.copyFileSync(reportPath,'docs/retest-20261104/downloaded-audit.json');
+const result={at:new Date().toISOString(),downloadedWalletBackupValid:true,recoveredSameAddress:true,recoveryScope:'Downloaded browser backup imported and decrypted in an independent in-memory WalletVault',downloadedAuditValid:true,auditSnapshot:report.snapshotBlock,counts:report.counts};
+fs.writeFileSync('docs/retest-20261104/downloads.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));

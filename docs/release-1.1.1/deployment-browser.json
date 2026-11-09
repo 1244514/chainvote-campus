@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-01T07:46:59.197Z",
+  "environment": "Production",
+  "project": "chainvote-campus-2026",
+  "version": "1.1.1",
+  "deploymentLinks": [
+    {
+      "href": "https://8efbec23.chainvote-campus-2026.pages.dev",
+      "text": "https://8efbec23.chainvote-campus-2026.pages.dev"
+    },
+    {
+      "href": "/52d9ffd387ef293c3e10e780d6b98423/pages/view/chainvote-campus-2026/8efbec23-fa39-4815-97bc-0bb466e1008e",
+      "text": "Details"
+    },
+    {
+      "href": "https://8efbec23.chainvote-campus-2026.pages.dev",
+      "text": "https://8efbec23.chainvote-campus-2026.pages.dev"
+    },
+    {
+      "href": "/52d9ffd387ef293c3e10e780d6b98423/pages/view/chainvote-campus-2026/8efbec23-fa39-4815-97bc-0bb466e1008e",
+      "text": "Details"
+    }
+  ],
+  "source": "Actual Cloudflare success page and refreshed production deployment list"
+}

@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const before=JSON.parse(fs.readFileSync('docs/fixed-gateway-20261102/api-before.json'));
+const db=new DatabaseSync('data/app.sqlite',{readOnly:true});
+const row=db.prepare('SELECT display_name FROM profiles WHERE address=?').get(before.wallet.toLowerCase());
+assert.equal(row.display_name,before.profile.displayName);
+const sessions=db.prepare('SELECT token FROM sessions').all();
+assert(sessions.every(row=>row.token.startsWith('sha256:')));
+db.close();
+const result={at:new Date().toISOString(),fixtureAddress:before.wallet,testProfilePresent:true,plaintextSessionRows:0,sessionRowCount:sessions.length};
+fs.writeFileSync('docs/fixed-gateway-20261102/sqlite-verification.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));

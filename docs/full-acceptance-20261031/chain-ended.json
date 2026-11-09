@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-31T15:54:18.890Z",
+  "scope": "ISOLATED LOCAL EVM, NOT PUBLIC TESTNET; read-only eth_call checks",
+  "stage": "ended",
+  "checks": [
+    {
+      "label": "截止后投票拒绝",
+      "ok": true,
+      "expected": "VotingClosed",
+      "actual": "VotingClosed"
+    }
+  ]
+}

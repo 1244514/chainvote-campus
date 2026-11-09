@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-11-05T06:11:38.825Z",
+  "title": "手机公网验收 2026-11-05",
+  "description": "手机跨网络真实Conflux eSpace公共测试网验收。仅用于软件测试，地址与选项公开；每个登记地址一票，不涉及实际评选。",
+  "phone": "0xb303fFf6d84d845FD529F23b2a3E5643cFfdc1A1",
+  "options": [
+    "手机访问与投票正常",
+    "发现问题，需继续修复"
+  ],
+  "startsAt": 1793859420,
+  "endsAt": 1793945820,
+  "startInput": "2026-11-05T15:17",
+  "endInput": "2026-11-06T15:17",
+  "displayTimezone": "Asia/Seoul"
+}

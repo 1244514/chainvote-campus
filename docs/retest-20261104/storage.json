@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-04T05:41:47.691Z",
+  "oldFixturePresent": true,
+  "plaintextSessionRows": 0,
+  "backup": "data\\backups\\app-2026-11-04T05-41-47-680Z-42016.sqlite",
+  "restoredCopy": "test-results/retest-20261104/restored-backup.sqlite",
+  "integrityCheck": "ok",
+  "fixturePresentInRestoredCopy": true
+}

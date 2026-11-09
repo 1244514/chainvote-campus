@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-01T08:29:24.778Z",
+  "origin": "https://chainvote-campus-2026.pages.dev/",
+  "version": "1.2.0",
+  "ok": true,
+  "files": [
+    {
+      "path": "assets/main-BvKkMIHW.js",
+      "httpStatus": 200,
+      "bytes": 159331,
+      "sha256": "14f175ddf8b5dd19b852b402b52146dee517e4d33f8a697e6676e41f0b01e375",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/main-DiKBPDgX.css",
+      "httpStatus": 200,
+      "bytes": 16759,
+      "sha256": "a34cbedde2c5ec014a3462d4e2fba428bf69b6f0c8bf3e92a98c0a37cd2b6d1e",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/recovery-CCHfENCS.js",
+      "httpStatus": 200,
+      "bytes": 1835,
+      "sha256": "5f09b19e488c94184221a994190b6d7dbe8c4f63c7ef7caaae687857dcdc82eb",
+      "matchesLocal": true
+    },
+    {
+      "path": "assets/site-policy-DSI5OK6W.js",
+      "httpStatus": 200,
+      "bytes": 272234,
+      "sha256": "ee88b7272f77020bb5df9dfe84a8f256bf996f560e95f5132ce8096883d2123e",
+      "matchesLocal": true
+    },
+    {
+      "path": "index.html",
+      "httpStatus": 200,
+      "bytes": 604,
+      "sha256": "955d67a5dcacfcf06dd126f2b71a012528bf10f0c3be1498ed493ef961d69c32",
+      "matchesLocal": true
+    },
+    {
+      "path": "recovery.html",
+      "httpStatus": 200,
+      "bytes": 1165,
+      "sha256": "d0a6941d53113b2b2dd254eee6c7d2ecdba40400e0fba0a1e182ce37f0477393",
+      "matchesLocal": true
+    },
+    {
+      "path": "contract.json",
+      "httpStatus": 200,
+      "bytes": 37652,
+      "sha256": "992182c05a5e51d511417fd5299c337637eb70a9c942571634522203bf100732",
+      "matchesLocal": true
+    },
+    {
+      "path": "deployment.conflux.json",
+      "httpStatus": 200,
+      "bytes": 654,
+      "sha256": "51e3df9d676ce790ad77f5894a9f83e096e49c8eaacff5eb1a74cb71f16a7e3b",
+      "matchesLocal": true
+    }
+  ],
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "chainId": 71,
+  "packageSha256": "cb305c5f0fdf803a1cba9df18fe2c716d2813fa1626de9f3dd084d5b9444c6eb"
+}

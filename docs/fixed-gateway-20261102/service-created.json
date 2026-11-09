@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-02T09:32:01.022Z",
+  "name": "chainvote-local-api",
+  "serviceId": "01a19b99-a1c5-7870-a35f-cccc31097b84",
+  "tunnelId": "c222119d-6faf-4c22-b9f3-f3037d25b7da",
+  "type": "http",
+  "host": "127.0.0.1",
+  "httpPort": 8787,
+  "httpsPort": null,
+  "tunnelStatus": "Healthy"
+}

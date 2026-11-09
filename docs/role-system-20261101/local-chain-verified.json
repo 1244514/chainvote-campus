@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-01T08:23:07.524Z",
+  "scope": "LOCAL GANACHE EVM ONLY; actual browser-created wallets and transactions",
+  "runtimeMatched": true,
+  "admin": "0xd0a1a6708f92B5b9D6f4086889b1927A003e5534",
+  "organizerRevoked": true,
+  "voterEligible": true,
+  "voterHasVoted": true,
+  "adminHasNoVoteEligibility": true,
+  "voteNonce": 0,
+  "audit": {
+    "ok": true,
+    "errors": [],
+    "electionId": 1,
+    "snapshotBlock": 11,
+    "snapshotHash": "0x50d6cd11f7dd64e223ab6dc42bb05b241aba00aa4fb0eaca74da95cd412b0275",
+    "chainTotal": 1,
+    "eventTotal": 1,
+    "uniqueVoters": 1,
+    "counts": [
+      1,
+      0
+    ],
+    "options": [
+      "同意",
+      "不同意"
+    ],
+    "logs": [
+      {
+        "voter": "0x7A3f51B334dE8877a71ffdb40aA29a6a77104b84",
+        "optionId": 0,
+        "timestamp": 1793523047,
+        "transactionHash": "0x7d9c80dd7df05a957d457a36c0e896ce56395e656b1d121bea64f2ad6cccbbbe",
+        "blockNumber": 11,
+        "logIndex": 0
+      }
+    ]
+  }
+}

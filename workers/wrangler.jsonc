@@ -1,0 +1,16 @@
+{
+  "name": "chainvote-host-api",
+  "account_id": "52d9ffd387ef293c3e10e780d6b98423",
+  "main": "host-gateway.mjs",
+  "compatibility_date": "2026-11-02",
+  "workers_dev": true,
+  "vars": {
+    "FRONTEND_ORIGIN": "https://chainvote-campus-2026.pages.dev"
+  },
+  "vpc_services": [
+    {
+      "binding": "HOST_API",
+      "service_id": "01a19b99-a1c5-7870-a35f-cccc31097b84"
+    }
+  ]
+}

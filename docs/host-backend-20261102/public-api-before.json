@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-02T04:21:11.665Z",
+  "phase": "before",
+  "publicUrl": "https://obtaining-aged-arbitrary-tucson.trycloudflare.com",
+  "ok": true,
+  "scope": "HTTPS through Cloudflare Tunnel; test client on administrator machine; not a second physical device",
+  "wallet": "0xf7C50F0a3d9dF427729EeF2404046cB2626c8EC1",
+  "profile": {
+    "address": "0xf7c50f0a3d9df427729eef2404046cb2626c8ec1",
+    "displayName": "公网重启持久化测试",
+    "updatedAt": 1793593271228
+  },
+  "unauthorizedDenied": true,
+  "untrustedOriginDenied": true,
+  "privateFilesDenied": true,
+  "replayDenied": true,
+  "logoutRevoked": true,
+  "persistentAfterRestart": false
+}

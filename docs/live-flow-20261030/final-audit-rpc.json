@@ -1,0 +1,32 @@
+{
+  "source": "Direct read-only RPC verification, not a browser download",
+  "at": "2026-10-30T06:12:19.074Z",
+  "chainId": 71,
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "ok": true,
+  "errors": [],
+  "electionId": 2,
+  "snapshotBlock": 266518542,
+  "snapshotHash": "0x8cccc975707b999158e4da0f208f978caa21b859af8390a91de36da9b64ef7cd",
+  "chainTotal": 1,
+  "eventTotal": 1,
+  "uniqueVoters": 1,
+  "counts": [
+    1,
+    0
+  ],
+  "options": [
+    "全流程验证通过",
+    "发现问题待修复"
+  ],
+  "logs": [
+    {
+      "voter": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "optionId": 0,
+      "timestamp": 1793340492,
+      "transactionHash": "0x6a7bbeaed0610ecd7d37a0b373fa8c0a72ad95820ff05240e727fe1001e7ed9d",
+      "blockNumber": 266518305,
+      "logIndex": 0
+    }
+  ]
+}

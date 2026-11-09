@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-30T06:06:38.988Z",
+  "network": 71,
+  "scope": "read-only eth_call on real Conflux testnet; no rejected transaction was broadcast",
+  "mode": "scheduled",
+  "election": {
+    "id": 2,
+    "organizer": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+    "title": "ChainVote v1.1 全流程实测 2026-10-30",
+    "description": "真实 Conflux 公共测试网回归：创建草稿、空名单发布拦截、资格增删、发布锁定、投票、刷新恢复及公开计票。本活动仅用于软件测试。",
+    "descriptionHash": "0xc8f0a2b6d261f8505045b95d925ca5e0afe3cab5d2024b2da1cdda862c433156",
+    "startsAt": 1793340420,
+    "endsAt": 1793340600,
+    "published": true,
+    "eligibleCount": 1,
+    "totalVotes": 0,
+    "options": [
+      "全流程验证通过",
+      "发现问题待修复"
+    ],
+    "counts": [
+      0,
+      0
+    ],
+    "phase": 1
+  },
+  "checks": [
+    {
+      "label": "发布后不能修改名单（eth_call）",
+      "ok": true,
+      "expected": "RulesFrozen",
+      "actual": "RulesFrozen"
+    },
+    {
+      "label": "开始前不能投票（eth_call）",
+      "ok": true,
+      "expected": "VotingClosed",
+      "actual": "VotingClosed"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-11-05T06:25:53.388Z",
+  "scope": "Full scan from contract deployment block using project auditElection against real Conflux public testnet",
+  "ok": true,
+  "errors": [],
+  "electionId": 3,
+  "snapshotBlock": 267050939,
+  "snapshotHash": "0x00766a053cec01a8a075f8b9b45a7872a0e0c2b8319229098e7bbcbfb6a42f2d",
+  "chainTotal": 1,
+  "eventTotal": 1,
+  "uniqueVoters": 1,
+  "counts": [
+    1,
+    0
+  ],
+  "options": [
+    "手机访问与投票正常",
+    "发现问题，需继续修复"
+  ],
+  "logs": [
+    {
+      "voter": "0xb303fFf6d84d845FD529F23b2a3E5643cFfdc1A1",
+      "optionId": 0,
+      "timestamp": 1793859573,
+      "transactionHash": "0x56039749e269564a9ab0ac51e328f44bd5b5389fdf9084c15c3d1298e9f7b63d",
+      "blockNumber": 267050715,
+      "logIndex": 0
+    }
+  ]
+}

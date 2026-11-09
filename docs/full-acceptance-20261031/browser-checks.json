@@ -1,0 +1,278 @@
+[
+  {
+    "id": "CFG-REMOTE-HTTP",
+    "result": "PASS",
+    "details": "远程 HTTP RPC 在本机校验阶段被拒绝",
+    "at": "2026-10-31T12:52:11.360Z"
+  },
+  {
+    "id": "CFG-ADDRESS",
+    "result": "PASS",
+    "details": "非法合约地址被拒绝",
+    "at": "2026-10-31T12:52:21.044Z"
+  },
+  {
+    "id": "CFG-CHAIN-ID",
+    "result": "PASS",
+    "details": "FISCO 配置指向本地 chain 71 时拒绝连接",
+    "at": "2026-10-31T12:53:45.782Z"
+  },
+  {
+    "id": "CFG-RUNTIME",
+    "result": "PASS",
+    "details": "无合约代码地址未通过运行字节码校验",
+    "at": "2026-10-31T12:54:20.134Z"
+  },
+  {
+    "id": "DEPLOY-CONSENT",
+    "result": "PASS",
+    "details": "未勾选确认时拒绝部署",
+    "at": "2026-10-31T12:54:27.172Z"
+  },
+  {
+    "id": "ACCOUNT-EMPTY-STATE",
+    "result": "FAIL",
+    "details": "尚无本机账户时，页面仍显示“账户已锁定”，容易误导",
+    "at": "2026-10-31T12:54:45.806Z"
+  },
+  {
+    "id": "ACCOUNT-PASSWORD-MISMATCH",
+    "result": "PASS",
+    "details": "两次密码不一致时没有创建账户",
+    "at": "2026-10-31T12:54:52.431Z"
+  },
+  {
+    "id": "ACCOUNT-WEAK-PASSWORD",
+    "result": "PASS",
+    "details": "短密码被 WalletVault 拒绝，未留下账户",
+    "at": "2026-10-31T12:55:04.019Z"
+  },
+  {
+    "id": "ACCOUNT-CREATE",
+    "result": "PASS",
+    "details": "隔离管理员钱包创建成功，初始余额 0，自动解锁；地址复制一致",
+    "at": "2026-10-31T12:55:19.347Z"
+  },
+  {
+    "id": "ACCOUNT-LOCK",
+    "result": "PASS",
+    "details": "手动锁定清除已解锁状态并出现密码输入框",
+    "at": "2026-10-31T12:55:26.254Z"
+  },
+  {
+    "id": "ACCOUNT-WRONG-PASSWORD",
+    "result": "PASS",
+    "details": "错误密码尝试后账户保持锁定；短暂错误提示未及时捕获，自动化加密测试另已验证",
+    "at": "2026-10-31T12:56:07.530Z"
+  },
+  {
+    "id": "ACCOUNT-UNLOCK",
+    "result": "PASS",
+    "details": "正确密码恢复同一地址的签名能力",
+    "at": "2026-10-31T12:56:16.381Z"
+  },
+  {
+    "id": "DEPLOY-NO-BALANCE",
+    "result": "PASS",
+    "details": "零余额部署在签名前被拦截，未广播交易",
+    "at": "2026-10-31T12:56:49.698Z"
+  },
+  {
+    "id": "SIGN-AFTER-IDLE-LOCK",
+    "result": "PASS",
+    "details": "实际长时间闲置后旧部署签名请求被拒绝，未广播交易",
+    "at": "2026-10-31T15:18:54.040Z"
+  },
+  {
+    "id": "DEPLOY-SUCCESS",
+    "result": "PASS",
+    "details": "本地隔离链部署成功，运行字节码校验通过，创建者成为管理员",
+    "at": "2026-10-31T15:21:02.567Z"
+  },
+  {
+    "id": "ROLE-DEFAULT-DENY",
+    "result": "PASS",
+    "details": "新建组织方钱包默认无创建活动权限",
+    "at": "2026-10-31T15:21:46.480Z"
+  },
+  {
+    "id": "ROLE-ADMIN-UI",
+    "result": "PASS",
+    "details": "管理员可见授权及撤销入口，新组织方不可见",
+    "at": "2026-10-31T15:22:48.162Z"
+  },
+  {
+    "id": "ROLE-GRANT",
+    "result": "PASS",
+    "details": "管理员授权交易成功",
+    "at": "2026-10-31T15:23:21.203Z"
+  },
+  {
+    "id": "CREATE-DUPLICATE-OPTIONS",
+    "result": "PASS",
+    "details": "重复选项在签名前被拒绝",
+    "at": "2026-10-31T15:23:55.599Z"
+  },
+  {
+    "id": "CREATE-TIME",
+    "result": "PASS",
+    "details": "结束时间不晚于开始时间被拒绝",
+    "at": "2026-10-31T15:24:02.916Z"
+  },
+  {
+    "id": "SIGN-CANCEL-DRAFT",
+    "result": "PASS",
+    "details": "取消签名后草稿标题及选项仍完整保留，未新增交易",
+    "at": "2026-10-31T15:24:15.401Z"
+  },
+  {
+    "id": "CREATE-ORGANIZER-ACTIVITY",
+    "result": "PASS",
+    "details": "授权后的独立组织方创建活动 A 成功",
+    "at": "2026-10-31T15:26:00.317Z"
+  },
+  {
+    "id": "ELIGIBILITY-BATCH-CANCEL",
+    "result": "PASS",
+    "details": "151个唯一地址自动分150+1；第二批取消后第一批150已确认且提示1/2",
+    "at": "2026-10-31T15:27:42.415Z"
+  },
+  {
+    "id": "ELIGIBILITY-ADD-REMOVE",
+    "result": "PASS",
+    "details": "补交后151人，批量移除150个占位地址后仅剩投票者1人",
+    "at": "2026-10-31T15:29:59.537Z"
+  },
+  {
+    "id": "ELIGIBILITY-READ",
+    "result": "PASS",
+    "details": "事件重建名单与合约人数一致，只剩独立投票者地址",
+    "at": "2026-10-31T15:30:06.281Z"
+  },
+  {
+    "id": "ROLE-ADMIN-SELF-REVOKE",
+    "result": "PASS",
+    "details": "管理员自身组织方权限撤销被拒绝",
+    "at": "2026-10-31T15:30:19.813Z"
+  },
+  {
+    "id": "BROWSER-WEB-LOCKS-BROADCAST",
+    "result": "PASS",
+    "details": "修复版浏览器经 Web Locks 成功签名并创建活动 B",
+    "at": "2026-10-31T15:39:15.808Z"
+  },
+  {
+    "id": "ROLE-REVOKE-UI",
+    "result": "PASS",
+    "details": "撤销后创建表单消失；仍可查看原来创建的活动 A，不能看到管理员 B 为自己创建",
+    "at": "2026-10-31T15:40:44.370Z"
+  },
+  {
+    "id": "ACCOUNT-EMPTY-STATE-FIXED",
+    "result": "PASS",
+    "details": "修复版无账户页面显示“尚未创建或导入账户”",
+    "at": "2026-10-31T15:43:27.524Z"
+  },
+  {
+    "id": "BACKUP-IMPORT-BROWSER",
+    "result": "FAIL",
+    "details": "独立端口存储导入备份并解锁，恢复地址与源钱包一致；原自动比较因剪贴板桥接不可用返回FAIL，需按页面恢复地址判定",
+    "at": "2026-10-31T15:47:02.637Z"
+  },
+  {
+    "id": "BROWSER-CROSS-TAB-NONCE",
+    "result": "PASS",
+    "details": "两个标签页同时提交两场选票均成功，链上 nonce 分别0和1，无nonce冲突",
+    "at": "2026-10-31T15:52:07.277Z"
+  },
+  {
+    "id": "PROFILE-CANCEL",
+    "result": "PASS",
+    "details": "资料服务签名登录可取消，未进入昵称保存状态",
+    "at": "2026-10-31T15:52:16.830Z"
+  },
+  {
+    "id": "PROFILE-LOGIN-SAVE",
+    "result": "PASS",
+    "details": "浏览器签名登录成功，SQLite昵称保存并按文本转义显示",
+    "at": "2026-10-31T15:52:49.164Z"
+  },
+  {
+    "id": "PROFILE-RELOAD-FROM-DB",
+    "result": "PASS",
+    "details": "再次签名登录后从后端重新读回原昵称",
+    "at": "2026-10-31T15:52:52.400Z"
+  },
+  {
+    "id": "HOME-FILTER-SEARCH",
+    "result": "PASS",
+    "details": "结束筛选2场、标题搜索匹配1场、无匹配空态正确",
+    "at": "2026-10-31T15:55:06.289Z"
+  },
+  {
+    "id": "RESPONSIVE-390",
+    "result": "INVALID",
+    "details": "旧视口设置未生效，原截图实际为桌面宽度；由RESPONSIVE-390-VERIFIED替代",
+    "at": "2026-10-31T15:55:12.983Z"
+  },
+  {
+    "id": "RESPONSIVE-390-VERIFIED",
+    "result": "PASS",
+    "details": "CDP实际CSS视口390×844，document宽度/滚动宽度均390；已保存新截图并恢复视口",
+    "at": "2026-11-01T04:48:39.414Z"
+  },
+  {
+    "id": "BACKUP-IMPORT-ADDRESS-VERIFIED",
+    "result": "PASS",
+    "details": "已存截图backup-restored.jpg显示解锁后的恢复地址0xc1658BF042AeBD6a8924187ccFeb810e71e6c61D，与restore-expected.json一致；不依赖失效的剪贴板桥接",
+    "at": "2026-11-01T04:48:39.416Z"
+  },
+  {
+    "id": "DEPLOY-RECOVERY-BROWSER",
+    "result": "PASS",
+    "details": "新隔离链：普通投票交易被拒绝；真正部署交易通过字节码与部署区块核验并恢复配置，无钱包操作",
+    "at": "2026-11-01T04:48:39.417Z"
+  },
+  {
+    "id": "AUDIT-INVALID-ID",
+    "result": "PASS",
+    "details": "不存在的活动999显示活动不存在，没有生成成功报告",
+    "at": "2026-11-01T04:48:49.814Z"
+  },
+  {
+    "id": "AUDIT-READ-ONLY-BROWSER",
+    "result": "PASS",
+    "details": "最终隔离链，未创建/解锁账户；快照区块7，合约总票1、事件1、独立地址1，计数[0,1]一致；公开记录显示实际选项",
+    "at": "2026-11-01T04:49:00.603Z"
+  },
+  {
+    "id": "RECEIPT-PUBLIC-READ",
+    "result": "PASS",
+    "details": "独立端口无本机账户，按公开地址参数重新检索到活动1选项2、区块6、正确交易hash；已点击下载",
+    "at": "2026-11-01T04:49:06.057Z"
+  },
+  {
+    "id": "SHARE-LINK",
+    "result": "PASS",
+    "details": "活动链接复制内容包含network=conflux、当前RPC、正确contract和election=1；未携带voter参数",
+    "at": "2026-11-01T04:50:01.112Z"
+  },
+  {
+    "id": "HELP-PAGE",
+    "result": "PASS",
+    "details": "指南能打开并说明现实身份审核、资格发布后冻结、公开选项及测试网用途",
+    "at": "2026-11-01T04:50:01.113Z"
+  },
+  {
+    "id": "EXPORT-FILES-VERIFIED",
+    "result": "PASS",
+    "details": "Downloads中两个正式.json文件已完成；已复制证据并核对活动、合约、票数[0,1]、区块6及交易hash，非.crdownload",
+    "at": "2026-11-01T04:50:48.844Z"
+  },
+  {
+    "id": "RESPONSIVE-ACCOUNT-SETTINGS",
+    "result": "PASS",
+    "details": "实际CSS视口390×844，账户页和网络配置页document宽度/滚动宽度均390；已恢复视口",
+    "at": "2026-11-01T04:50:48.845Z"
+  }
+]

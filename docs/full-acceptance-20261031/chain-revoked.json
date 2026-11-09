@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-31T15:30:25.732Z",
+  "scope": "ISOLATED LOCAL EVM, NOT PUBLIC TESTNET; read-only eth_call checks",
+  "stage": "revoked",
+  "checks": [
+    {
+      "label": "撤销后不能创建新活动",
+      "ok": true
+    },
+    {
+      "label": "撤销组织方后创建被合约拒绝",
+      "ok": true,
+      "expected": "NotOrganizer",
+      "actual": "NotOrganizer"
+    },
+    {
+      "label": "原创建者仍可管理自己的未发布活动",
+      "ok": true
+    }
+  ]
+}

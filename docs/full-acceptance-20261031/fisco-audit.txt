@@ -1,0 +1,36 @@
+
+> chainvote-campus@1.1.1 verify
+> node scripts/verify.mjs 0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD 2
+
+{
+  "chainId": 20200,
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "ok": true,
+  "errors": [],
+  "electionId": 2,
+  "snapshotBlock": 22,
+  "snapshotHash": "0xfec0d3ecae80abb40e3ee743570c891d8ac175d4b543b9bcade13577b26b8b6c",
+  "chainTotal": 1,
+  "eventTotal": 1,
+  "uniqueVoters": 1,
+  "counts": [
+    0,
+    1,
+    0
+  ],
+  "options": [
+    "方案甲",
+    "方案乙",
+    "方案丙"
+  ],
+  "logs": [
+    {
+      "voter": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "optionId": 1,
+      "timestamp": 1793191089,
+      "transactionHash": "0x2fc30ee74d9f51f2341c063f4c48e05d27d485247a4cdeadfa71215ba5b8ffd6",
+      "blockNumber": 17,
+      "logIndex": 0
+    }
+  ]
+}

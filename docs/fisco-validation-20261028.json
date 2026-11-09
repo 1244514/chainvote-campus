@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-28",
+  "network": "FISCO BCOS Air",
+  "version": "3.16.4",
+  "chainId": 20200,
+  "rpc": "http://127.0.0.1:18546",
+  "contract": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+  "voter": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+  "electionId": 2,
+  "transactions": [
+    {
+      "action": "deploy",
+      "block": 6,
+      "hash": "0x7aa245121fd056ca3959beb2b1073524c004d0cfaaa81bb5b38b5268d632412b",
+      "status": 1
+    },
+    {
+      "action": "create",
+      "block": 13,
+      "hash": "0x81a4ac1d26ff10c80c41836e2093fd9650f70364e2aecdac1c3b7992d6889f08",
+      "status": 1
+    },
+    {
+      "action": "eligibility",
+      "block": 14,
+      "hash": "0x4511f10e6874097e6dca9fa1467b7a626d452760b047d770e6ce59595153b9a2",
+      "status": 1
+    },
+    {
+      "action": "publish",
+      "block": 15,
+      "hash": "0x0b4cb77b768ab43781f98e826bd3aecbe20b583ff9da0161f10552eb676bf4c6",
+      "status": 1
+    },
+    {
+      "action": "vote",
+      "block": 17,
+      "hash": "0x2fc30ee74d9f51f2341c063f4c48e05d27d485247a4cdeadfa71215ba5b8ffd6",
+      "status": 1
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "snapshotBlock": 17,
+    "snapshotHash": "0xf3a170d7a06409e4232be475ec5ac6a96d4ff05d1ce99030798e89a9d70156f4",
+    "chainTotal": 1,
+    "eventTotal": 1,
+    "uniqueVoters": 1,
+    "counts": [
+      0,
+      1,
+      0
+    ],
+    "options": [
+      "方案甲",
+      "方案乙",
+      "方案丙"
+    ],
+    "errors": []
+  },
+  "confirmedRejections": [
+    "RulesFrozen",
+    "AlreadyPublished",
+    "NotAdmin",
+    "NotEligible",
+    "AlreadyVoted"
+  ],
+  "validation": {
+    "targetedTestsPassed": 12,
+    "productionBuildPassed": true,
+    "publicReceiptVisible": true,
+    "userConfirmedMainPageAudit": true,
+    "browserDownloadsUserConfirmed": true,
+    "downloadEvidence": "User confirmed both vote-receipt-2.json and chainvote-audit-2.json were downloaded; file contents were not independently re-read."
+  },
+  "nodeSnapshotMatches": {
+    "18545": true,
+    "18546": true,
+    "18547": true,
+    "18548": true
+  },
+  "pending": [],
+  "evidenceSource": "Observed browser transactions, raw RPC receipts, independently decoded event audit and user confirmation. This is a local consortium-chain test, not a public-network deployment.",
+  "closingAudit": {
+    "ok": true,
+    "phase": 3,
+    "snapshotBlock": 18,
+    "snapshotHash": "0x80254dfed75ecc938d8624643038801e11184942d5e3e1644a6a085416c2fc1e",
+    "chainTotal": 1,
+    "eventTotal": 1,
+    "uniqueVoters": 1,
+    "counts": [
+      0,
+      1,
+      0
+    ],
+    "rejection": "VotingClosed",
+    "errors": []
+  },
+  "node0Recovery": {
+    "oldPid": 5456,
+    "newPid": 6791,
+    "dataPreserved": true,
+    "snapshotBlock": 18,
+    "snapshotHash": "0x80254dfed75ecc938d8624643038801e11184942d5e3e1644a6a085416c2fc1e",
+    "verifiedFourNodesAgree": true
+  },
+  "status": "Requested local FISCO real-transaction browser workflow verified"
+}

@@ -1,0 +1,9 @@
+{"phoneVoteConfirmed":true,"transactionHash":"0x56039749e269564a9ab0ac51e328f44bd5b5389fdf9084c15c3d1298e9f7b63d","block":267050715,"option":"手机访问与投票正常","counts":[1,0],"repeatDenied":true}
+{"auditProgress":266463799,"to":267050939}
+{"auditProgress":266563799,"to":267050939}
+{"auditProgress":266663799,"to":267050939}
+{"auditProgress":266763799,"to":267050939}
+{"auditProgress":266863799,"to":267050939}
+{"auditProgress":266963799,"to":267050939}
+{"auditProgress":267050939,"to":267050939}
+{"fullAuditOk":true,"snapshot":267050939,"counts":[1,0],"uniqueVoters":1}

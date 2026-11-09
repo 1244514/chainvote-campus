@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {Wallet} from 'ethers';
+const phase=process.argv[2];if(!['before','after'].includes(phase))throw Error('Use before or after');
+const host=JSON.parse(fs.readFileSync('data/host-demo-state.json','utf8')),origin=host.publicUrl;
+const request=(route,{method='GET',body,token,site=origin}={})=>fetch(origin+route,{method,headers:{Origin:site,...(body?{'Content-Type':'application/json'}:{}),...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(20000)});
+const health=await(await request('/api/health')).json();assert.equal(health.dataScope,'demo');assert.equal(health.service,'chainvote-profile-api');
+const fixturePath='test-results/host-backend-20261102/remote-client-keystore.json',password='Disposable-public-api-fixture-20261102!';
+let wallet;
+if(fs.existsSync(fixturePath))wallet=await Wallet.fromEncryptedJson(fs.readFileSync(fixturePath,'utf8'),password);
+else{wallet=Wallet.createRandom();fs.writeFileSync(fixturePath,await wallet.encrypt(password));}
+assert.equal((await request('/api/profile')).status,401);
+assert.equal((await request('/api/health',{site:'https://untrusted.example'})).status,403);
+for(const route of ['/data/host-demo.sqlite','/.env','/server/app.mjs','/data/host-demo-state.json'])assert.equal((await request(route)).status,404);
+const challenge=await(await request('/api/auth/challenge',{method:'POST',body:{address:wallet.address}})).json();
+assert(challenge.message.startsWith('ChainVote wallet profile sign-in\nOrigin: '+origin));
+const proof={nonce:challenge.nonce,signature:await wallet.signMessage(challenge.message)};
+const login=await request('/api/auth/verify',{method:'POST',body:proof});assert.equal(login.status,200);const {token}=await login.json();
+assert.equal((await request('/api/auth/verify',{method:'POST',body:proof})).status,401);
+const nickname='公网重启持久化测试';
+if(phase==='before')assert.equal((await request('/api/profile',{method:'PUT',body:{displayName:nickname},token})).status,200);
+const profile=await(await request('/api/profile',{token})).json();assert.equal(profile.displayName,nickname);assert.equal(profile.address,wallet.address.toLowerCase());
+assert.equal((await request('/api/session',{method:'DELETE',token})).status,200);assert.equal((await request('/api/profile',{token})).status,401);
+const result={at:new Date().toISOString(),phase,publicUrl:origin,ok:true,scope:'HTTPS through Cloudflare Tunnel; test client on administrator machine; not a second physical device',wallet:wallet.address,profile,unauthorizedDenied:true,untrustedOriginDenied:true,privateFilesDenied:true,replayDenied:true,logoutRevoked:true,persistentAfterRestart:phase==='after'};
+fs.writeFileSync('docs/host-backend-20261102/public-api-'+phase+'.json',JSON.stringify(result,null,2));console.log(JSON.stringify({phase,ok:true,publicUrl:origin,persistentAfterRestart:phase==='after'}));

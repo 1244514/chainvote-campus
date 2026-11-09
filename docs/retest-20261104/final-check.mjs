@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const browser=JSON.parse(fs.readFileSync('docs/retest-20261104/browser-results.json','utf8'));
+const state=JSON.parse(fs.readFileSync('data/host-fixed-state.json','utf8'));
+assert.equal(state.status,'running');
+const control=await fetch('http://127.0.0.1:'+state.controlPort+'/status',{headers:{Authorization:'Bearer '+state.controlToken},signal:AbortSignal.timeout(5000)});
+assert.equal(control.status,200);
+const response=await fetch(state.publicUrl+'/api/health',{headers:{Origin:'https://chainvote-campus-2026.pages.dev'},signal:AbortSignal.timeout(20000)});
+assert.equal(response.status,200);const health=await response.json();assert.equal(health.dataScope,'host');
+assert(browser.noVoteRecordsForNewAccount&&browser.lockedAtEnd&&browser.serviceConnectedAtEnd);
+const tests=fs.readFileSync('docs/retest-20261104/tests.txt','utf8');assert(/pass 95/.test(tests)&&/fail 0/.test(tests));
+const publicRead=JSON.parse(fs.readFileSync('docs/retest-20261104/public-read.json','utf8'));
+assert(publicRead.runtimeMatched&&publicRead.audit2.ok);
+const result={at:new Date().toISOString(),version:'1.3.0',site:'https://chainvote-campus-2026.pages.dev',publicApi:state.publicUrl,controllerPid:state.pid,serviceRunning:true,health,testsPassed:95,testsFailed:0,publicRuntimeMatched:true,publicAuditOk:true,browserAuditSnapshot:browser.auditSnapshot,browserTestFinished:true,limitation:'All clients ran on administrator computer; not a second-device WAN acceptance test',remainingImprovement:'Historical receipt scan takes minutes and has no detailed progress indicator'};
+fs.writeFileSync('docs/retest-20261104/final-status.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

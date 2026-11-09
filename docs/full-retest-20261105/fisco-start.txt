@@ -1,0 +1,8 @@
+try to start node0
+try to start node1
+try to start node2
+try to start node3
+[32m node0 start successfully pid=675[0m
+[32m node1 start successfully pid=677[0m
+[32m node3 start successfully pid=681[0m
+[32m node2 start successfully pid=679[0m

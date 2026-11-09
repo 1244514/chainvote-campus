@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const url='https://chainvote-campus-2026.pages.dev/';
+const page=await fetch(url,{signal:AbortSignal.timeout(30000)});
+if(!page.ok)throw Error('Public page HTTP '+page.status);
+const html=await page.text();
+const asset=html.match(/src="([^"]+\.js)"/)[1];
+const bundleResponse=await fetch(new URL(asset,url),{signal:AbortSignal.timeout(30000)});
+if(!bundleResponse.ok)throw Error('Public bundle HTTP '+bundleResponse.status);
+const bundle=await bundleResponse.text();
+const match=bundle.match(/const\s+([A-Za-z_$]\w*)="(\d+\.\d+\.\d+)",[A-Za-z_$]\w*=\{version:\1\}/);
+const result={at:new Date().toISOString(),url,pageStatus:page.status,asset,version:match?.[2]||null,hasNewEmptyAccountMessage:bundle.includes('尚未创建或导入账户')};
+fs.writeFileSync('docs/full-acceptance-20261031/public-version.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));

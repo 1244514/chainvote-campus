@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-04T05:44:37.895Z",
+  "downloadedWalletBackupValid": true,
+  "recoveredSameAddress": true,
+  "recoveryScope": "Downloaded browser backup imported and decrypted in an independent in-memory WalletVault",
+  "downloadedAuditValid": true,
+  "auditSnapshot": 266960159,
+  "counts": [
+    1,
+    0
+  ]
+}

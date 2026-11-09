@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-04T05:48:48.072Z",
+  "browser": "ChatGPT in-app browser",
+  "testAddress": "0x938aFD15de6BfEf8972150DCCcC74Ea4102e8D26",
+  "created": true,
+  "backupDownloaded": true,
+  "reloadRetainedAddress": true,
+  "reloadLocked": true,
+  "wrongPasswordDenied": true,
+  "correctPasswordUnlockedSameAddress": true,
+  "signedLogin": true,
+  "nicknameSaved": true,
+  "afterReloadSignedLoginReadSameNickname": true,
+  "ordinaryAccountHasNoAdminOrOrganizerMenus": true,
+  "participationDeniedForBothElections": true,
+  "noVoteRecordsForNewAccount": true,
+  "logout": true,
+  "lockedAtEnd": true,
+  "serviceConnectedAtEnd": true,
+  "audit2Ok": true,
+  "auditSnapshot": 266960159,
+  "noPublicChainWrites": true
+}

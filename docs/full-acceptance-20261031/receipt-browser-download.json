@@ -1,0 +1,11 @@
+{
+  "chainId": 71,
+  "contract": "0x63bbf6167d3b72287f79d8072007f0545667336e",
+  "voter": "0x43E1C96295F986aA825eA3b3862c82CbC082599B",
+  "electionId": 1,
+  "optionId": 1,
+  "timestamp": 1793509078,
+  "transactionHash": "0x22ab93c97c1f6059d59f83637854dd8597c58cf83ed06a10d59a7eaf5b47a8d5",
+  "blockNumber": 6,
+  "logIndex": 0
+}

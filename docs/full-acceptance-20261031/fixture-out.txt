@@ -1,0 +1,1 @@
+{"scope":"LOCAL TEST FIXTURE ONLY","frontend":"http://127.0.0.1:5180","rpc":"http://127.0.0.1:51391","api":"http://127.0.0.1:51392","control":"http://127.0.0.1:51393","chainId":71}
