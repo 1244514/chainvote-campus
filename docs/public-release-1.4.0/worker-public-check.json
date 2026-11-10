@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/api/health",
+    "method": "GET",
+    "status": 200,
+    "cors": "https://chainvote-campus-2026.pages.dev",
+    "methods": null
+  },
+  {
+    "path": "/api/roster",
+    "method": "GET",
+    "status": 401,
+    "cors": "https://chainvote-campus-2026.pages.dev",
+    "methods": null
+  },
+  {
+    "path": "/api/roster",
+    "method": "OPTIONS",
+    "status": 204,
+    "cors": "https://chainvote-campus-2026.pages.dev",
+    "methods": "GET,POST,OPTIONS"
+  },
+  {
+    "path": "/api/roster/12345678-1234-1234-1234-123456789abc",
+    "method": "OPTIONS",
+    "status": 204,
+    "cors": "https://chainvote-campus-2026.pages.dev",
+    "methods": "PUT,DELETE,OPTIONS"
+  },
+  {
+    "path": "/data/app.sqlite",
+    "method": "GET",
+    "status": 404,
+    "cors": "https://chainvote-campus-2026.pages.dev",
+    "methods": null
+  }
+]

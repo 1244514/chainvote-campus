@@ -1,0 +1,21 @@
+{
+  "pages": {
+    "id": "aa789acf-3029-4c60-9615-652fb83dc78d",
+    "environment": "production",
+    "url": "https://aa789acf.chainvote-campus-2026.pages.dev/"
+  },
+  "worker": {
+    "id": "c2278de1-1e60-481a-bc3b-a719266b1cbd",
+    "source": "quick_editor",
+    "strategy": "percentage",
+    "versions": [
+      {
+        "version_id": "5f55ed87-5ddf-40a1-aeea-0ce859b3740d",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-11-10T03:29:11.695984Z"
+  },
+  "sourceCommit": "95c8d37",
+  "version": "1.4.0"
+}

@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-10T03:37:54.295Z",
+  "checks": [
+    {
+      "check": "public challenge",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "check": "public wallet signature login",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "check": "session bound to signed wallet",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "check": "ordinary wallet cannot access management roster",
+      "status": 403,
+      "ok": true
+    },
+    {
+      "check": "challenge replay rejected",
+      "status": 401,
+      "ok": true
+    },
+    {
+      "check": "untrusted origin rejected",
+      "status": 403,
+      "ok": true
+    },
+    {
+      "check": "public logout",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "check": "revoked session rejected",
+      "status": 401,
+      "ok": true
+    }
+  ],
+  "noProfileWrite": true,
+  "noChainWrite": true
+}

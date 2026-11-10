@@ -1,0 +1,93 @@
+{
+  "at": "2026-11-10T03:36:57.551Z",
+  "version": "1.4.0",
+  "site": "https://chainvote-campus-2026.pages.dev",
+  "files": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 604,
+      "sha256": "e0628a634e40e187385a0cf513d2f98758120469e1eec885e0e208f3b1f2f777",
+      "matches": true
+    },
+    {
+      "file": "recovery.html",
+      "status": 200,
+      "bytes": 1165,
+      "sha256": "2e9c07d988ba26dc374f6543581a41bebc8e8d3ead0d64f957374969cf6bcb73",
+      "matches": true
+    },
+    {
+      "file": "contract.json",
+      "status": 200,
+      "bytes": 37652,
+      "sha256": "992182c05a5e51d511417fd5299c337637eb70a9c942571634522203bf100732",
+      "matches": true
+    },
+    {
+      "file": "deployment.conflux.json",
+      "status": 200,
+      "bytes": 654,
+      "sha256": "51e3df9d676ce790ad77f5894a9f83e096e49c8eaacff5eb1a74cb71f16a7e3b",
+      "matches": true
+    },
+    {
+      "file": "assets/main-Bd-S0kHK.js",
+      "status": 200,
+      "bytes": 177407,
+      "sha256": "349d9bc4a093a6ea4bd04261da916b49f15513202dbff0112651c8d14c94b216",
+      "matches": true
+    },
+    {
+      "file": "assets/main-D-xj6WnR.css",
+      "status": 200,
+      "bytes": 17491,
+      "sha256": "ed4db609af1e149942566196b69b897a03e2fa8a9408819961434ec43156a84d",
+      "matches": true
+    },
+    {
+      "file": "assets/recovery-FfRyoRNw.js",
+      "status": 200,
+      "bytes": 1835,
+      "sha256": "91b0b767c47cc78b1912d1965c04ef92dd3a0e7be7dce3e93e5f4919217c807d",
+      "matches": true
+    },
+    {
+      "file": "assets/site-policy-B8cDDJuV.js",
+      "status": 200,
+      "bytes": 273026,
+      "sha256": "7bb2d8f04bd5a9d5a55c5af6eb3f342cb58a4bd03ba5060a487fa85e9c2e448e",
+      "matches": true
+    }
+  ],
+  "api": [
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "status": 200,
+      "body": "{\"ok\":true,\"service\":\"chainvote-profile-api\",\"storage\":\"sqlite\",\"votingAuthority\":\"smart-contract\",\"dataScope\":\"host\"}",
+      "cors": "https://chainvote-campus-2026.pages.dev"
+    },
+    {
+      "path": "/api/roster",
+      "method": "GET",
+      "status": 401,
+      "body": "{\"error\":\"Sign in with your wallet\"}",
+      "cors": "https://chainvote-campus-2026.pages.dev"
+    },
+    {
+      "path": "/api/profile",
+      "method": "GET",
+      "status": 401,
+      "body": "{\"error\":\"Sign in with your wallet\"}",
+      "cors": "https://chainvote-campus-2026.pages.dev"
+    },
+    {
+      "path": "/api/roster",
+      "method": "OPTIONS",
+      "status": 204,
+      "body": "",
+      "cors": "https://chainvote-campus-2026.pages.dev"
+    }
+  ]
+}
