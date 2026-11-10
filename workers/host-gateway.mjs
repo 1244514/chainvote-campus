@@ -3,7 +3,8 @@ const routes=new Map([
   ['/api/auth/challenge',['POST']],
   ['/api/auth/verify',['POST']],
   ['/api/profile',['GET','PUT']],
-  ['/api/session',['DELETE']]
+  ['/api/session',['DELETE']],
+  ['/api/roster',['GET','POST']]
 ]);
 const maximumBody=8192;
 const response=(status,data,origin)=>{
@@ -22,7 +23,7 @@ export default {
     const cors=incomingOrigin||undefined;
     if(url.protocol!=='https:')return response(400,{error:'HTTPS is required'},cors);
     if(url.pathname==='/'&&request.method==='GET')return response(200,{service:'chainvote-host-gateway',backendHealth:'/api/health'},cors);
-    const methods=routes.get(url.pathname);
+    const methods=routes.get(url.pathname)||(/^\/api\/roster\/[a-f0-9-]{36}$/.test(url.pathname)?['PUT','DELETE']:undefined);
     if(!methods)return response(404,{error:'Not found'},cors);
     if(request.method==='OPTIONS'){
       return new Response(null,{status:204,headers:{...(cors?{'Access-Control-Allow-Origin':cors,Vary:'Origin'}:{}),'Access-Control-Allow-Methods':methods.join(',')+',OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization','Access-Control-Max-Age':'600'}});

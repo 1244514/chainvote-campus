@@ -6,6 +6,7 @@ export function navigationItems(access,maintenance=false){
   if(access.authenticated)items.push(['participation','ballot','我的参与'],['receipts','ballot','我的选票']);
   items.push(['wallet','wallet','我的账户']);
   if(access.canManage)items.push(['organizer','users',access.organizer?'组织方工作台':'我的活动管理']);
+  if(access.canManage)items.push(['roster','users','人员名册']);
   if(access.admin)items.push(['admin','shield','管理员中心']);
   items.push(['audit','shield','公开核验'],['settings','settings','系统信息']);
   if(access.admin||maintenance)items.push(['maintenance','settings',maintenance?'开发维护环境':'系统维护']);
@@ -13,6 +14,7 @@ export function navigationItems(access,maintenance=false){
 }
 
 export function canVisit(page,access,maintenance=false){
+  if(page==='roster')return access.canManage;
   if(page==='admin')return access.admin;
   if(page==='maintenance')return maintenance||access.admin;
   if(['participation','organizer'].includes(page))return access.authenticated;
