@@ -1,0 +1,22 @@
+
+> chainvote-campus@1.4.0 build:maintenance
+> npm run compile && vite build --mode maintenance --outDir test-results/maintenance-dist
+
+
+> chainvote-campus@1.4.0 compile
+> node scripts/compile.mjs
+
+CampusVoting compiled: 0.8.30+commit.73712a01.Emscripten.clang bytecode 7906 bytes
+vite v6.4.5 building for maintenance...
+transforming...
+✓ 173 modules transformed.
+rendering chunks...
+computing gzip size...
+test-results/maintenance-dist/release-policy.json               0.04 kB │ gzip:   0.06 kB
+test-results/maintenance-dist/index.html                        0.60 kB │ gzip:   0.44 kB
+test-results/maintenance-dist/recovery.html                     1.17 kB │ gzip:   0.78 kB
+test-results/maintenance-dist/assets/main-D-xj6WnR.css         17.49 kB │ gzip:   4.82 kB
+test-results/maintenance-dist/assets/recovery-hC3FemvK.js       1.84 kB │ gzip:   1.01 kB
+test-results/maintenance-dist/assets/main-BC_6TFtm.js         177.41 kB │ gzip:  69.05 kB
+test-results/maintenance-dist/assets/site-policy-Dfw2Lc5Q.js  273.03 kB │ gzip: 102.98 kB
+✓ built in 937ms
