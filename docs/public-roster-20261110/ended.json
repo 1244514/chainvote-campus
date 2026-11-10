@@ -1,0 +1,142 @@
+{
+  "at": "2026-11-10T07:49:55.701Z",
+  "mode": "ended",
+  "focus": 6,
+  "block": 267534961,
+  "chainTimestamp": 1794296976,
+  "secondsToStart": -276,
+  "secondsToEnd": -156,
+  "checks": [
+    {
+      "name": "correct public chain",
+      "actual": 71,
+      "expected": 71,
+      "ok": true
+    },
+    {
+      "name": "C published",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "C qualified count",
+      "actual": 2,
+      "expected": 2,
+      "ok": true
+    },
+    {
+      "name": "A and C owner qualified",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "B owner not automatically qualified",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "name": "B independently selects C",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "C excludes person C",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "name": "C published roster frozen",
+      "expected": "RulesFrozen",
+      "actual": "RulesFrozen",
+      "ok": true
+    },
+    {
+      "name": "C ended",
+      "actual": 3,
+      "expected": 3,
+      "ok": true
+    },
+    {
+      "name": "closed C has no unintended votes",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "name": "C closes for eligible unvoted person",
+      "expected": "VotingClosed",
+      "actual": "VotingClosed",
+      "ok": true
+    },
+    {
+      "name": "original three activities unchanged",
+      "actual": "[{\"id\":1,\"election\":[\"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\",\"ChainVote 端到端测试 2026-10-30\",\"公共测试网功能验收：验证草稿、资格名单、发布、单次投票与链上独立核验。本活动仅供测试。\",\"0x83d7f0b095c3e71df708eae821210b399bd44b506d2b0f3500d0cf82c5fc324d\",\"1793286720\",\"1793287800\",true,\"1\",\"1\"],\"results\":[[\"功能验证通过\",\"需要继续完善\"],[\"1\",\"0\"]]},{\"id\":2,\"election\":[\"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\",\"ChainVote v1.1 全流程实测 2026-10-30\",\"真实 Conflux 公共测试网回归：创建草稿、空名单发布拦截、资格增删、发布锁定、投票、刷新恢复及公开计票。本活动仅用于软件测试。\",\"0xc8f0a2b6d261f8505045b95d925ca5e0afe3cab5d2024b2da1cdda862c433156\",\"1793340420\",\"1793340600\",true,\"1\",\"1\"],\"results\":[[\"全流程验证通过\",\"发现问题待修复\"],[\"1\",\"0\"]]},{\"id\":3,\"election\":[\"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\",\"手机公网验收 2026-11-05\",\"手机跨网络真实Conflux eSpace公共测试网验收。仅用于软件测试，地址与选项公开；每个登记地址一票，不涉及实际评选。\",\"0xacd28fbfd19b638ee983048d3881cdbe14d5c744443265437d6c480b64515227\",\"1793859420\",\"1793945820\",true,\"1\",\"1\"],\"results\":[[\"手机访问与投票正常\",\"发现问题，需继续修复\"],[\"1\",\"0\"]]}]",
+      "expected": "[{\"id\":1,\"election\":[\"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\",\"ChainVote 端到端测试 2026-10-30\",\"公共测试网功能验收：验证草稿、资格名单、发布、单次投票与链上独立核验。本活动仅供测试。\",\"0x83d7f0b095c3e71df708eae821210b399bd44b506d2b0f3500d0cf82c5fc324d\",\"1793286720\",\"1793287800\",true,\"1\",\"1\"],\"results\":[[\"功能验证通过\",\"需要继续完善\"],[\"1\",\"0\"]]},{\"id\":2,\"election\":[\"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\",\"ChainVote v1.1 全流程实测 2026-10-30\",\"真实 Conflux 公共测试网回归：创建草稿、空名单发布拦截、资格增删、发布锁定、投票、刷新恢复及公开计票。本活动仅用于软件测试。\",\"0xc8f0a2b6d261f8505045b95d925ca5e0afe3cab5d2024b2da1cdda862c433156\",\"1793340420\",\"1793340600\",true,\"1\",\"1\"],\"results\":[[\"全流程验证通过\",\"发现问题待修复\"],[\"1\",\"0\"]]},{\"id\":3,\"election\":[\"0x7c876574e1a062D943d8AcD94edc56E9441BfE17\",\"手机公网验收 2026-11-05\",\"手机跨网络真实Conflux eSpace公共测试网验收。仅用于软件测试，地址与选项公开；每个登记地址一票，不涉及实际评选。\",\"0xacd28fbfd19b638ee983048d3881cdbe14d5c744443265437d6c480b64515227\",\"1793859420\",\"1793945820\",true,\"1\",\"1\"],\"results\":[[\"手机访问与投票正常\",\"发现问题，需继续修复\"],[\"1\",\"0\"]]}]",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "id": 4,
+      "title": "名册公网验收 A · 2026-11-10",
+      "published": false,
+      "phase": 0,
+      "eligibleCount": 2,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": true,
+        "personB": true,
+        "personC": false
+      },
+      "startsAt": 1794284880,
+      "endsAt": 1794285000
+    },
+    {
+      "id": 5,
+      "title": "名册公网验收 B · 2026-11-10",
+      "published": true,
+      "phase": 3,
+      "eligibleCount": 1,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": false,
+        "personB": false,
+        "personC": true
+      },
+      "startsAt": 1794284880,
+      "endsAt": 1794285000
+    },
+    {
+      "id": 6,
+      "title": "名册公网验收 C · 完整投票 2026-11-10",
+      "published": true,
+      "phase": 3,
+      "eligibleCount": 2,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": true,
+        "personB": true,
+        "personC": false
+      },
+      "startsAt": 1794296700,
+      "endsAt": 1794296820
+    }
+  ]
+}

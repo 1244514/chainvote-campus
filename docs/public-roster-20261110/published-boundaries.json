@@ -1,0 +1,23 @@
+{
+  "at": "2026-11-10T04:28:57.622Z",
+  "checks": [
+    {
+      "name": "late publish A rejected",
+      "ok": true,
+      "expected": "StartPassed",
+      "actual": "StartPassed"
+    },
+    {
+      "name": "published B roster frozen",
+      "ok": true,
+      "expected": "RulesFrozen",
+      "actual": "RulesFrozen"
+    },
+    {
+      "name": "admin without B qualification cannot vote",
+      "ok": true,
+      "expected": "NotEligible",
+      "actual": "NotEligible"
+    }
+  ]
+}

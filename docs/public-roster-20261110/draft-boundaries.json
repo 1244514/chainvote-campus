@@ -1,0 +1,14 @@
+[
+  {
+    "name": "empty roster cannot publish",
+    "ok": true,
+    "expected": "NoVoters",
+    "actual": "NoVoters"
+  },
+  {
+    "name": "draft cannot vote",
+    "ok": true,
+    "expected": "NotPublished",
+    "actual": "NotPublished"
+  }
+]

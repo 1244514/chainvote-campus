@@ -1,0 +1,328 @@
+{
+  "at": "2026-11-10T07:57:30.834Z",
+  "from": 267518065,
+  "to": 267535582,
+  "events": [
+    {
+      "event": "ElectionCreated",
+      "electionId": 4,
+      "args": [
+        "4",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "名册公网验收 A · 2026-11-10"
+      ],
+      "blockNumber": 267518065,
+      "transactionHash": "0xf0cff3d5f3232caa0472d130baf5dcabaa7c936b6a784eab2ff572e1dd45cbb8",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 4,
+      "args": [
+        "4",
+        "0x876271c203B4f1Fe0793c5eD80A66375e8ef2480",
+        true
+      ],
+      "blockNumber": 267518180,
+      "transactionHash": "0x8c5dd6743a24f7790ef3b24447f8f04bebb8102e44223f9c8fb3ea24ed31fdd9",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 4,
+      "args": [
+        "4",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        true
+      ],
+      "blockNumber": 267518180,
+      "transactionHash": "0x8c5dd6743a24f7790ef3b24447f8f04bebb8102e44223f9c8fb3ea24ed31fdd9",
+      "index": 1
+    },
+    {
+      "event": "ElectionCreated",
+      "electionId": 5,
+      "args": [
+        "5",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "名册公网验收 B · 2026-11-10"
+      ],
+      "blockNumber": 267518276,
+      "transactionHash": "0xd140b9063f58038d5c75d1cd2f17990c755f783685290c2621298518579214e5",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 5,
+      "args": [
+        "5",
+        "0x609C8830Eb6eB2c633F0aDadB719925Db046E751",
+        true
+      ],
+      "blockNumber": 267518350,
+      "transactionHash": "0x91618c2ef12d274756f7e1877bdac4449eac0e1008dfd685384516fd06a8d9fc",
+      "index": 0
+    },
+    {
+      "event": "ElectionPublished",
+      "electionId": 5,
+      "args": [
+        "5",
+        "1794284880",
+        "1794285000",
+        "0x9683d9ddef6ce1ff3b1c44ce36c2b1f0c4c77db97c80ce3f5c7d456eca600cf8"
+      ],
+      "blockNumber": 267518425,
+      "transactionHash": "0xd395e54535a9382b0767ccb72ddb94852567c5f46d1cf79ce132a89783e97aa6",
+      "index": 0
+    },
+    {
+      "event": "ElectionCreated",
+      "electionId": 6,
+      "args": [
+        "6",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "名册公网验收 C · 完整投票 2026-11-10"
+      ],
+      "blockNumber": 267534115,
+      "transactionHash": "0x3ae3f48973f26f790670adcc2aa5cf90cf22b905f3e43dc0aaef0da062a496c9",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 6,
+      "args": [
+        "6",
+        "0x876271c203B4f1Fe0793c5eD80A66375e8ef2480",
+        true
+      ],
+      "blockNumber": 267534255,
+      "transactionHash": "0x325318f7f0ae79b4e990916081790658391ec6512a6dc35c4e689a8a4f42fab6",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 6,
+      "args": [
+        "6",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        true
+      ],
+      "blockNumber": 267534255,
+      "transactionHash": "0x325318f7f0ae79b4e990916081790658391ec6512a6dc35c4e689a8a4f42fab6",
+      "index": 1
+    },
+    {
+      "event": "ElectionPublished",
+      "electionId": 6,
+      "args": [
+        "6",
+        "1794296700",
+        "1794296820",
+        "0xaeddd2271ed14d6d7b7f0d24cb6eef52d5d0a5289edf73fc77ff928a09da053a"
+      ],
+      "blockNumber": 267534415,
+      "transactionHash": "0xf8853b14d7c65ea275360fb90bbb9bfb4050c39eb45931dc8ad3f628c6637c43",
+      "index": 0
+    },
+    {
+      "event": "ElectionCreated",
+      "electionId": 7,
+      "args": [
+        "7",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "名册公网验收 D · 长窗口投票 2026-11-10"
+      ],
+      "blockNumber": 267534965,
+      "transactionHash": "0x13dfa85f7709f7abddb5c909c2ba517260f3b9dfb65186c7ccd8fe5a94a48123",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 7,
+      "args": [
+        "7",
+        "0x876271c203B4f1Fe0793c5eD80A66375e8ef2480",
+        true
+      ],
+      "blockNumber": 267535040,
+      "transactionHash": "0x07007dce4044cbe4f7166b89d341e2583c0c1823f8ff79834c4a711cbf885762",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 7,
+      "args": [
+        "7",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        true
+      ],
+      "blockNumber": 267535040,
+      "transactionHash": "0x07007dce4044cbe4f7166b89d341e2583c0c1823f8ff79834c4a711cbf885762",
+      "index": 1
+    },
+    {
+      "event": "ElectionPublished",
+      "electionId": 7,
+      "args": [
+        "7",
+        "1794297120",
+        "1794298920",
+        "0x3a419c604af12ff716ffd3b888f64db34f913f1ba0bf169531425f1f840ff70a"
+      ],
+      "blockNumber": 267535110,
+      "transactionHash": "0xce8d08553726d0ee49936491240e56d923f33729c06e0882121db6cb6f65994f",
+      "index": 0
+    },
+    {
+      "event": "VoteCast",
+      "electionId": 7,
+      "args": [
+        "7",
+        "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+        "0",
+        "1794297287"
+      ],
+      "blockNumber": 267535385,
+      "transactionHash": "0x9c683566cf7960862c7c4113f4190ac6078bb37e82eaa09c0253e501611025a0",
+      "index": 0
+    },
+    {
+      "event": "EligibilityChanged",
+      "electionId": 4,
+      "args": [
+        "4",
+        "0x876271c203B4f1Fe0793c5eD80A66375e8ef2480",
+        false
+      ],
+      "blockNumber": 267535560,
+      "transactionHash": "0x62847a8444f1f67c6f36d77fa3e3946626688d3fca6c13e1754994657fa276f2",
+      "index": 0
+    }
+  ],
+  "transactions": [
+    {
+      "hash": "0xf0cff3d5f3232caa0472d130baf5dcabaa7c936b6a784eab2ff572e1dd45cbb8",
+      "status": 1,
+      "blockNumber": 267518065,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "637788"
+    },
+    {
+      "hash": "0x8c5dd6743a24f7790ef3b24447f8f04bebb8102e44223f9c8fb3ea24ed31fdd9",
+      "status": 1,
+      "blockNumber": 267518180,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "161692"
+    },
+    {
+      "hash": "0xd140b9063f58038d5c75d1cd2f17990c755f783685290c2621298518579214e5",
+      "status": 1,
+      "blockNumber": 267518276,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "680371"
+    },
+    {
+      "hash": "0x91618c2ef12d274756f7e1877bdac4449eac0e1008dfd685384516fd06a8d9fc",
+      "status": 1,
+      "blockNumber": 267518350,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "116261"
+    },
+    {
+      "hash": "0xd395e54535a9382b0767ccb72ddb94852567c5f46d1cf79ce132a89783e97aa6",
+      "status": 1,
+      "blockNumber": 267518425,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "37557"
+    },
+    {
+      "hash": "0x3ae3f48973f26f790670adcc2aa5cf90cf22b905f3e43dc0aaef0da062a496c9",
+      "status": 1,
+      "blockNumber": 267534115,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "638016"
+    },
+    {
+      "hash": "0x325318f7f0ae79b4e990916081790658391ec6512a6dc35c4e689a8a4f42fab6",
+      "status": 1,
+      "blockNumber": 267534255,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "161692"
+    },
+    {
+      "hash": "0xf8853b14d7c65ea275360fb90bbb9bfb4050c39eb45931dc8ad3f628c6637c43",
+      "status": 1,
+      "blockNumber": 267534415,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "37557"
+    },
+    {
+      "hash": "0x13dfa85f7709f7abddb5c909c2ba517260f3b9dfb65186c7ccd8fe5a94a48123",
+      "status": 1,
+      "blockNumber": 267534965,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "680671"
+    },
+    {
+      "hash": "0x07007dce4044cbe4f7166b89d341e2583c0c1823f8ff79834c4a711cbf885762",
+      "status": 1,
+      "blockNumber": 267535040,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "161692"
+    },
+    {
+      "hash": "0xce8d08553726d0ee49936491240e56d923f33729c06e0882121db6cb6f65994f",
+      "status": 1,
+      "blockNumber": 267535110,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "37557"
+    },
+    {
+      "hash": "0x9c683566cf7960862c7c4113f4190ac6078bb37e82eaa09c0253e501611025a0",
+      "status": 1,
+      "blockNumber": 267535385,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "162316"
+    },
+    {
+      "hash": "0x62847a8444f1f67c6f36d77fa3e3946626688d3fca6c13e1754994657fa276f2",
+      "status": 1,
+      "blockNumber": 267535560,
+      "from": "0x7c876574e1a062D943d8AcD94edc56E9441BfE17",
+      "to": "0x32b252b0edbd4699375eFB3E1075fAEa8aEF2EAD",
+      "gasUsed": "37236"
+    }
+  ],
+  "auditD": {
+    "electionId": 7,
+    "chainVotes": 1,
+    "eventVotes": 1,
+    "counts": [
+      1,
+      0
+    ],
+    "voteTransaction": "0x9c683566cf7960862c7c4113f4190ac6078bb37e82eaa09c0253e501611025a0"
+  },
+  "checks": {
+    "allReceiptsSucceeded": true,
+    "ARevocationConfirmed": true,
+    "otherActivitiesUnaffectedByRevocation": true,
+    "oneDVoteEvent": true,
+    "countsMatch": true,
+    "totalMatches": true,
+    "originalThreeUnchanged": true
+  }
+}

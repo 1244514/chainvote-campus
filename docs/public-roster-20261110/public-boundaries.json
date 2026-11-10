@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-10T03:44:59.519Z",
+  "checks": [
+    {
+      "name": "anonymous roster GET",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    },
+    {
+      "name": "anonymous roster POST",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    },
+    {
+      "name": "untrusted origin",
+      "status": 403,
+      "expected": 403,
+      "ok": true
+    },
+    {
+      "name": "wallet signature login",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "name": "ordinary wallet roster GET",
+      "status": 403,
+      "expected": 403,
+      "ok": true
+    },
+    {
+      "name": "ordinary wallet roster POST",
+      "status": 403,
+      "expected": 403,
+      "ok": true
+    },
+    {
+      "name": "challenge replay",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    },
+    {
+      "name": "logout",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "name": "revoked session",
+      "status": 401,
+      "expected": 401,
+      "ok": true
+    }
+  ]
+}

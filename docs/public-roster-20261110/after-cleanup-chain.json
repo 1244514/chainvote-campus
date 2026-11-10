@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-10T08:01:34.134Z",
+  "block": 267535930,
+  "rows": [
+    {
+      "id": 4,
+      "published": false,
+      "eligibleCount": 1,
+      "totalVotes": 0,
+      "phase": 0
+    },
+    {
+      "id": 5,
+      "published": true,
+      "eligibleCount": 1,
+      "totalVotes": 0,
+      "phase": 3
+    },
+    {
+      "id": 6,
+      "published": true,
+      "eligibleCount": 2,
+      "totalVotes": 0,
+      "phase": 3
+    },
+    {
+      "id": 7,
+      "published": true,
+      "eligibleCount": 2,
+      "totalVotes": 1,
+      "phase": 2
+    }
+  ],
+  "unchangedAfterRosterDeletion": true
+}

@@ -1,0 +1,124 @@
+{
+  "at": "2026-11-10T07:51:40.452Z",
+  "mode": "D-published",
+  "focus": 7,
+  "block": 267535123,
+  "chainTimestamp": 1794297085,
+  "secondsToStart": 35,
+  "secondsToEnd": 1835,
+  "checks": [
+    {
+      "name": "correct public chain",
+      "actual": 71,
+      "expected": 71,
+      "ok": true
+    },
+    {
+      "name": "C published",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "C qualified count",
+      "actual": 2,
+      "expected": 2,
+      "ok": true
+    },
+    {
+      "name": "A and C owner qualified",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "B owner not automatically qualified",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "name": "B independently selects C",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "C excludes person C",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "name": "C published roster frozen",
+      "expected": "RulesFrozen",
+      "actual": "RulesFrozen",
+      "ok": true
+    },
+    {
+      "name": "C cannot vote before start",
+      "expected": "VotingClosed",
+      "actual": "VotingClosed",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "id": 4,
+      "title": "名册公网验收 A · 2026-11-10",
+      "published": false,
+      "phase": 0,
+      "eligibleCount": 2,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": true,
+        "personB": true,
+        "personC": false
+      },
+      "startsAt": 1794284880,
+      "endsAt": 1794285000
+    },
+    {
+      "id": 5,
+      "title": "名册公网验收 B · 2026-11-10",
+      "published": true,
+      "phase": 3,
+      "eligibleCount": 1,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": false,
+        "personB": false,
+        "personC": true
+      },
+      "startsAt": 1794284880,
+      "endsAt": 1794285000
+    },
+    {
+      "id": 7,
+      "title": "名册公网验收 D · 长窗口投票 2026-11-10",
+      "published": true,
+      "phase": 1,
+      "eligibleCount": 2,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": true,
+        "personB": true,
+        "personC": false
+      },
+      "startsAt": 1794297120,
+      "endsAt": 1794298920
+    }
+  ]
+}

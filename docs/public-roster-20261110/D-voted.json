@@ -1,0 +1,154 @@
+{
+  "at": "2026-11-10T07:55:39.614Z",
+  "mode": "D-voted",
+  "focus": 7,
+  "block": 267535440,
+  "chainTimestamp": 1794297325,
+  "secondsToStart": -205,
+  "secondsToEnd": 1595,
+  "checks": [
+    {
+      "name": "correct public chain",
+      "actual": 71,
+      "expected": 71,
+      "ok": true
+    },
+    {
+      "name": "target published",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "target qualified count",
+      "actual": 2,
+      "expected": 2,
+      "ok": true
+    },
+    {
+      "name": "A and target owner qualified",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "B owner not automatically qualified",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "name": "B independently selects C",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "target excludes person C",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "name": "target published roster frozen",
+      "expected": "RulesFrozen",
+      "actual": "RulesFrozen",
+      "ok": true
+    },
+    {
+      "name": "owner vote recorded",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "name": "owner option recorded",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "name": "target total votes",
+      "actual": 1,
+      "expected": 1,
+      "ok": true
+    },
+    {
+      "name": "target option counts sum",
+      "actual": 1,
+      "expected": 1,
+      "ok": true
+    },
+    {
+      "name": "target duplicate vote rejected",
+      "expected": "AlreadyVoted",
+      "actual": "AlreadyVoted",
+      "ok": true
+    },
+    {
+      "name": "target outsider rejected",
+      "expected": "NotEligible",
+      "actual": "NotEligible",
+      "ok": true
+    }
+  ],
+  "rows": [
+    {
+      "id": 4,
+      "title": "名册公网验收 A · 2026-11-10",
+      "published": false,
+      "phase": 0,
+      "eligibleCount": 2,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": true,
+        "personB": true,
+        "personC": false
+      },
+      "startsAt": 1794284880,
+      "endsAt": 1794285000
+    },
+    {
+      "id": 5,
+      "title": "名册公网验收 B · 2026-11-10",
+      "published": true,
+      "phase": 3,
+      "eligibleCount": 1,
+      "totalVotes": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "eligible": {
+        "owner": false,
+        "personB": false,
+        "personC": true
+      },
+      "startsAt": 1794284880,
+      "endsAt": 1794285000
+    },
+    {
+      "id": 7,
+      "title": "名册公网验收 D · 长窗口投票 2026-11-10",
+      "published": true,
+      "phase": 2,
+      "eligibleCount": 2,
+      "totalVotes": 1,
+      "counts": [
+        1,
+        0
+      ],
+      "eligible": {
+        "owner": true,
+        "personB": true,
+        "personC": false
+      },
+      "startsAt": 1794297120,
+      "endsAt": 1794298920
+    }
+  ]
+}
