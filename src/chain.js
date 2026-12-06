@@ -10,7 +10,8 @@ export const normalizeCode=(code,artifact)=>{
 export const matchesRuntime=(code,a)=>code!=='0x'&&normalizeCode(code,a)===normalizeCode(a.deployedBytecode,a);
 export async function connectRead(config,artifact){
   validateRpc(config.rpc||NETWORKS[config.network]?.rpc);const network=NETWORKS[config.network];if(!network)throw Error('不支持的网络');
-  const provider=new ManagedRpcProvider(config.rpc||network.rpc);
+  // Coalesce simultaneous reads without reusing a rejected RPC on a user retry.
+  const provider=new ManagedRpcProvider(config.rpc||network.rpc,undefined,{cacheTimeout:0});
   try{
     const net=await provider.getNetwork();if(Number(net.chainId)!==network.chainId)throw Error('RPC 的网络 ID 与所选网络不一致');
     await checkNetwork(provider,network.chainId);const address=getAddress(config.address);const code=await provider.getCode(address);
@@ -30,7 +31,8 @@ export async function readElectionPage(contract,provider,{previous=0,pageSize=24
   for(let offset=previous;offset<upto;offset++)entries.push(await readElection(contract,total-offset,blockTag));
   return {snapshot:blockTag,count:total,loaded:upto,entries};
 }
-export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=>{}){
+export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=>{},{signal}={}){
+  signal?.throwIfAborted();
   const all=[];
   const provider=contract.runner?.provider||contract.runner;
   const fisco=provider?.getNetwork&&(await provider.getNetwork()).chainId===20200n;
@@ -45,6 +47,7 @@ export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=
     // RPC so BCOS receives its required explicit topics: [].
     const raw=[];
     for(let first=a;first<=b;first+=8){
+      signal?.throwIfAborted();
       const pages=await Promise.all(Array.from({length:Math.min(8,b-first+1)},async(_,i)=>{
         const n=first+i,tag='0x'+n.toString(16);
         const logs=await provider.send('eth_getLogs',[{address,topics:[],fromBlock:tag,toBlock:tag}]);
@@ -62,7 +65,8 @@ export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=
       return new EventLog(log,contract.interface,parsed.fragment);
     });
   }
-  async function chunk(a,b,retries=0){try{return await readRange(a,b);}catch(e){
+  async function chunk(a,b,retries=0){signal?.throwIfAborted();try{return await readRange(a,b);}catch(e){
+    signal?.throwIfAborted();
     const detail=[e.message,e.shortMessage,e.info?.error?.message,e.error?.message].filter(Boolean).join(' ');
     // A public RPC can throttle a sequence of small reads. Retry the same
     // range with bounded backoff; never turn throttling into range fan-out.
@@ -75,17 +79,26 @@ export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=
     const rangeRejected=/block range|range (?:is )?too (?:large|wide)|too many (?:results|logs)|response size|query returned more than|result set.{0,60}too large|limited to .{0,40}blocks|maximum .{0,40}block range/i.test(detail);
     if(a===b||!rangeRejected)throw e;const mid=Math.floor((a+b)/2);return [...await chunk(a,mid),...await chunk(mid+1,b)];
   }}
-  for(let from=fromBlock;from<=toBlock;from+=2000){const end=Math.min(from+1999,toBlock);all.push(...await chunk(from,end));onProgress(end,toBlock);}
+  for(let from=fromBlock;from<=toBlock;from+=2000){
+    const end=Math.min(from+1999,toBlock);
+    const logs=await chunk(from,end);
+    signal?.throwIfAborted();
+    all.push(...logs);
+    onProgress(end,toBlock);
+  }
   return all.sort((a,b)=>a.blockNumber-b.blockNumber||a.index-b.index);
 }
-export async function readEligibility(contract,provider,id){
+export async function readEligibility(contract,provider,id,{signal}={}){
+  signal?.throwIfAborted();
   const snapshot=Number(BigInt(await provider.send('eth_blockNumber',[])));
+  signal?.throwIfAborted();
   const from=Number(await contract.deploymentBlock({blockTag:snapshot}));
-  const logs=await queryLogs(contract,contract.filters.EligibilityChanged(id),from,snapshot);
+  const logs=await queryLogs(contract,contract.filters.EligibilityChanged(id),from,snapshot,undefined,{signal});
   const members=new Map();
   for(const log of logs)members.set(log.args.voter.toLowerCase(),{address:log.args.voter,allowed:log.args.allowed});
   const addresses=[...members.values()].filter(x=>x.allowed).map(x=>x.address).sort();
   const election=await contract.getElection(id,{blockTag:snapshot});
+  signal?.throwIfAborted();
   if(addresses.length!==Number(election.eligibleCount))throw Error('资格事件与链上人数不一致，请重新读取');
   return {snapshot,addresses};
 }

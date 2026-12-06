@@ -24,6 +24,25 @@ test('RPC 断网不重试，持续限流只有限重试原区间',async()=>{
   }
 });
 
+test('离开资格名单后，忽略在途结果并停止后续区块扫描',async()=>{
+  const controller=new AbortController();
+  const calls=[],progress=[];
+  let finish,started;
+  const firstRange=new Promise(resolve=>{started=resolve;});
+  const contract={queryFilter(_filter,from,to){
+    calls.push([from,to]);
+    return new Promise(resolve=>{finish=resolve;started();});
+  }};
+  const reading=queryLogs(contract,{},1,6000,(...args)=>progress.push(args),{signal:controller.signal});
+  const aborted=assert.rejects(reading,{name:'AbortError'});
+  await firstRange;
+  controller.abort();
+  finish([{blockNumber:1,index:0}]);
+  await aborted;
+  assert.deepEqual(calls,[[1,2000]]);
+  assert.deepEqual(progress,[]);
+});
+
 test('ethers 封装的公共 RPC 短暂限流后恢复，保留完整事件',async()=>{
   let calls=0;
   const throttled={shortMessage:'could not coalesce error',error:{code:-32005,message:'request rate exceeded: Too many requests (exceeds 5), try again after 94ms'}};
