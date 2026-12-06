@@ -6,14 +6,14 @@ if ($policy.official -ne $true -or $policy.mode -eq 'maintenance') {throw 'Maint
 $outputRoot = Join-Path $projectRoot 'releases'
 New-Item -ItemType Directory -Path $outputRoot -Force | Out-Null
 # vite build cleans dist/, so copy the Functions entry in after every build.
+# Same-origin profile API relay: Pages Functions must ship with the static
+# bundle, or the site's /api path never reaches the host backend.
 $functionsSource = Join-Path $projectRoot 'functions'
 $functionsTarget = Join-Path (Join-Path $projectRoot 'dist') 'functions'
 if (Test-Path -LiteralPath $functionsTarget) {Remove-Item -LiteralPath $functionsTarget -Recurse -Force}
 Copy-Item -LiteralPath $functionsSource -Destination $functionsTarget -Recurse
 $items = @('index.html','recovery.html','contract.json','deployment.conflux.json','assets','functions') | ForEach-Object {Join-Path (Join-Path $projectRoot 'dist') $_}
 foreach ($item in $items) {if (!(Test-Path -LiteralPath $item)) {throw "Missing build asset: $item"}}
-# Same-origin profile API relay: Pages Functions must ship with the static
-# bundle, or the site's /api path never reaches the host backend.
 $zipPath = Join-Path $outputRoot ('chainvote-pages-v' + $package.version + '.zip')
 Compress-Archive -LiteralPath $items -DestinationPath $zipPath -CompressionLevel Optimal -Force
 $hasher = [Security.Cryptography.SHA256]::Create()
