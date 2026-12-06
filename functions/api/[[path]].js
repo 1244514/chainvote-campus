@@ -38,7 +38,10 @@ export async function onRequest({ request, env }) {
   }
 
   const target = new URL(url.pathname + url.search, TARGET);
-  const outgoing = new Request(target, { method, headers, body, redirect: 'manual' });
+  // workerd relays stream bodies without an explicit duplex mode; Node's
+  // undici (tests, local runs) requires 'half', and workerd ignores the
+  // unknown dictionary member per Web IDL, so set it only for real bodies.
+  const outgoing = new Request(target, { method, headers, body, redirect: 'manual', ...(body ? { duplex: 'half' } : {}) });
   try {
     const upstream = env?.HOST_API_WORKER
       ? await env.HOST_API_WORKER.fetch(outgoing)
