@@ -27,7 +27,7 @@ const phaseNames=['草稿','待开始','投票进行中','已结束'];const phas
 const app=document.querySelector('#app');let toastTimer;
 const params=new URLSearchParams(location.search);
 let stored;try{stored=JSON.parse(localStorage.getItem('chainvote-config'));}catch{}
-const state={page:'home',config:policy.resolve(stored,params).config,artifact:null,provider:null,contract:null,wallet:'',signer:null,role:false,admin:false,elections:[],count:0,loaded:0,selected:null,voter:null,filter:'all',search:'',loading:false,pending:false,tx:null,audit:null,receipts:[],backend:null,token:'',error:'',snapshot:null,walletProvider:null,walletBusy:false,walletProgress:0,balance:null};
+const state={page:'home',config:policy.resolve(stored,params).config,artifact:null,provider:null,contract:null,wallet:'',signer:null,role:false,admin:false,elections:[],count:0,loaded:0,selected:null,voter:null,filter:'all',search:'',loading:false,pending:false,tx:null,audit:null,receipts:[],backend:null,apiBase:null,token:'',error:'',snapshot:null,walletProvider:null,walletBusy:false,walletProgress:0,balance:null};
 const drafts=new FormDrafts(),journal=new TransactionJournal(localStorage);
 let renderContext='',refreshJob=null,connectionEpoch=0,walletEpoch=0,selectionEpoch=0,refreshEpoch=0,voterEpoch=0,participationEpoch=0,profileOpEpoch=0,profileProbeEpoch=0,backgroundBusy=false;
 let eligibilityRead=null;
@@ -43,13 +43,18 @@ const roster=new RosterController({
   api:(...args)=>api(...args),render:()=>render(),toast,login:()=>profileLogin(),submit:(addresses,allowed,id)=>submitEligibility(addresses,allowed,id)
 });
 function vaultInfo(){try{return {accounts:vault.list(),active:vault.active,error:''};}catch(e){return {accounts:[],active:null,error:e.message};}}
-function syncWallet(){cancelEligibilityRead();state.eligibility=null;roster.reset();const oldToken=state.token;if(oldToken)void revokeProfileSession(oldToken,state.config.apiBase);profileOpEpoch++;state.profileBusy=false;state.profileName='';walletEpoch++;selectionEpoch++;state.tx=null;state.wallet=vault.unlocked?vault.active.address:'';state.signer=null;state.token='';state.backend=null;state.role=false;state.admin=false;state.rolesReady=false;state.receipts=[];state.voter=null;state.balance=null;state.participation={};state.participationBusy=false;state.participationError='';state.roleLookup=null;state.roleHistory=null;state.roleHistoryBusy=false;}
+function syncWallet(){cancelEligibilityRead();state.eligibility=null;roster.reset();const oldToken=state.token;if(oldToken)void revokeProfileSession(oldToken,baseOf());profileOpEpoch++;state.profileBusy=false;state.profileName='';walletEpoch++;selectionEpoch++;state.tx=null;state.wallet=vault.unlocked?vault.active.address:'';state.signer=null;state.token='';state.backend=null;state.role=false;state.admin=false;state.rolesReady=false;state.receipts=[];state.voter=null;state.balance=null;state.participation={};state.participationBusy=false;state.participationError='';state.roleLookup=null;state.roleHistory=null;state.roleHistoryBusy=false;}
 function invalidateRoles(){state.rolesReady=false;state.admin=false;state.role=false;state.voter=null;state.participation={};}
 window.addEventListener('beforeunload',()=>vault.lock());
 window.addEventListener('storage',e=>{if(e.key===VAULT_KEY){vault.lock();syncWallet();render();}});
 for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>vault.touch(),{passive:true});
 
 const net=()=>NETWORKS[state.config.network]||NETWORKS[DEFAULT_NETWORK];
+// The first entry is the same-origin path when configured that way; the rest
+// are fallbacks. A probe picks whichever answers, and requests retry the next
+// entry only after a network-level failure.
+const apiEntries=()=>{const all=[state.config.apiBase||'',...(state.config.apiFallbacks||[])];return all.filter((value,index)=>all.indexOf(value)===index);};
+const baseOf=()=>state.apiBase??(state.config.apiBase||'');
 const txLink=hash=>net().explorer?`<a class="mono" href="${net().explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">${esc(short(hash,12))} ${icon('external')}</a>`:`<span class="mono">${esc(short(hash,12))}</span>`;
 function toast(text,error=false){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast'+(error?' error':'');t.setAttribute('role','status');t.textContent=text;document.body.append(t);clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),9000);}
 function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,(_,v)=>typeof v==='bigint'?v.toString():v,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -354,7 +359,7 @@ function bind(){bindWallet();document.querySelectorAll('[data-resume]').forEach(
   listen('#settings-form','submit',safe(async()=>{if(!policy.maintenance)throw Error('正式系统不能在浏览器中更换配置');if(state.pending||state.walletBusy)return;const network=$('#network').value,rpc=$('#rpc').value.trim(),address=$('#contract-address').value.trim();validateRpc(rpc);if(address&&!isAddress(address))throw Error('合约地址格式不正确');state.walletProvider?.destroy();state.walletProvider=null;state.signer=null;state.balance=null;state.config={...state.config,network,rpc,address};state.tx=null;saveConfig();await loadConnection();if(!state.error)toast(address?'已校验并连接合约':'网络已保存，可解锁网页账户后部署合约');}));
   listen('#deploy-contract','click',safe(deploy));
   listen('#refresh-access','click',safe(()=>refresh(false,{force:true})));listen('#organizer-lookup','click',safe(lookupOrganizer));listen('#load-role-history','click',safe(loadRoleHistory));
-  listen('#save-api','click',safe(async()=>{if(!policy.maintenance)throw Error('资料服务地址随系统版本配置');const base=$('#api-base').value.trim().replace(/\/$/,'');if(base){const u=new URL(base);if(u.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(u.hostname))throw Error('服务地址需要 HTTPS');}state.config.apiBase=base;saveConfig();await probeProfile();render();toast(state.profileAvailable?'资料服务已连接':'资料服务不可用，请检查服务地址');}));
+  listen('#save-api','click',safe(async()=>{if(!policy.maintenance)throw Error('资料服务地址随系统版本配置');const base=$('#api-base').value.trim().replace(/\/$/,'');if(base){const u=new URL(base);if(u.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(u.hostname))throw Error('服务地址需要 HTTPS');}state.config.apiBase=base;state.apiBase=null;saveConfig();await probeProfile();render();toast(state.profileAvailable?'资料服务已连接':'资料服务不可用，请检查服务地址');}));
   listen('#profile-login','click',safe(profileLogin));listen('#profile-form','submit',safe(saveProfile));listen('#profile-logout','click',safe(profileLogout));listen('#profile-refresh','click',safe(probeProfile));
 }
 async function grant(allowed){
@@ -388,19 +393,32 @@ async function deploy(){
     state.tx={label:'部署 CampusVoting 合约',status:'success',hash:receipt.hash,block:receipt.blockNumber};if(policy.maintenance)await loadConnection();toast(policy.maintenance?'测试合约已部署，当前账户为该合约管理员':'备用合约已部署并导出回执，正式系统保持不变');
   }catch(e){state.tx={...state.tx,status:state.tx?.hash&&journal.list().some(r=>r.hash===state.tx.hash&&r.status==='pending')?'pending':'failed',error:errorText(e)};toast(errorText(e),true);}finally{state.pending=false;render();}
 }
-async function api(path,options={},token=state.token){
-  const response=await fetch((state.config.apiBase||'')+path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...options.headers},signal:AbortSignal.timeout(12000)});
+async function request(base,path,options,token){
+  const response=await fetch(base+path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...options.headers},signal:AbortSignal.timeout(12000)});
   if(!response.ok){const data=await response.json().catch(()=>({}));if(response.status===401&&token&&token===state.token){state.token='';roster.reset();render();}throw Object.assign(Error(response.status===401?'资料登录已失效，请重新签名登录':data.error||'资料服务请求失败，请检查输入或稍后重试'),{status:response.status});}return response.json();
+}
+async function api(path,options={},token=state.token){
+  const entries=apiEntries(),preferred=baseOf(),ordered=[preferred,...entries.filter(entry=>entry!==preferred)];
+  let failure;
+  for(const base of ordered){try{return await request(base,path,options,token);}catch(error){if(error.status)throw error;failure=error;}}
+  throw failure||Error('资料服务请求失败，请检查网络后重试');
 }
 async function revokeProfileSession(token,base=''){
   try{const result=await fetch(base+'/api/session',{method:'DELETE',headers:{Authorization:'Bearer '+token},keepalive:true,signal:AbortSignal.timeout(5000)});return result.ok||result.status===401;}catch{return false;}
 }
 async function probeProfile(){
-  const base=state.config.apiBase||'',operation=++profileProbeEpoch;state.profileChecking=true;render();
-  let available=false;
-  try{const response=await fetch(base+'/api/health',{signal:AbortSignal.timeout(5000)});const result=await response.json();if(operation===profileProbeEpoch)state.profileDemo=result.dataScope==='demo';available=response.ok&&result.ok===true&&result.service==='chainvote-profile-api'&&result.storage==='sqlite'&&result.votingAuthority==='smart-contract';}catch{}
-  if(operation!==profileProbeEpoch||base!==(state.config.apiBase||''))return;
-  state.profileAvailable=available;state.profileChecking=false;
+  const entries=apiEntries(),operation=++profileProbeEpoch;state.profileChecking=true;render();
+  let available=false,demo=false,chosen=null;
+  for(const base of entries){
+    if(operation!==profileProbeEpoch)return;
+    try{
+      const response=await fetch(base+'/api/health',{signal:AbortSignal.timeout(3000)});
+      const result=await response.json();
+      if(response.ok&&result.ok===true&&result.service==='chainvote-profile-api'&&result.storage==='sqlite'&&result.votingAuthority==='smart-contract'){available=true;demo=result.dataScope==='demo';chosen=base;break;}
+    }catch{}
+  }
+  if(operation!==profileProbeEpoch)return;
+  state.apiBase=chosen;state.profileDemo=demo;state.profileAvailable=available;state.profileChecking=false;
   state.backend=available?(state.token?'资料服务已连接，已验证当前账户。':'资料服务已连接，可以签名登录。'):'资料服务暂不可用；链上投票可正常使用。';render();
 }
 async function profileLogin(){
@@ -416,11 +434,11 @@ async function profileLogin(){
     if(!yes)return;if(!current())throw Error('账户已锁定或切换');
     const signature=await signer.signMessage(challenge.message);if(!current())return;
     const result=await api('/api/auth/verify',{method:'POST',body:JSON.stringify({nonce:challenge.nonce,signature})},'');issuedToken=result.token;
-    if(!current()){void revokeProfileSession(issuedToken,state.config.apiBase);return;}
-    const profile=await api('/api/profile',{},issuedToken);if(!current()){void revokeProfileSession(issuedToken,state.config.apiBase);return;}
+    if(!current()){void revokeProfileSession(issuedToken,baseOf());return;}
+    const profile=await api('/api/profile',{},issuedToken);if(!current()){void revokeProfileSession(issuedToken,baseOf());return;}
     if(profile.address.toLowerCase()!==account.toLowerCase())throw Error('资料账户与当前钱包不一致');
-    drafts.clear('profile-form',renderContext);const old=state.token;state.token=issuedToken;state.profileName=profile.displayName;state.backend='已验证当前账户，资料可以跨设备重新读取。';if(old)void revokeProfileSession(old,state.config.apiBase);
-  }catch(e){if(issuedToken&&issuedToken!==state.token)void revokeProfileSession(issuedToken,state.config.apiBase);throw e;}
+    drafts.clear('profile-form',renderContext);const old=state.token;state.token=issuedToken;state.profileName=profile.displayName;state.backend='已验证当前账户，资料可以跨设备重新读取。';if(old)void revokeProfileSession(old,baseOf());
+  }catch(e){if(issuedToken&&issuedToken!==state.token)void revokeProfileSession(issuedToken,baseOf());throw e;}
   finally{if(current()){state.profileBusy=false;render();}}
 }
 async function saveProfile(){
@@ -432,7 +450,7 @@ async function saveProfile(){
   finally{if(accountEpoch===walletEpoch&&operation===profileOpEpoch){state.profileBusy=false;render();}}
 }
 async function profileLogout(){
-  if(state.profileBusy)return;const token=state.token,base=state.config.apiBase,accountEpoch=walletEpoch,operation=++profileOpEpoch;
+  if(state.profileBusy)return;const token=state.token,base=baseOf(),accountEpoch=walletEpoch,operation=++profileOpEpoch;
   state.token='';roster.reset();state.profileName='';state.profileBusy=true;render();const revoked=token?await revokeProfileSession(token,base):true;
   if(accountEpoch===walletEpoch&&operation===profileOpEpoch){state.profileBusy=false;state.backend=revoked?'已退出资料登录，钱包解锁状态保持不变。':'本机已退出；远端服务暂不可达，会话将在到期后失效。';render();}
 }
@@ -495,7 +513,12 @@ function bindWallet(){
 }
 
 async function init(){syncWallet();render();try{const r=await fetch('/contract.json');if(!r.ok)throw Error('合约编译产物缺失，请先执行 npm run compile');state.artifact=await r.json();if(policy.maintenance&&!state.config.address&&!params.has('contract')){try{const d=await fetch('/deployment.'+state.config.network+'.json').then(r=>r.json());if(isAddress(d.address||'')&&d.chainId===net().chainId)state.config={...state.config,address:d.address};}catch{}}
-    await loadConnection();await probeProfile();await restoreTransactions();render();if(params.has('election')&&state.contract)await openElection(Number(params.get('election')));
+    await loadConnection();render();
+    // The profile probe can stall on an unreachable entry; never let it hold
+    // back the first paint of on-chain data.
+    void probeProfile().catch(()=>{});
+    void restoreTransactions().catch(()=>{});
+    if(params.has('election')&&state.contract)await openElection(Number(params.get('election')));
   }catch(e){state.error=errorText(e);render();}}
 setInterval(()=>{
   if(document.hidden||backgroundBusy||state.pending||state.walletBusy||state.loading||state.scanning||state.batching||!['home','detail','organizer','admin','participation','wallet','settings','maintenance'].includes(state.page))return;

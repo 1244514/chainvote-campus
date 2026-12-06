@@ -5,9 +5,14 @@ import {NETWORKS,initialConfig,validateRpc} from './networks.js';
 // or localStorage. Maintenance is a separate, explicit build mode.
 export function systemPolicy(deployment,{maintenance=false}={}) {
   if(!NETWORKS[deployment.network]||!isAddress(deployment.address)||NETWORKS[deployment.network].chainId!==deployment.chainId)throw Error('正式系统配置无效');
+  // An empty apiBase means same-origin: the site's own /api path, so the
+  // browser never resolves a separate API host.
+  const trusted=value=>{const url=new URL(value);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw Error('正式资料服务必须使用可信HTTPS来源');return url.origin;};
   let apiBase=deployment.apiBase||'';
-  if(apiBase){const url=new URL(apiBase);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw Error('正式资料服务必须使用可信HTTPS来源');apiBase=url.origin;}
-  const official=Object.freeze({network:deployment.network,rpc:validateRpc(deployment.rpc),address:getAddress(deployment.address),apiBase});
+  if(apiBase)apiBase=trusted(apiBase);
+  const apiFallbacks=Object.freeze([...(Array.isArray(deployment.apiFallbacks)?deployment.apiFallbacks:[])]
+    .map(trusted).filter((value,index,all)=>value!==apiBase&&all.indexOf(value)===index));
+  const official=Object.freeze({network:deployment.network,rpc:validateRpc(deployment.rpc),address:getAddress(deployment.address),apiBase,apiFallbacks});
   const matches=config=>config?.network===official.network&&String(config.address).toLowerCase()===official.address.toLowerCase()&&validateRpc(config.rpc)===official.rpc;
   return Object.freeze({
     maintenance,official,

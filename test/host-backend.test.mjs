@@ -98,3 +98,12 @@ test('正式后端地址只能由可信配置指定，拒绝HTTP、凭证和路�
  for(const apiBase of ['http://example.com','https://user:pass@example.com','https://example.com/path'])assert.throws(()=>systemPolicy({...deployment,apiBase}));
  const policy=systemPolicy({...deployment,apiBase:'https://api.example.com/'});assert.equal(policy.resolve({apiBase:'https://evil.example'}).config.apiBase,'https://api.example.com');
 });
+test('备用资料服务入口同样只能由可信配置指定，并与主入口去重',()=>{
+ const deployment=JSON.parse(fs.readFileSync('public/deployment.conflux.json','utf8'));
+ for(const apiFallbacks of [['http://example.com'],['https://user:pass@example.com'],['https://example.com/path']])assert.throws(()=>systemPolicy({...deployment,apiFallbacks}));
+ const config=systemPolicy({...deployment,apiBase:'https://api.example.com',apiFallbacks:['https://api.example.com/','https://fallback.example','https://fallback.example/']}).resolve(null).config;
+ assert.equal(config.apiBase,'https://api.example.com');assert.deepEqual([...config.apiFallbacks],['https://fallback.example']);
+ const sameOrigin=systemPolicy({...deployment,apiBase:'',apiFallbacks:['https://fallback.example']}).resolve(null).config;
+ assert.equal(sameOrigin.apiBase,'');assert.deepEqual([...sameOrigin.apiFallbacks],['https://fallback.example']);
+ assert.deepEqual([...systemPolicy({...deployment,apiBase:''}).resolve(null).config.apiFallbacks],[]);
+});
