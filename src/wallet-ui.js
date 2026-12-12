@@ -1,7 +1,7 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function walletMarkup({info,unlocked,busy,progress,balance,network,local,currency='联盟链配额',faucet='',official=false,profileHtml=''}){
   const a=info.active,disabled=busy?'disabled':'';
-  return `<div class="page-head"><div><div class="eyebrow">YOUR ACCOUNT. YOUR KEYS.</div><h1>我的网页账户</h1><p class="subtitle">创建、解锁与签名均在本机浏览器完成，无需安装钱包扩展。</p></div>${unlocked?'<span class="badge active">账户已解锁</span>':a?'<span class="badge">账户已锁定</span>':'<span class="badge">尚未创建或导入账户</span>'}</div>
+  return `<div class="page-head"><div><h1>我的网页账户</h1><p class="subtitle">创建、解锁与签名均在本机浏览器完成，无需安装钱包扩展。</p></div>${unlocked?'<span class="badge active">账户已解锁</span>':a?'<span class="badge">账户已锁定</span>':'<span class="badge">尚未创建或导入账户</span>'}</div>
   ${info.error?`<p class="error-text">${esc(info.error)}。原有数据未被覆盖。</p>`:''}
   ${busy?`<div class="transaction-panel" role="status" id="wallet-progress">正在加密或解密账户，请稍候… ${progress}%</div>`:''}
   <div class="details-grid"><section>

@@ -1,3 +1,5 @@
+import { dashboardView } from './dashboard.js';
+import { requestProfile } from './profile-api.js';
 import './style.css';
 import pkg from '../package.json';
 import {ManagedRpcProvider} from './rpc-provider.js';
@@ -29,7 +31,7 @@ const params=new URLSearchParams(location.search);
 let stored;try{stored=JSON.parse(localStorage.getItem('chainvote-config'));}catch{}
 const state={page:'home',config:policy.resolve(stored,params).config,artifact:null,provider:null,contract:null,wallet:'',signer:null,role:false,admin:false,elections:[],count:0,loaded:0,selected:null,voter:null,filter:'all',search:'',loading:false,pending:false,tx:null,audit:null,receipts:[],backend:null,apiBase:null,token:'',error:'',snapshot:null,walletProvider:null,walletBusy:false,walletProgress:0,balance:null};
 const drafts=new FormDrafts(),journal=new TransactionJournal(localStorage);
-let renderContext='',refreshJob=null,connectionEpoch=0,walletEpoch=0,selectionEpoch=0,refreshEpoch=0,voterEpoch=0,participationEpoch=0,profileOpEpoch=0,profileProbeEpoch=0,backgroundBusy=false;
+let lastMarkup='',renderContext='',refreshJob=null,connectionEpoch=0,walletEpoch=0,selectionEpoch=0,refreshEpoch=0,voterEpoch=0,participationEpoch=0,profileOpEpoch=0,profileProbeEpoch=0,backgroundBusy=false;
 let eligibilityRead=null;
 Object.assign(state,{eligibility:null,eligibilityBusy:false,batching:false,scanning:false,profileAvailable:false,profileDemo:false,profileBusy:false,profileChecking:false,profileName:'',rolesReady:false,participation:{},participationBusy:false,participationError:'',roleLookup:null,roleHistory:null,roleHistoryBusy:false,policyWarning:policy.resolve(stored,params).warning});
 const currentAccess=()=>accessView({wallet:state.wallet,ready:state.rolesReady,admin:state.admin,organizer:state.role,elections:state.elections});
@@ -43,7 +45,28 @@ const roster=new RosterController({
   api:(...args)=>api(...args),render:()=>render(),toast,login:()=>profileLogin(),submit:(addresses,allowed,id)=>submitEligibility(addresses,allowed,id)
 });
 function vaultInfo(){try{return {accounts:vault.list(),active:vault.active,error:''};}catch(e){return {accounts:[],active:null,error:e.message};}}
-function syncWallet(){cancelEligibilityRead();state.eligibility=null;roster.reset();const oldToken=state.token;if(oldToken)void revokeProfileSession(oldToken,baseOf());profileOpEpoch++;state.profileBusy=false;state.profileName='';walletEpoch++;selectionEpoch++;state.tx=null;state.wallet=vault.unlocked?vault.active.address:'';state.signer=null;state.token='';state.backend=null;state.role=false;state.admin=false;state.rolesReady=false;state.receipts=[];state.voter=null;state.balance=null;state.participation={};state.participationBusy=false;state.participationError='';state.roleLookup=null;state.roleHistory=null;state.roleHistoryBusy=false;}
+function cancelReads() {
+  refreshEpoch++;
+  refreshJob = null;
+  state.loading = false;
+  cancelReceiptRead();
+  cancelEligibilityRead();
+}
+function syncWallet(){
+  cancelReads();
+  roster.reset();
+  if (state.token) void revokeProfileSession(state.token, baseOf());
+  profileOpEpoch++;
+  walletEpoch++;
+  selectionEpoch++;
+  invalidateRoles();
+  Object.assign(state, {
+    wallet: vault.unlocked ? vault.active.address : '', signer: null, balance: null,
+    token: '', profileBusy: false, profileName: '', backend: null,
+    eligibility: null, receipts: [], tx: null, participationBusy: false,
+    participationError: '', roleLookup: null, roleHistory: null, roleHistoryBusy: false
+  });
+}
 function invalidateRoles(){state.rolesReady=false;state.admin=false;state.role=false;state.voter=null;state.participation={};}
 window.addEventListener('beforeunload',()=>vault.lock());
 window.addEventListener('storage',e=>{if(e.key===VAULT_KEY){vault.lock();syncWallet();render();}});
@@ -51,8 +74,7 @@ for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=
 
 const net=()=>NETWORKS[state.config.network]||NETWORKS[DEFAULT_NETWORK];
 // The first entry is the same-origin path when configured that way; the rest
-// are fallbacks. A probe picks whichever answers, and requests retry the next
-// entry only after a network-level failure.
+// are fallbacks. Only reads may use a second endpoint after a failed request.
 const apiEntries=()=>{const all=[state.config.apiBase||'',...(state.config.apiFallbacks||[])];return all.filter((value,index)=>all.indexOf(value)===index);};
 const baseOf=()=>state.apiBase??(state.config.apiBase||'');
 const txLink=hash=>net().explorer?`<a class="mono" href="${net().explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">${esc(short(hash,12))} ${icon('external')}</a>`:`<span class="mono">${esc(short(hash,12))}</span>`;
@@ -60,19 +82,23 @@ function toast(text,error=false){document.querySelector('.toast')?.remove();cons
 function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,(_,v)=>typeof v==='bigint'?v.toString():v,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function navigate(page){
   if(!canVisit(page,currentAccess(),policy.maintenance)){toast('当前身份不能使用此功能，请先解锁并核对权限',true);page=state.wallet?'home':'wallet';}
+  if (page !== state.page) document.querySelector('.toast')?.remove();
   if(page!=='detail')cancelEligibilityRead();
+  if(page!=='receipts')cancelReceiptRead();
   state.page=page;state.error='';render();window.scrollTo({top:0,behavior:'smooth'});
   if(page==='receipts')loadReceipts();if(page==='wallet')refreshBalance();if(page==='participation')loadParticipation();
   if(page==='roster'&&state.token)void roster.load();
   if(page==='detail'&&state.token&&state.selected&&ballotAccess(state.selected,state.wallet,state.voter,state.rolesReady).canManage){void roster.load();void loadEligibilityList();}
 }
 function txPanel(){return state.tx?`<div class="transaction-panel" role="status"><strong>${state.tx.status==='success'?'交易已确认':state.tx.status==='failed'?'交易失败':state.tx.hash?'交易已提交，等待区块确认':state.tx.status==='preparing'?'正在估算交易与手续费':'等待网页签名确认'}</strong><br>${esc(state.tx.label)} ${state.tx.hash?txLink(state.tx.hash):''}${state.tx.block?` · 区块 #${state.tx.block}`:''}${state.tx.error?`<p>${esc(state.tx.error)}</p>`:''}</div>`:'';}
-function shell(content){const names={home:'投票广场',receipts:'我的选票',organizer:'组织方工作台',roster:'人员名册',audit:'链上核验',settings:'系统信息',maintenance:'系统维护',admin:'管理员中心',participation:'我的参与',wallet:'我的账户',help:'使用指南',detail:'投票详情'};return `<div class="layout"><aside class="sidebar"><a class="brand" href="#" data-page="home"><span class="brand-mark">${icon('ballot')}</span><span>ChainVote<small>EVERY VOTE COUNTS</small></span></a><div class="nav-label">WORKSPACE</div><nav class="nav" aria-label="主导航">${navigationItems(currentAccess(),policy.maintenance).map(([p,i,n])=>`<button data-page="${p}" class="${state.page===p?'active':''}">${icon(i)}${n}</button>`).join('')}</nav><div class="side-bottom"><div class="side-note">${icon('shield')}<strong>每一票，都有据可查。</strong>规则由智能合约执行<br>结果可独立复核</div><div class="version"><span>CHAINVOTE</span><span>v${esc(pkg.version)}</span></div></div></aside><div class="workspace"><header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>${names[state.page]}</strong></div><div class="top-actions"><span class="identity" aria-label="当前身份">${esc(currentAccess().label)}</span><button class="network" data-page="settings"><span class="dot ${state.contract?'live':''}"></span>${esc(net().name)} ${state.contract?'已连接':'未配置合约'}</button><button class="btn" id="connect-wallet">${icon('wallet')}${state.wallet?esc(short(state.wallet))+' · 已解锁':vaultInfo().active?'解锁账户':'创建账户'}</button></div></header><main class="main">${policy.maintenance?'<p class="environment-note">开发维护环境 · 此处的部署和配置不改变正式网站</p>':''}${state.policyWarning?`<div class="connection-banner" role="alert">${esc(state.policyWarning)}</div>`:''}${state.error?`<div class="connection-banner">${esc(state.error)}<button data-page="settings">检查配置</button></div>`:''}${journalPanel()}${content}</main><footer><span>© 2026 ChainVote · 校园电子投票</span><span>公开可核验 · 钱包自主签名 · 每场每地址一票</span></footer></div></div>`;}
-const heading=(title,sub,action='')=>`<div class="page-head"><div><div class="eyebrow">ONCHAIN GOVERNANCE</div><h1>${title}</h1><p class="subtitle">${sub}</p></div>${action}</div>`;
+function shell(content){const names={home:'投票广场',receipts:'我的选票',organizer:'组织方工作台',roster:'人员名册',audit:'链上核验',settings:'系统信息',maintenance:'系统维护',admin:'管理员中心',participation:'我的参与',wallet:'我的账户',help:'使用指南',detail:'投票详情'};return `<div class="layout"><aside class="sidebar"><a class="brand" href="#" data-page="home"><span class="brand-mark">${icon('ballot')}</span><span>ChainVote<small>校园电子投票</small></span></a><nav class="nav" aria-label="主导航">${navigationItems(currentAccess(),policy.maintenance).map(([p,i,n])=>`<button data-page="${p}" class="${state.page===p?'active':''}">${icon(i)}${n}</button>`).join('')}</nav><div class="side-bottom"><div class="version"><span>CHAINVOTE</span><span>v${esc(pkg.version)}</span></div></div></aside><div class="workspace"><header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>${names[state.page]}</strong></div><div class="top-actions"><span class="identity" aria-label="当前身份">${esc(currentAccess().label)}</span><button class="network" data-page="settings"><span class="dot ${state.contract?'live':''}"></span>${esc(net().name)} ${state.contract?'已连接':state.error?'连接失败':state.config.address?'连接中':'未配置合约'}</button><button class="btn" id="connect-wallet">${icon('wallet')}${state.wallet?esc(short(state.wallet))+' · 已解锁':vaultInfo().active?'解锁账户':'创建账户'}</button></div></header><main class="main">${policy.maintenance?'<p class="environment-note">开发维护环境 · 此处的部署和配置不改变正式网站</p>':''}${state.policyWarning?`<div class="connection-banner" role="alert">${esc(state.policyWarning)}</div>`:''}${state.error?`<div class="connection-banner">${esc(state.error)}<button data-page="settings">检查配置</button></div>`:''}${journalPanel()}${content}</main><footer><span>© 2026 ChainVote · 校园电子投票</span><span>公开投票 · 每场每地址一票</span></footer></div></div>`;}
+const heading=(title,sub,action='')=>`<div class="page-head"><div><h1>${title}</h1><p class="subtitle">${sub}</p></div>${action}</div>`;
 const empty=(title,text,action='')=>`<div class="empty"><div class="empty-icon">${icon('ballot')}</div><h3>${title}</h3><p>${text}</p>${action}</div>`;
-function dashboard(){const total=state.elections.reduce((a,e)=>a+e.totalVotes,0);const active=state.elections.filter(e=>e.phase===2).length;const ended=state.elections.filter(e=>e.phase===3).length;let list=state.elections.filter(e=>(state.filter==='all'||e.phase===Number(state.filter))&&e.title.toLowerCase().includes(state.search.toLowerCase()));return `${heading('让每一票，都值得信任。','参与校园决策，从一张可验证的选票开始。',currentAccess().canCreate?`<button class="btn" data-page="organizer">${icon('plus')}创建投票</button>`:'')}<section class="hero"><div class="hero-copy"><div class="eyebrow">YOUR VOICE. VERIFIED.</div><h2>你的选择，写进区块链。</h2><p>由你亲自签名，每张选票都能追踪。投票规则公开执行，计票结果随时独立核验。</p><div class="hero-bottom"><span>${icon('shield')}链上记录</span><span>${icon('wallet')}自主签名</span><span>${icon('check')}公开核验</span></div></div><div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="ballot-box"></div><div class="ballot-paper">${icon('check')}</div></div></section><section class="stats" aria-label="链上数据概览">${[['全部活动',state.contract?state.count:'—','grid','来自当前合约'],['进行中的投票',state.contract?active:'—','clock','已加载活动中的实时状态'],['累计有效选票',state.contract?total:'—','ballot','已加载活动的链上计票'],['已结束活动',state.contract?ended:'—','shield','已加载活动中的结束场次']].map(([l,v,i,f])=>`<div class="stat"><div class="stat-top">${l}<span class="stat-icon">${icon(i)}</span></div><div class="stat-value">${v}</div><div class="stat-foot">${f}</div></div>`).join('')}</section><section><div class="section-head"><h2>发现投票<span>EXPLORE BALLOTS</span></h2><button class="btn small ghost" id="refresh">${icon('refresh')}刷新链上数据</button></div><div class="toolbar"><div class="tabs" role="tablist">${[['all','全部投票'],['2','进行中'],['1','待开始'],['3','已结束'],['0','草稿']].map(([v,t])=>`<button role="tab" aria-selected="${state.filter===v}" data-filter="${v}" class="${state.filter===v?'active':''}">${t}</button>`).join('')}</div><label class="search">${icon('search')}<input id="search" aria-label="搜索活动" placeholder="搜索已加载活动" value="${esc(state.search)}"/></label></div>${state.loaded<state.count?`<p class="muted">当前已加载 ${state.loaded} / ${state.count} 场，搜索与筛选覆盖已加载活动。<button class="btn small ghost" id="load-all" ${state.scanning?'disabled':''}>${state.scanning?'正在读取全部活动…':'加载全部并搜索'}</button></p>`:''}${state.loading?'<div class="loading">正在读取真实链上数据…</div>':list.length?`<div class="cards">${list.map(card).join('')}</div>`:empty(state.contract?'暂无符合条件的投票':'正在连接投票系统',state.contract?'暂时没有匹配的活动，可以调整筛选或稍后刷新。':'正在连接指定投票系统，请检查网络或稍后重试。',currentAccess().canCreate?`<button class="btn secondary" data-page="organizer">创建首场投票${icon('arrow')}</button>`:'<button class="btn secondary" data-page="settings">查看系统信息</button>')}${state.loaded<state.count?'<div class="row" style="justify-content:center;margin-top:20px"><button id="load-more" class="btn secondary">加载更多活动</button></div>':''}</section><div class="bottom-strip"><span>${icon('shield')}${state.contract?'已校验合约运行字节码':'尚未连接合约，页面不生成模拟选票'}</span><span>${state.snapshot?'数据区块 #'+state.snapshot:'所有投票均由用户钱包提交'}</span></div>`;}
-function card(e){const pct=e.eligibleCount?Math.round(e.totalVotes/e.eligibleCount*100):0;return `<article class="election-card"><div class="card-top"><span class="category">BALLOT / ${String(e.id).padStart(3,'0')}</span><span class="badge ${phaseClasses[e.phase]}">${e.phase===2?'<span class="dot live"></span>':''}${phaseNames[e.phase]}</span></div><h3>${esc(e.title)}</h3><p class="card-desc">${esc(e.description)}</p><div class="card-meta"><span>${icon('users')}${e.eligibleCount} 位合资格投票者</span><span>${icon('clock')}${date(e.endsAt)} 截止</span></div><div class="progress"><div style="width:${pct}%"></div></div><div class="card-footer"><span><strong>${e.totalVotes}</strong> 票已记录 · 参与率 ${pct}%</span><button class="btn small secondary" data-election="${e.id}">${e.phase===2?'参与投票':'查看详情'}${icon('arrow')}</button></div></article>`;}
-function detail(){const e=state.selected;if(!e)return heading('投票详情','正在加载活动…');const voted=state.voter?.voted,allowed=state.voter?.eligible;const rights=ballotAccess(e,state.wallet,state.voter,state.rolesReady),canVote=rights.canVote;return `${heading(esc(e.title),'选项与说明均来自链上记录。',`<button class="btn secondary" data-page="home">返回广场</button>`)}${txPanel()}<div class="details-grid"><section class="panel"><div class="row spread"><span class="badge ${phaseClasses[e.phase]}">${phaseNames[e.phase]}</span><span class="chain-tag">BALLOT #${e.id}</span></div><p class="muted prewrap">${esc(e.description)}</p><h3>选择你的选项</h3><form id="vote-form">${e.options.map((n,i)=>`<label class="option"><input type="radio" id="vote-option-${i}" name="option" value="${i}" ${!canVote?'disabled':''} required/><span class="option-name">${esc(n)}</span><span class="option-count">${e.counts[i]} 票</span></label>`).join('')}<p class="notice" role="status">${esc(rights.label)}${state.wallet&&state.voter&&!allowed?'，请联系本场组织方。':''}</p>${canVote?'<label class="checkline"><input id="vote-confirm" type="checkbox" required/>我确认本次选择。钱包地址和投票选项将公开上链，投票后不能撤回或修改。</label>':''}<button class="btn" ${!canVote||state.pending||state.walletBusy?'disabled':''}>${icon('wallet')}${state.pending?'等待交易确认…':voted?'本场已投票':'签名并提交选票'}</button></form></section><aside><section class="panel"><h2>链上计票</h2>${e.options.map((n,i)=>`<div class="result-row"><div class="result-label"><span>${esc(n)}</span><strong>${e.counts[i]} 票</strong></div><div class="progress"><div style="width:${e.totalVotes?e.counts[i]/e.totalVotes*100:0}%"></div></div></div>`).join('')}<p class="muted">有效票 ${e.totalVotes} / 合资格地址 ${e.eligibleCount}</p><button class="btn secondary" data-audit="${e.id}">${icon('shield')}独立复核本场结果</button></section><section class="panel"><h2>活动信息</h2><dl class="definition"><dt>开始时间</dt><dd>${date(e.startsAt)}</dd><dt>结束时间</dt><dd>${date(e.endsAt)}</dd><dt>组织方</dt><dd class="mono">${esc(e.organizer)}</dd><dt>说明哈希</dt><dd class="mono">${esc(e.descriptionHash)}</dd></dl><button id="share-election" class="btn small ghost" style="margin-top:17px">${icon('link')}复制活动链接</button></section></aside></div>${rights.canManage?roster.markup({picker:true,chainAddresses:state.eligibility?.addresses??null,chainBusy:state.eligibilityBusy}):''}${rights.canManage?`<section class="panel"><h2>发布前配置</h2><p class="muted">发布后资格名单、选项、起止时间永久锁定。请先核对真实参与者身份，每人登记一个地址。</p><form id="eligibility-form"><div class="field"><label for="voters">投票者钱包地址</label><textarea id="voters" placeholder="每行一个地址，超过 150 个时分批确认" required></textarea></div><div class="field"><label for="eligibility-action">名单操作</label><select id="eligibility-action"><option value="add">添加资格</option><option value="remove">移除资格</option></select></div><div class="row"><button class="btn secondary" ${state.pending||state.walletBusy||state.batching?'disabled':''}>确认名单变更</button><button type="button" id="publish" class="btn" ${state.pending||state.walletBusy||state.batching?'disabled':''}>锁定规则并发布</button></div></form><div class="row"><button id="load-eligibility" class="btn secondary" ${state.eligibilityBusy||state.batching||state.pending||state.walletBusy?'disabled':''}>${state.eligibilityBusy?'正在读取名单…':'读取链上资格名单'}</button></div>${state.eligibility?`<p class="muted">合资格地址 ${state.eligibility.addresses.length} 个 · 区块 #${state.eligibility.snapshot}</p><pre class="mono prewrap">${esc(state.eligibility.addresses.join('\n')||'暂无合资格地址')}</pre>`:''}</section>`:''}`;}
+function dashboard() {
+  return dashboardView(state, {heading, empty, card, icon, esc, canCreate: currentAccess().canCreate});
+}
+function card(e){const pct=e.eligibleCount?Math.round(e.totalVotes/e.eligibleCount*100):0;return `<article class="election-card"><div class="card-top"><span class="category">活动 #${String(e.id).padStart(3,'0')}</span><span class="badge ${phaseClasses[e.phase]}">${e.phase===2?'<span class="dot live"></span>':''}${phaseNames[e.phase]}</span></div><h3>${esc(e.title)}</h3><p class="card-desc">${esc(e.description)}</p><div class="card-meta"><span>${icon('users')}${e.eligibleCount} 个合资格地址</span><span>${icon('clock')}${date(e.endsAt)} 截止</span></div><div class="progress"><div style="width:${pct}%"></div></div><div class="card-footer"><span><strong>${e.totalVotes}</strong> 票已记录 · 参与率 ${pct}%</span><button class="btn small secondary" data-election="${e.id}">${e.phase===2?'参与投票':'查看详情'}${icon('arrow')}</button></div></article>`;}
+function detail(){const e=state.selected;if(!e)return heading('投票详情','正在加载活动…');const voted=state.voter?.voted,allowed=state.voter?.eligible;const rights=ballotAccess(e,state.wallet,state.voter,state.rolesReady),canVote=rights.canVote;return `${heading(esc(e.title),'选项与说明均来自链上记录。',`<button class="btn secondary" data-page="home">返回广场</button>`)}${txPanel()}<div class="details-grid"><section class="panel"><div class="row spread"><span class="badge ${phaseClasses[e.phase]}">${phaseNames[e.phase]}</span><span class="chain-tag">活动 #${e.id}</span></div><p class="muted prewrap">${esc(e.description)}</p><h3>投票选项</h3><form id="vote-form">${e.options.map((n,i)=>`<label class="option"><input type="radio" id="vote-option-${i}" name="option" value="${i}" ${!canVote?'disabled':''} required/><span class="option-name">${esc(n)}</span><span class="option-count">${e.counts[i]} 票</span></label>`).join('')}<p class="notice" role="status">${esc(rights.label)}${state.wallet&&state.voter&&!allowed?'，请联系本场组织方。':''}</p>${canVote?'<label class="checkline"><input id="vote-confirm" type="checkbox" required/>我确认本次选择。钱包地址和投票选项将公开上链，投票后不能撤回或修改。</label>':''}<button class="btn" ${!canVote||state.pending||state.walletBusy?'disabled':''}>${icon('wallet')}${state.pending?'等待交易确认…':voted?'本场已投票':'签名并提交选票'}</button></form></section><aside><section class="panel"><h2>链上计票</h2>${e.options.map((n,i)=>`<div class="result-row"><div class="result-label"><span>${esc(n)}</span><strong>${e.counts[i]} 票</strong></div><div class="progress"><div style="width:${e.totalVotes?e.counts[i]/e.totalVotes*100:0}%"></div></div></div>`).join('')}<p class="muted">有效票 ${e.totalVotes} / 合资格地址 ${e.eligibleCount}</p><button class="btn secondary" data-audit="${e.id}">${icon('shield')}独立复核本场结果</button></section><section class="panel"><h2>活动信息</h2><dl class="definition"><dt>开始时间</dt><dd>${date(e.startsAt)}</dd><dt>结束时间</dt><dd>${date(e.endsAt)}</dd><dt>组织方</dt><dd class="mono">${esc(e.organizer)}</dd><dt>说明哈希</dt><dd class="mono">${esc(e.descriptionHash)}</dd></dl><button id="share-election" class="btn small ghost" style="margin-top:17px">${icon('link')}复制活动链接</button></section></aside></div>${rights.canManage?roster.markup({picker:true,chainAddresses:state.eligibility?.addresses??null,chainBusy:state.eligibilityBusy}):''}${rights.canManage?`<section class="panel"><h2>发布前配置</h2><p class="muted">发布后资格名单、选项、起止时间永久锁定。请先核对真实参与者身份，每人登记一个地址。</p><form id="eligibility-form"><div class="field"><label for="voters">投票者钱包地址</label><textarea id="voters" placeholder="每行一个地址，超过 150 个时分批确认" required></textarea></div><div class="field"><label for="eligibility-action">名单操作</label><select id="eligibility-action"><option value="add">添加资格</option><option value="remove">移除资格</option></select></div><div class="row"><button class="btn secondary" ${state.pending||state.walletBusy||state.batching?'disabled':''}>确认名单变更</button><button type="button" id="publish" class="btn" ${state.pending||state.walletBusy||state.batching?'disabled':''}>锁定规则并发布</button></div></form><div class="row"><button id="load-eligibility" class="btn secondary" ${state.eligibilityBusy||state.batching||state.pending||state.walletBusy?'disabled':''}>${state.eligibilityBusy?'正在读取名单…':'读取链上资格名单'}</button></div>${state.eligibility?`<p class="muted">合资格地址 ${state.eligibility.addresses.length} 个 · 区块 #${state.eligibility.snapshot}</p><pre class="mono prewrap">${esc(state.eligibility.addresses.join('\n')||'暂无合资格地址')}</pre>`:''}</section>`:''}`;}
 function organizer(){
   const access=currentAccess(),own=state.elections.filter(e=>e.organizer.toLowerCase()===state.wallet.toLowerCase());
   return `${heading(access.organizer?'组织方工作台':'我的活动管理','组织方管理自己创建的活动。资格按活动审核，发布后规则和名单冻结。')}${txPanel()}
@@ -85,40 +111,85 @@ function maintenance(){if(policy.maintenance)return maintenanceSettings();return
 function settings(){return systemMarkup({config:state.config,network:net(),connected:Boolean(state.contract),maintenance:policy.maintenance},{heading});}
 
 function createForm(){const localTime=d=>{const v=new Date(d);return new Date(v.getTime()-v.getTimezoneOffset()*60000).toISOString().slice(0,16);};return `<section class="panel"><h2>创建一场新投票</h2><p class="muted">单选制，每个合资格地址一票。先创建草稿，再添加资格名单，最后发布。开始时间请预留足够的审核和确认时间。</p><form id="create-form"><div class="field"><label for="title">活动标题</label><input id="title" required maxlength="80" placeholder="例如：校园文化节主题评选"/></div><div class="field"><label for="description">投票说明</label><textarea id="description" required maxlength="800" placeholder="说明评选目的、规则与参与条件"></textarea><small>全文上链，最多 2400 个 UTF-8 字节。请勿填写学号、姓名等个人信息。</small></div><div class="field"><label for="options">投票选项</label><textarea id="options" required placeholder="每行一个选项，2–20 项"></textarea></div><div class="form-grid"><div class="field"><label for="starts">开始时间（你的本地时区）</label><input id="starts" type="datetime-local" value="${localTime(Date.now()+30*60000)}" required/></div><div class="field"><label for="ends">截止时间（你的本地时区）</label><input id="ends" type="datetime-local" value="${localTime(Date.now()+86400000)}" required/></div></div><button class="btn" ${state.pending||state.walletBusy?'disabled':''}>${icon('plus')}签名并创建草稿</button></form></section>`;}
-function auditPage(){const a=state.audit;return `${heading('每个结果，都可以复算。','从合约部署区块起读取投票事件，在同一区块快照下独立核对票数。')}<section class="panel"><h2>选择核验活动</h2><form id="audit-form"><div class="field"><label for="audit-id">活动编号</label><input id="audit-id" type="number" min="1" required placeholder="输入链上活动编号" value="${a?.electionId||state.selected?.id||''}"/></div><button class="btn" ${!state.contract||state.pending||state.walletBusy?'disabled':''}>${icon('shield')}开始链上核验</button></form><p id="audit-progress" class="muted">核验过程只读取区块链，无需连接钱包或支付 Gas。结果仅代表所示快照区块。</p></section>${a?`<section class="panel"><div class="audit-status ${a.ok?'success-text':'error-text'}">${icon('shield')}<strong>${a.ok?'核验通过 · 链上统计与事件记录一致':'发现不一致，请检查'}</strong></div><div class="stats">${[['合约总票数',a.chainTotal],['事件复算票数',a.eventTotal],['独立投票地址',a.uniqueVoters],['核验区块',a.snapshotBlock]].map(([n,v])=>`<div class="stat"><div class="stat-top">${n}</div><div class="stat-value">${v}</div></div>`).join('')}</div><p class="muted mono">区块哈希：${esc(a.snapshotHash)}</p>${a.errors.map(e=>`<p class="error-text">${esc(e)}</p>`).join('')}<div class="table-wrap"><table><thead><tr><th>选项</th><th>合约事件复算</th></tr></thead><tbody>${a.options.map((n,i)=>`<tr><td>${esc(n)}</td><td>${a.counts[i]} 票</td></tr>`).join('')}</tbody></table></div><button id="download-audit" class="btn secondary" style="margin-top:18px">${icon('download')}下载核验报告</button></section><section class="panel"><h2>公开选票记录</h2><div class="table-wrap"><table><thead><tr><th>投票者地址</th><th>选项</th><th>区块</th><th>交易</th></tr></thead><tbody>${a.logs.slice(-100).reverse().map(l=>`<tr><td class="mono">${esc(short(l.voter,10))}</td><td>${esc(a.options[l.optionId])}</td><td>#${l.blockNumber}</td><td>${txLink(l.transactionHash)}</td></tr>`).join('')||'<tr><td colspan="4">此快照区块前没有投票记录</td></tr>'}</tbody></table></div><p class="muted">页面最多展示最近 100 条，下载报告包含本次核验的全部记录。</p></section>`:''}`;}
-function maintenanceSettings(){return `${heading('连接你的链上空间。','部署一份属于你的合约，或连接已经部署的投票系统。')}${txPanel()}<div class="details-grid"><section><div class="panel"><h2>网络与合约配置</h2><form id="settings-form"><div class="field"><label for="network">区块链网络</label><select id="network">${Object.entries(NETWORKS).map(([k,v])=>`<option value="${k}" ${k===state.config.network?'selected':''}>${v.name} · ${v.chainId}</option>`).join('')}</select></div><div class="field"><label for="rpc">只读 RPC 地址</label><input id="rpc" type="url" required value="${esc(state.config.rpc)}"/><small>用于公开读取和核验。读取和签名交易均使用此网络，账户密钥仅在浏览器本机解锁。</small></div><div class="field"><label for="contract-address">CampusVoting 合约地址</label><input id="contract-address" placeholder="0x…，可在下方通过钱包部署后自动填入" value="${esc(state.config.address)}"/></div><button class="btn" ${state.pending||state.walletBusy?'disabled':''}>保存并读取合约</button></form><p class="notice">系统会校验运行字节码，只连接与当前源码一致的合约。</p></div><div class="panel"><h2>还没有合约？</h2><p class="muted">先保存网络配置并解锁网页账户，再提交部署交易。部署成功后当前网页账户成为平台管理员，合约地址自动保存。</p><label class="checkline"><input id="deploy-confirm" type="checkbox"/>我已确认连接 ${esc(net().name)}。Conflux 使用免费领取的测试 CFX；FISCO 使用管理员配置的配额。</label><button class="btn secondary" id="deploy-contract" ${state.pending||state.walletBusy?'disabled':''}>${icon('plus')}在网页部署合约</button><p class="status-bar">支持 Conflux eSpace 公共测试网（71）和 FISCO BCOS 联盟链（20200），不支持主网。</p></div><div class="panel"><h2>可选的钱包资料服务</h2><p class="muted">后端使用 SQLite 保存昵称，通过一次性钱包签名登录。投票资格与票数始终以链上记录为准。未部署资料服务时，全部链上投票功能仍可使用。</p><div class="field"><label for="api-base">后端服务地址</label><input id="api-base" placeholder="留空使用当前站点 /api，或填写 HTTPS 后端地址" value="${esc(state.config.apiBase||'')}"/></div><button class="btn secondary" id="save-api">保存服务地址</button><button class="btn ghost" id="profile-login" ${!state.profileAvailable?'disabled':''}>钱包签名登录</button><p class="muted" id="profile-status">${esc(state.backend||'资料服务尚未配置；链上功能可正常使用')}</p>${state.token?'<form id="profile-form"><div class="field"><label for="display-name">钱包昵称</label><input id="display-name" maxlength="40" required/></div><button class="btn secondary">保存昵称</button></form>':''}</div></section><aside><div class="panel"><h2>交易恢复</h2><p class="muted">刷新页面后可继续查询本机交易记录；部署超时可通过回执恢复页面重新连接合约。</p><a class="btn secondary" href="/recovery.html" target="_blank" rel="noopener">打开部署回执恢复</a></div><div class="panel"><h2>推荐的上链流程</h2><div class="help-steps"><div class="help-step"><h3>连接钱包</h3><p>在“我的账户”创建并解锁测试账户，无需浏览器扩展。</p></div><div class="help-step"><h3>选择测试网络</h3><p>Conflux 无需自建节点，请在“我的账户”打开官方入口领取测试 CFX。FISCO 仍需组织方配置节点与配额。</p></div><div class="help-step"><h3>部署并分享</h3><p>部署成功后复制系统链接。参与者需要使用相同网络和合约。</p></div></div></div><div class="panel"><h2>当前连接</h2><dl class="definition"><dt>网络</dt><dd>${esc(net().name)}</dd><dt>网络 ID</dt><dd>${net().chainId}</dd><dt>合约</dt><dd class="mono">${esc(state.config.address||'尚未部署')}</dd><dt>状态</dt><dd>${state.contract?'字节码已校验':'未连接'}</dd><dt>当前钱包</dt><dd class="mono">${esc(state.wallet||'未连接')}</dd></dl>${state.contract?'<button id="share-system" class="btn small ghost" style="margin-top:18px">复制系统链接</button>':''}</div></aside></div>`;}
-function receipts(){const account=state.wallet||vaultInfo().active?.address||(isAddress(params.get('voter')||'')?getAddress(params.get('voter')):'');return `${heading('我的每一票，都有回执。','直接查询当前钱包的链上投票事件。更换浏览器后也可重新读取。')}${!account?empty('连接钱包查看选票','使用参与投票的钱包，即可检索当前合约中的投票回执。','<button class="btn" id="receipt-connect">连接钱包</button>'):state.loading?'<div class="loading">正在检索投票事件…</div>':state.receipts.length?`<section class="panel">${state.receipts.map((r,i)=>`<article class="receipt-card"><div class="row spread"><h3>活动 #${r.electionId} · 选项 #${r.optionId+1}</h3><span class="badge active">已上链</span></div><dl class="definition"><dt>投票时间</dt><dd>${date(r.timestamp)}</dd><dt>区块高度</dt><dd>#${r.blockNumber}</dd><dt>交易哈希</dt><dd>${txLink(r.transactionHash)}</dd><dt>投票地址</dt><dd class="mono">${esc(account)}</dd></dl><div class="row" style="margin-top:14px"><button class="btn small ghost" data-election="${r.electionId}">查看活动</button><button class="btn small secondary" data-receipt="${i}">${icon('download')}下载回执</button></div></article>`).join('')}</section>`:empty('当前钱包还没有投票记录','完成投票并等待交易确认后，回执将可以在这里查询。')}`;}
-function help(){return `${heading('从第一张选票开始。','一份适合校园实践的公开可验证投票 DApp。')}<section class="panel"><h2>组织方怎么使用</h2><div class="help-steps"><div class="help-step"><h3>获得组织方授权</h3><p>管理员负责授予组织方权限；普通参与者无需部署合约。</p></div><div class="help-step"><h3>创建草稿与资格名单</h3><p>填写选项和时间，先在人员名册维护姓名与地址，再为每场活动勾选参与者并确认资格登记。一个地址不等于一个真实的人，身份审核由组织方负责。</p></div><div class="help-step"><h3>发布并等待投票</h3><p>发布会锁定规则及资格名单。到开始时间后合约自动允许投票，到结束时间自动拒绝新选票。管理员也不能改票或提前结束。</p></div></div></section><section class="panel"><h2>投票者怎么使用</h2><p class="muted">打开同一系统链接 → 解锁自己的网页账户 → 进入活动 → 确认选项和公开记录提示 → 在网页确认并签名 → 等待交易确认 → 下载投票回执。组织方不能替你的钱包签名。</p><h3>任何人都能核验</h3><p class="muted">在“链上核验”输入活动编号。系统固定一个区块，读取全部 VoteCast 事件并复算，检查重复地址、时间范围、说明哈希与合约总票数。核验无需登录。</p><h3>请理解公开性</h3><p class="muted">本版本是公开投票：地址、选项和交易均公开。不提供匿名性或抗胁迫保障。测试网上的记录适用于开发和课程演示，正式重要选举需要进一步评估和审计。</p></section><section class="panel"><h2>设计参考</h2><p class="muted">本项目采用原创实现，参考以下项目的业务分层、合约状态管理和 Web3 交互思路，未将其代码直接拼接。</p><p class="source-link"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Krish-Depani/Decentralized-Voting-System">Krish-Depani / Decentralized-Voting-System</a></p><p class="source-link"><a target="_blank" rel="noopener noreferrer" href="https://github.com/RenderSoul2685/Blockchain-Based-Voting-System">RenderSoul2685 / Blockchain-Based-Voting-System</a></p><p class="source-link"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Vidhi2012/Blockchain-Based-Voting-System">Vidhi2012 / Blockchain-Based-Voting-System</a></p></section>`;}
+function auditPage(){const a=state.audit;return `${heading('投票结果核验','从合约部署区块起读取投票事件，在同一区块快照下独立核对票数。')}<section class="panel"><h2>选择核验活动</h2><form id="audit-form"><div class="field"><label for="audit-id">活动编号</label><input id="audit-id" type="number" min="1" required placeholder="输入链上活动编号" value="${a?.electionId||state.selected?.id||''}"/></div><button class="btn" ${!state.contract||state.pending||state.walletBusy?'disabled':''}>${icon('shield')}开始链上核验</button></form><p id="audit-progress" class="muted">核验过程只读取区块链，无需连接钱包或支付 Gas。结果仅代表所示快照区块。</p></section>${a?`<section class="panel"><div class="audit-status ${a.ok?'success-text':'error-text'}">${icon('shield')}<strong>${a.ok?'核验通过 · 链上统计与事件记录一致':'发现不一致，请检查'}</strong></div><div class="stats">${[['合约总票数',a.chainTotal],['事件复算票数',a.eventTotal],['独立投票地址',a.uniqueVoters],['核验区块',a.snapshotBlock]].map(([n,v])=>`<div class="stat"><div class="stat-top">${n}</div><div class="stat-value">${v}</div></div>`).join('')}</div><p class="muted mono">区块哈希：${esc(a.snapshotHash)}</p>${a.errors.map(e=>`<p class="error-text">${esc(e)}</p>`).join('')}<div class="table-wrap"><table><thead><tr><th>选项</th><th>合约事件复算</th></tr></thead><tbody>${a.options.map((n,i)=>`<tr><td>${esc(n)}</td><td>${a.counts[i]} 票</td></tr>`).join('')}</tbody></table></div><button id="download-audit" class="btn secondary" style="margin-top:18px">${icon('download')}下载核验报告</button></section><section class="panel"><h2>公开选票记录</h2><div class="table-wrap"><table><thead><tr><th>投票者地址</th><th>选项</th><th>区块</th><th>交易</th></tr></thead><tbody>${a.logs.slice(-100).reverse().map(l=>`<tr><td class="mono">${esc(short(l.voter,10))}</td><td>${esc(a.options[l.optionId])}</td><td>#${l.blockNumber}</td><td>${txLink(l.transactionHash)}</td></tr>`).join('')||'<tr><td colspan="4">此快照区块前没有投票记录</td></tr>'}</tbody></table></div><p class="muted">页面最多展示最近 100 条，下载报告包含本次核验的全部记录。</p></section>`:''}`;}
+function maintenanceSettings(){return `${heading('网络与合约配置','部署一份属于你的合约，或连接已经部署的投票系统。')}${txPanel()}<div class="details-grid"><section><div class="panel"><h2>网络与合约配置</h2><form id="settings-form"><div class="field"><label for="network">区块链网络</label><select id="network">${Object.entries(NETWORKS).map(([k,v])=>`<option value="${k}" ${k===state.config.network?'selected':''}>${v.name} · ${v.chainId}</option>`).join('')}</select></div><div class="field"><label for="rpc">只读 RPC 地址</label><input id="rpc" type="url" required value="${esc(state.config.rpc)}"/><small>用于公开读取和核验。读取和签名交易均使用此网络，账户密钥仅在浏览器本机解锁。</small></div><div class="field"><label for="contract-address">CampusVoting 合约地址</label><input id="contract-address" placeholder="0x…，可在下方通过钱包部署后自动填入" value="${esc(state.config.address)}"/></div><button class="btn" ${state.pending||state.walletBusy?'disabled':''}>保存并读取合约</button></form><p class="notice">系统会校验运行字节码，只连接与当前源码一致的合约。</p></div><div class="panel"><h2>还没有合约？</h2><p class="muted">先保存网络配置并解锁网页账户，再提交部署交易。部署成功后当前网页账户成为平台管理员，合约地址自动保存。</p><label class="checkline"><input id="deploy-confirm" type="checkbox"/>我已确认连接 ${esc(net().name)}。Conflux 使用免费领取的测试 CFX；FISCO 使用管理员配置的配额。</label><button class="btn secondary" id="deploy-contract" ${state.pending||state.walletBusy?'disabled':''}>${icon('plus')}在网页部署合约</button><p class="status-bar">支持 Conflux eSpace 公共测试网（71）和 FISCO BCOS 联盟链（20200），不支持主网。</p></div><div class="panel"><h2>可选的钱包资料服务</h2><p class="muted">后端使用 SQLite 保存昵称，通过一次性钱包签名登录。投票资格与票数始终以链上记录为准。未部署资料服务时，全部链上投票功能仍可使用。</p><div class="field"><label for="api-base">后端服务地址</label><input id="api-base" placeholder="留空使用当前站点 /api，或填写 HTTPS 后端地址" value="${esc(state.config.apiBase||'')}"/></div><button class="btn secondary" id="save-api">保存服务地址</button><button class="btn ghost" id="profile-login" ${!state.profileAvailable?'disabled':''}>钱包签名登录</button><p class="muted" id="profile-status">${esc(state.backend||'资料服务尚未配置；链上功能可正常使用')}</p>${state.token?'<form id="profile-form"><div class="field"><label for="display-name">钱包昵称</label><input id="display-name" maxlength="40" required/></div><button class="btn secondary">保存昵称</button></form>':''}</div></section><aside><div class="panel"><h2>交易恢复</h2><p class="muted">刷新页面后可继续查询本机交易记录；部署超时可通过回执恢复页面重新连接合约。</p><a class="btn secondary" href="/recovery.html" target="_blank" rel="noopener">打开部署回执恢复</a></div><div class="panel"><h2>推荐的上链流程</h2><div class="help-steps"><div class="help-step"><h3>连接钱包</h3><p>在“我的账户”创建并解锁测试账户，无需浏览器扩展。</p></div><div class="help-step"><h3>选择测试网络</h3><p>Conflux 无需自建节点，请在“我的账户”打开官方入口领取测试 CFX。FISCO 仍需组织方配置节点与配额。</p></div><div class="help-step"><h3>部署并分享</h3><p>部署成功后复制系统链接。参与者需要使用相同网络和合约。</p></div></div></div><div class="panel"><h2>当前连接</h2><dl class="definition"><dt>网络</dt><dd>${esc(net().name)}</dd><dt>网络 ID</dt><dd>${net().chainId}</dd><dt>合约</dt><dd class="mono">${esc(state.config.address||'尚未部署')}</dd><dt>状态</dt><dd>${state.contract?'字节码已校验':'未连接'}</dd><dt>当前钱包</dt><dd class="mono">${esc(state.wallet||'未连接')}</dd></dl>${state.contract?'<button id="share-system" class="btn small ghost" style="margin-top:18px">复制系统链接</button>':''}</div></aside></div>`;}
+function receipts(){const account=state.wallet||vaultInfo().active?.address||(isAddress(params.get('voter')||'')?getAddress(params.get('voter')):'');return `${heading('我的选票','直接查询当前钱包的链上投票事件。更换浏览器后也可重新读取。')}${!account?empty('连接钱包查看选票','使用参与投票的钱包，即可检索当前合约中的投票回执。','<button class="btn" id="receipt-connect">连接钱包</button>'):state.receiptBusy?'<div class="loading" id="receipt-progress" role="status">正在检索投票事件…</div>':state.receiptError?empty('回执读取失败',esc(state.receiptError),'<button class="btn secondary" data-page="receipts">重新读取</button>'):state.receipts.length?`<section class="panel">${state.receipts.map((r,i)=>`<article class="receipt-card"><div class="row spread"><h3>活动 #${r.electionId} · 选项 #${r.optionId+1}</h3><span class="badge active">已上链</span></div><dl class="definition"><dt>投票时间</dt><dd>${date(r.timestamp)}</dd><dt>区块高度</dt><dd>#${r.blockNumber}</dd><dt>交易哈希</dt><dd>${txLink(r.transactionHash)}</dd><dt>投票地址</dt><dd class="mono">${esc(account)}</dd></dl><div class="row" style="margin-top:14px"><button class="btn small ghost" data-election="${r.electionId}">查看活动</button><button class="btn small secondary" data-receipt="${i}">${icon('download')}下载回执</button></div></article>`).join('')}</section>`:empty('当前钱包还没有投票记录','完成投票并等待交易确认后，回执将可以在这里查询。')}`;}
+function help(){return `${heading('使用指南','了解投票资格、提交步骤和结果核验方法。')}<section class="panel"><h2>组织方怎么使用</h2><div class="help-steps"><div class="help-step"><h3>获得组织方授权</h3><p>管理员负责授予组织方权限；普通参与者无需部署合约。</p></div><div class="help-step"><h3>创建草稿与资格名单</h3><p>填写选项和时间，先在人员名册维护姓名与地址，再为每场活动勾选参与者并确认资格登记。一个地址不等于一个真实的人，身份审核由组织方负责。</p></div><div class="help-step"><h3>发布并等待投票</h3><p>发布会锁定规则及资格名单。到开始时间后合约自动允许投票，到结束时间自动拒绝新选票。管理员也不能改票或提前结束。</p></div></div></section><section class="panel"><h2>投票者怎么使用</h2><p class="muted">打开同一系统链接 → 解锁自己的网页账户 → 进入活动 → 确认选项和公开记录提示 → 在网页确认并签名 → 等待交易确认 → 下载投票回执。组织方不能替你的钱包签名。</p><h3>任何人都能核验</h3><p class="muted">在“链上核验”输入活动编号。系统固定一个区块，读取全部 VoteCast 事件并复算，检查重复地址、时间范围、说明哈希与合约总票数。核验无需登录。</p><h3>请理解公开性</h3><p class="muted">本版本是公开投票：地址、选项和交易均公开。不提供匿名性或抗胁迫保障。测试网上的记录适用于开发和课程演示，正式重要选举需要进一步评估和审计。</p></section><section class="panel"><h2>设计参考</h2><p class="muted">本项目采用原创实现，参考以下项目的业务分层、合约状态管理和 Web3 交互思路，未将其代码直接拼接。</p><p class="source-link"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Krish-Depani/Decentralized-Voting-System">Krish-Depani / Decentralized-Voting-System</a></p><p class="source-link"><a target="_blank" rel="noopener noreferrer" href="https://github.com/RenderSoul2685/Blockchain-Based-Voting-System">RenderSoul2685 / Blockchain-Based-Voting-System</a></p><p class="source-link"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Vidhi2012/Blockchain-Based-Voting-System">Vidhi2012 / Blockchain-Based-Voting-System</a></p></section>`;}
+function updateBlockLabel() {
+  const label = document.getElementById('snapshot-height');
+  if (label && state.snapshot != null) label.textContent = '数据区块 #' + state.snapshot;
+}
 function render(){
   if(!canVisit(state.page,currentAccess(),policy.maintenance))state.page=state.wallet?'home':'wallet';
   const focused=document.activeElement,focusId=app.contains(focused)?focused.id:'';
   let selection;try{selection=[focused.selectionStart,focused.selectionEnd];}catch{}
   drafts.capture(app,renderContext);
-  app.innerHTML=shell(({home:dashboard,detail,organizer,roster:()=>heading('人员名册','维护姓名和钱包地址，创建投票时直接勾选参与者。')+roster.markup(),audit:auditPage,settings,maintenance,admin:adminPage,participation,receipts,wallet:walletPage,help}[state.page]||dashboard)());
-  renderContext=formContext();drafts.restore(app,renderContext);bind();
+  const markup=shell(({home:dashboard,detail,organizer,roster:()=>heading('人员名册','维护姓名和钱包地址，创建投票时直接勾选参与者。')+roster.markup(),audit:auditPage,settings,maintenance,admin:adminPage,participation,receipts,wallet:walletPage,help}[state.page]||dashboard)());
+  const context = formContext();
+  if (context === renderContext && markup === lastMarkup) {
+    updateBlockLabel();
+    return;
+  }
+  lastMarkup = markup;
+  app.innerHTML = markup;
+  updateBlockLabel();
+  renderContext=context;drafts.restore(app,renderContext);bind();
   const next=focusId?document.getElementById(focusId):null;
   if(next&&!next.disabled){next.focus({preventScroll:true});try{if(selection&&selection[0]!=null)next.setSelectionRange(...selection);}catch{}}
 }
 function clearDraft(form){const element=document.getElementById(form);element?.reset();drafts.clear(form,renderContext);}
 
-async function refresh(more=false,{quiet=false,force=false}={}){
-  if(!state.contract)return;
-  if(!force&&refreshJob?.accountEpoch===walletEpoch)return refreshJob;
-  const contract=state.contract,provider=state.provider,epoch=connectionEpoch,accountEpoch=walletEpoch,readEpoch=++refreshEpoch,account=state.wallet,selectedId=state.selected?.id;
-  state.loading=true;if(!quiet)render();
-  let job;job=(async()=>{try{
-    const page=await readElectionPage(contract,provider,more?{previous:state.loaded,snapshot:state.snapshot,count:state.count}:{pageSize:Math.max(24,state.loaded)});
-    const {snapshot:blockTag,count,loaded:upto,entries}=page;
-    const roles=await readRoles(contract,account,blockTag);
-    const selected=selectedId?await readElection(contract,selectedId,blockTag):null;
-    if(epoch!==connectionEpoch||accountEpoch!==walletEpoch||readEpoch!==refreshEpoch||contract!==state.contract)return;
-    state.snapshot=blockTag;state.count=count;state.elections=more?[...state.elections,...entries]:entries;state.loaded=upto;state.error='';
-    state.role=roles.organizer;state.admin=roles.admin;state.rolesReady=Boolean(account);
-    if(selected&&state.selected?.id===selectedId){state.selected=selected;await voterState(blockTag);}
-    if(state.page==='participation')await loadParticipation({quiet:true,blockTag});
-  }catch(error){if(epoch===connectionEpoch&&accountEpoch===walletEpoch&&readEpoch===refreshEpoch){state.error=errorText(error);invalidateRoles();}}
-  finally{if(epoch===connectionEpoch&&accountEpoch===walletEpoch&&readEpoch===refreshEpoch){state.loading=false;render();}if(refreshJob===job)refreshJob=null;}})();
-  job.accountEpoch=accountEpoch;refreshJob=job;return job;
+async function refresh(more = false, {quiet = false, force = false} = {}) {
+  if (!state.contract) return false;
+  if (!force && refreshJob) return refreshJob;
+
+  const {contract, provider, wallet: account} = state;
+  const selectedId = state.page === 'detail' ? state.selected?.id : null;
+  const version = ++refreshEpoch;
+  const current = () => version === refreshEpoch && contract === state.contract;
+  state.loading = !quiet || !state.loaded;
+  if (!quiet) render();
+
+  async function read() {
+    try {
+      const paging = more
+        ? {previous: state.loaded, snapshot: state.snapshot, count: state.count}
+        : {pageSize: Math.max(24, state.loaded)};
+      const page = await readElectionPage(contract, provider, {...paging, summary: net().chainId === 71});
+      if (!current()) return false;
+      const roles = await readRoles(contract, account, page.snapshot);
+      const selected = selectedId ? await readElection(contract, selectedId, page.snapshot) : null;
+      if (!current()) return false;
+      state.snapshot = page.snapshot;
+      state.count = page.count;
+      state.loaded = page.loaded;
+      state.elections = more ? [...state.elections, ...page.entries] : page.entries;
+      state.error = '';
+      state.role = roles.organizer;
+      state.admin = roles.admin;
+      state.rolesReady = Boolean(account);
+      if (selected && state.selected?.id === selectedId && state.page === 'detail') {
+        state.selected = selected;
+        await voterState(page.snapshot);
+      }
+      if (current() && state.page === 'participation') await loadParticipation({quiet:true, blockTag:page.snapshot});
+      return current();
+    } catch (error) {
+      if (current()) {
+        state.error = errorText(error);
+        invalidateRoles();
+      }
+      return false;
+    } finally {
+      if (current()) {
+        refreshJob = null;
+        state.loading = false;
+        render();
+      }
+    }
+  }
+  refreshJob = read();
+  return refreshJob;
 }
 async function loadAll(){
   if(state.scanning||state.pending||state.walletBusy)return;
@@ -127,7 +198,7 @@ async function loadAll(){
   finally{state.scanning=false;render();}
 }
 
-async function loadConnection(){policy.assert(state.config);connectionEpoch++;invalidateRoles();refreshJob=null;cancelEligibilityRead();state.eligibility=null;const previous=state.provider;state.contract=null;state.provider=null;state.elections=[];state.selected=null;state.voter=null;state.audit=null;state.receipts=[];state.count=0;state.loaded=0;state.role=false;state.admin=false;state.error='';previous?.destroy();if(!state.config.address){render();return;}try{const c=await connectRead(state.config,state.artifact);state.provider=c.provider;state.contract=c.contract;await refresh();}catch(e){state.error=errorText(e);render();}}
+async function loadConnection(){policy.assert(state.config);connectionEpoch++;invalidateRoles();cancelReads();state.snapshot=null;state.eligibility=null;const previous=state.provider;state.contract=null;state.provider=null;state.elections=[];state.selected=null;state.voter=null;state.audit=null;state.receipts=[];state.count=0;state.loaded=0;state.role=false;state.admin=false;state.error='';previous?.destroy();if(!state.config.address){render();return;}try{const c=await connectRead(state.config,state.artifact);state.provider=c.provider;state.contract=c.contract;await refresh();}catch(e){state.error=errorText(e);render();}}
 async function wallet(){if(state.pending||state.walletBusy||state.batching)return;navigate('wallet');}
 async function ensureSigner(){
   policy.assert(state.config);
@@ -174,8 +245,9 @@ async function transact(label,prepare,expected,{validate=()=>{},refreshAfter=tru
     if(expected==='VoteCast')clearDraft('vote-form');
     state.tx={label,status:'success',hash:receipt.hash,block:receipt.blockNumber};
     if(refreshAfter){
-      await refresh(false,{force:true});
-      toast('交易已确认，链上记录已更新');
+      const updated = await refresh(false, {force:true});
+      if (updated) toast('交易已确认，链上记录已更新');
+      else toast('交易已确认，页面数据尚未更新。请刷新查看，无需重复提交。', true);
     }
     return {receipt,events};
   }catch(e){const status=state.tx?.hash&&journal.list().some(r=>r.hash===state.tx.hash&&r.status==='pending')?'pending':'failed';state.tx={...state.tx,status,error:errorText(e)};toast(errorText(e),true);}finally{state.pending=false;render();}
@@ -214,13 +286,52 @@ async function loadRoleHistory(){
 }
 
 async function audit(id){if(state.pending)return;state.pending=true;state.audit=null;render();try{state.audit=await auditElection(state.contract,state.provider,id,(done,total)=>{const el=document.querySelector('#audit-progress');if(el)el.textContent=`正在读取事件：区块 ${done} / ${total}`;});toast(state.audit.ok?'核验完成，统计一致':'发现不一致，请查看报告',!state.audit.ok);}catch(e){toast(errorText(e),true);}finally{state.pending=false;render();}}
-async function loadReceipts(){
-  const account=state.wallet||vaultInfo().active?.address||(isAddress(params.get('voter')||'')?getAddress(params.get('voter')):'');
-  if(!state.contract||!account)return;const accountEpoch=walletEpoch,contract=state.contract,provider=state.provider,config={...state.config};state.loading=true;render();
-  try{const from=Number(await contract.deploymentBlock()),to=Number(BigInt(await provider.send('eth_blockNumber',[])));const events=await queryLogs(contract,contract.filters.VoteCast(null,account),from,to);
-    if(accountEpoch===walletEpoch&&contract===state.contract)state.receipts=events.reverse().map(e=>({chainId:net().chainId,contract:config.address,voter:e.args.voter,electionId:Number(e.args.electionId),optionId:Number(e.args.optionId),timestamp:Number(e.args.timestamp),transactionHash:e.transactionHash,blockNumber:e.blockNumber,logIndex:e.index}));
-  }catch(e){if(accountEpoch===walletEpoch&&contract===state.contract)toast(errorText(e),true);}
-  finally{if(accountEpoch===walletEpoch&&contract===state.contract){state.loading=false;render();}}
+let receiptRead = null;
+function cancelReceiptRead() {
+  receiptRead?.abort();
+  receiptRead = null;
+  state.receiptBusy = false;
+  state.receiptError = '';
+}
+
+function showProgress(selector, label) {
+  return (done, total) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = label + ' · 区块 ' + done + ' / ' + total;
+  };
+}
+
+async function loadReceipts() {
+  cancelReceiptRead();
+  const account = state.wallet || vaultInfo().active?.address ||
+    (isAddress(params.get('voter') || '') ? getAddress(params.get('voter')) : '');
+  const {contract, provider} = state;
+  if (!contract || !account) return;
+  const controller = new AbortController();
+  receiptRead = controller;
+  state.receiptBusy = true;
+  render();
+  try {
+    const from = Number(await contract.deploymentBlock());
+    const to = Number(BigInt(await provider.send('eth_blockNumber', [])));
+    const events = await queryLogs(contract, contract.filters.VoteCast(null, account), from, to,
+      showProgress('#receipt-progress', '正在读取选票'), {signal: controller.signal});
+    if (controller !== receiptRead) return;
+    state.receipts = events.reverse().map(e => ({
+      chainId: net().chainId, contract: state.config.address, voter: e.args.voter,
+      electionId: Number(e.args.electionId), optionId: Number(e.args.optionId),
+      timestamp: Number(e.args.timestamp), transactionHash: e.transactionHash,
+      blockNumber: e.blockNumber, logIndex: e.index
+    }));
+  } catch (error) {
+    if (controller === receiptRead) state.receiptError = errorText(error);
+  } finally {
+    if (controller === receiptRead) {
+      receiptRead = null;
+      state.receiptBusy = false;
+      render();
+    }
+  }
 }
 function share(id){const url=policy.share(location.origin,id,state.config);return navigator.clipboard.writeText(url).then(()=>toast('链接已复制，打开后进入同一投票系统')).catch(()=>toast(url));}
 
@@ -280,7 +391,7 @@ async function loadEligibilityList(){
   state.eligibilityBusy=true;
   render();
   try{
-    const result=await readEligibility(contract,provider,selected.id,{signal:controller.signal});
+    const result=await readEligibility(contract,provider,selected.id,{signal:controller.signal,onProgress:showProgress('#load-eligibility','正在核对')});
     if(current())state.eligibility=result;
   }catch(error){
     if(current())toast('资格名单读取失败：'+errorText(error),true);
@@ -328,8 +439,10 @@ async function submitEligibility(addresses,allowed,id){
         const remaining=error?'；最后一批未确认：'+error:done<batches.length?'；其余批次可核对后再次提交':'';
         toast(`已确认 ${done}/${batches.length} 批名单变更${remaining}`,Boolean(error));
       }
-      void refresh(false,{quiet:true,force:true}).then(()=>{
-        if(done&&current())void loadEligibilityList();
+      void refresh(false,{quiet:true,force:true}).then(updated=>{
+        if (!current() || !done) return;
+        if (updated) void loadEligibilityList();
+        else toast('已确认的名单变更已上链，请刷新后核对最新资格。', true);
       });
     }
     render();
@@ -341,7 +454,7 @@ function safe(fn){return async e=>{e?.preventDefault();try{await fn(e);}catch(er
 function bind(){bindWallet();document.querySelectorAll('[data-resume]').forEach(b=>b.onclick=safe(()=>resumeTransaction(b.dataset.resume)));document.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=safe(()=>dismissTransaction(b.dataset.dismiss)));document.querySelectorAll('[data-page]').forEach(b=>b.onclick=e=>{e.preventDefault();if(!state.pending&&!state.walletBusy&&!state.batching)navigate(b.dataset.page);});document.querySelectorAll('[data-election]').forEach(b=>b.onclick=()=>openElection(Number(b.dataset.election)));document.querySelectorAll('[data-audit]').forEach(b=>b.onclick=()=>{navigate('audit');audit(Number(b.dataset.audit));});document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{state.filter=b.dataset.filter;render();});document.querySelectorAll('[data-receipt]').forEach(b=>b.onclick=()=>download(`vote-receipt-${state.receipts[b.dataset.receipt].electionId}.json`,state.receipts[b.dataset.receipt]));
   roster.bind(app,safe,loadEligibilityList);
   for(const id of ['#connect-wallet','#organizer-connect','#receipt-connect'])listen(id,'click',wallet);
-  listen('#search','input',e=>{state.search=e.target.value;const pos=e.target.selectionStart;render();$('#search')?.focus();$('#search')?.setSelectionRange(pos,pos);});listen('#refresh','click',()=>refresh());listen('#load-more','click',()=>refresh(true));listen('#load-all','click',loadAll);listen('#organizer-load-all','click',loadAll);
+  listen('#search','input',e=>{state.search=e.target.value;const pos=e.target.selectionStart;render();$('#search')?.focus();$('#search')?.setSelectionRange(pos,pos);});listen('#retry-connection','click',safe(loadConnection));listen('#refresh','click',()=>state.contract?refresh():loadConnection());listen('#load-more','click',()=>refresh(true));listen('#load-all','click',loadAll);listen('#organizer-load-all','click',loadAll);
   listen('#vote-form','submit',safe(async()=>{const choice=Number(new FormData($('#vote-form')).get('option'));const id=state.selected.id;await transact('提交选票：'+state.selected.options[choice],s=>state.contract.connect(s).vote.populateTransaction(id,choice),'VoteCast');}));
   listen('#create-form','submit',safe(async()=>{const title=$('#title').value.trim(),description=$('#description').value.trim(),options=$('#options').value.split('\n').map(s=>s.trim()).filter(Boolean);const start=Math.floor(new Date($('#starts').value).getTime()/1000),end=Math.floor(new Date($('#ends').value).getTime()/1000);if(toUtf8Bytes(title).length>240||toUtf8Bytes(description).length>2400||options.some(s=>toUtf8Bytes(s).length>120))throw Error('标题、说明或选项超出 UTF-8 字节上限');if(options.length<2||options.length>20||new Set(options).size!==options.length)throw Error('请填写 2–20 个不重复选项');const result=await transact('创建投票草稿',s=>state.contract.connect(s).createElection.populateTransaction(title,description,options,start,end),'ElectionCreated',{validate:()=>assertElectionStart(start,'InvalidTime')});if(result){clearDraft('create-form');const e=result.events.find(e=>e.name==='ElectionCreated');await openElection(Number(e.args.electionId));}}));
   listen('#eligibility-form','submit',safe(updateEligibility));
@@ -393,15 +506,18 @@ async function deploy(){
     state.tx={label:'部署 CampusVoting 合约',status:'success',hash:receipt.hash,block:receipt.blockNumber};if(policy.maintenance)await loadConnection();toast(policy.maintenance?'测试合约已部署，当前账户为该合约管理员':'备用合约已部署并导出回执，正式系统保持不变');
   }catch(e){state.tx={...state.tx,status:state.tx?.hash&&journal.list().some(r=>r.hash===state.tx.hash&&r.status==='pending')?'pending':'failed',error:errorText(e)};toast(errorText(e),true);}finally{state.pending=false;render();}
 }
-async function request(base,path,options,token){
-  const response=await fetch(base+path,{...options,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...options.headers},signal:AbortSignal.timeout(12000)});
-  if(!response.ok){const data=await response.json().catch(()=>({}));if(response.status===401&&token&&token===state.token){state.token='';roster.reset();render();}throw Object.assign(Error(response.status===401?'资料登录已失效，请重新签名登录':data.error||'资料服务请求失败，请检查输入或稍后重试'),{status:response.status});}return response.json();
-}
-async function api(path,options={},token=state.token){
-  const entries=apiEntries(),preferred=baseOf(),ordered=[preferred,...entries.filter(entry=>entry!==preferred)];
-  let failure;
-  for(const base of ordered){try{return await request(base,path,options,token);}catch(error){if(error.status)throw error;failure=error;}}
-  throw failure||Error('资料服务请求失败，请检查网络后重试');
+async function api(path, options = {}, token = state.token) {
+  try {
+    return await requestProfile([baseOf(), ...apiEntries()], path, options, token);
+  } catch (error) {
+    if (error.status === 401 && token && token === state.token) {
+      state.token = '';
+      state.profileName = '';
+      roster.reset();
+      render();
+    }
+    throw error;
+  }
 }
 async function revokeProfileSession(token,base=''){
   try{const result=await fetch(base+'/api/session',{method:'DELETE',headers:{Authorization:'Bearer '+token},keepalive:true,signal:AbortSignal.timeout(5000)});return result.ok||result.status===401;}catch{return false;}

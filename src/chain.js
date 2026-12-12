@@ -1,3 +1,4 @@
+import { readHistory, clearHistory } from './event-history.js';
 import { AbiCoder, Contract, EventLog, JsonRpcProvider, Log, getAddress, keccak256, toUtf8Bytes } from 'ethers';
 import {NETWORKS,checkNetwork,validateRpc} from './networks.js';
 import {ManagedRpcProvider} from './rpc-provider.js';
@@ -24,18 +25,42 @@ export async function readElection(contract,id,blockTag){
   const [e,r,phase]=await Promise.all([contract.getElection(id,opts),contract.getResults(id,opts),contract.getPhase(id,opts)]);
   return {id:Number(id),organizer:e.organizer,title:e.title,description:e.description,descriptionHash:e.descriptionHash,startsAt:Number(e.startsAt),endsAt:Number(e.endsAt),published:e.published,eligibleCount:Number(e.eligibleCount),totalVotes:Number(e.totalVotes),options:[...r[0]],counts:r[1].map(Number),phase:Number(phase)};
 }
-export async function readElectionPage(contract,provider,{previous=0,pageSize=24,snapshot,count}={}){
+// List views need one metadata call per election. Details and audits still
+// read the full ballot and the phase reported by the contract.
+async function readSummary(contract, id, blockTag, timestamp) {
+  const e = await contract.getElection(id, {blockTag});
+  const startsAt = Number(e.startsAt);
+  const endsAt = Number(e.endsAt);
+  let phase = 0;
+  if (e.published) phase = timestamp < startsAt ? 1 : timestamp < endsAt ? 2 : 3;
+  return {
+    id, organizer: e.organizer, title: e.title, description: e.description,
+    published: e.published, startsAt, endsAt, phase,
+    eligibleCount: Number(e.eligibleCount), totalVotes: Number(e.totalVotes)
+  };
+}
+
+export async function readElectionPage(contract,provider,{previous=0,pageSize=24,snapshot,count,summary=false}={}){
   const blockTag=snapshot??Number(BigInt(await provider.send('eth_blockNumber',[])));
   const total=count??Number(await contract.electionCount({blockTag}));
   const upto=Math.min(total,previous+pageSize),entries=[];
-  for(let offset=previous;offset<upto;offset++)entries.push(await readElection(contract,total-offset,blockTag));
+  const timestamp = summary && upto > previous ? (await provider.getBlock(blockTag))?.timestamp : null;
+  for (let offset = previous; offset < upto; offset++) {
+    const id = total - offset;
+    entries.push(Number.isSafeInteger(timestamp)
+      ? await readSummary(contract, id, blockTag, timestamp)
+      : await readElection(contract, id, blockTag));
+  }
   return {snapshot:blockTag,count:total,loaded:upto,entries};
 }
 export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=>{},{signal}={}){
   signal?.throwIfAborted();
-  const all=[];
   const provider=contract.runner?.provider||contract.runner;
-  const fisco=provider?.getNetwork&&(await provider.getNetwork()).chainId===20200n;
+  const chainId = (await provider?.getNetwork?.())?.chainId;
+  const fisco = chainId === 20200n;
+  // Sparse public histories can span millions of blocks. Learn a smaller
+  // window when the endpoint rejects a large range, without retrying it on every page.
+  let windowSize = chainId === 71n ? 64000 : 2000;
   const topics=fisco?await filter.getTopicFilter():null;
   const address=fisco?await contract.getAddress():null;
   const matchesTopics=actual=>topics.every((wanted,i)=>wanted==null||(Array.isArray(wanted)?wanted:[wanted]).some(t=>t.toLowerCase()===actual[i]?.toLowerCase()));
@@ -77,29 +102,42 @@ export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=
     }
     // Split only a range/result-size rejection. An outage or rate limit must not fan out into thousands of RPC calls.
     const rangeRejected=/block range|range (?:is )?too (?:large|wide)|too many (?:results|logs)|response size|query returned more than|result set.{0,60}too large|limited to .{0,40}blocks|maximum .{0,40}block range/i.test(detail);
-    if(a===b||!rangeRejected)throw e;const mid=Math.floor((a+b)/2);return [...await chunk(a,mid),...await chunk(mid+1,b)];
+    if (a === b || !rangeRejected) throw e;
+    const mid = Math.floor((a+b)/2);
+    windowSize = Math.min(windowSize, Math.max(2000, mid - a + 1));
+    return [...await chunk(a, mid), ...await chunk(mid+1, b)];
   }}
-  for(let from=fromBlock;from<=toBlock;from+=2000){
-    const end=Math.min(from+1999,toBlock);
-    const logs=await chunk(from,end);
-    signal?.throwIfAborted();
-    all.push(...logs);
-    onProgress(end,toBlock);
+  async function scan(start) {
+    const all = [];
+    while (start <= toBlock) {
+      const end = Math.min(start + windowSize - 1, toBlock);
+      const logs = await chunk(start, end);
+      signal?.throwIfAborted();
+      for (const log of logs) all.push(log);
+      onProgress(end, toBlock);
+      start = end + 1;
+    }
+    return all.sort((a,b) => a.blockNumber - b.blockNumber || a.index - b.index);
   }
-  return all.sort((a,b)=>a.blockNumber-b.blockNumber||a.index-b.index);
+  // BCOS uses its native exact-block reads. The public RPC cache is separate.
+  if (fisco) return scan(fromBlock);
+  return readHistory(contract, filter, fromBlock, toBlock, scan, onProgress, signal);
 }
-export async function readEligibility(contract,provider,id,{signal}={}){
+export async function readEligibility(contract,provider,id,{signal,onProgress}={}){
   signal?.throwIfAborted();
   const snapshot=Number(BigInt(await provider.send('eth_blockNumber',[])));
   signal?.throwIfAborted();
   const from=Number(await contract.deploymentBlock({blockTag:snapshot}));
-  const logs=await queryLogs(contract,contract.filters.EligibilityChanged(id),from,snapshot,undefined,{signal});
+  const logs=await queryLogs(contract,contract.filters.EligibilityChanged(id),from,snapshot,onProgress,{signal});
   const members=new Map();
   for(const log of logs)members.set(log.args.voter.toLowerCase(),{address:log.args.voter,allowed:log.args.allowed});
   const addresses=[...members.values()].filter(x=>x.allowed).map(x=>x.address).sort();
   const election=await contract.getElection(id,{blockTag:snapshot});
   signal?.throwIfAborted();
-  if(addresses.length!==Number(election.eligibleCount))throw Error('资格事件与链上人数不一致，请重新读取');
+  if (addresses.length !== Number(election.eligibleCount)) {
+    clearHistory(contract);
+    throw Error('资格事件与链上人数不一致，请重新读取');
+  }
   return {snapshot,addresses};
 }
 export async function auditElection(contract,provider,id,onProgress){
@@ -122,6 +160,7 @@ export async function auditElection(contract,provider,id,onProgress){
   // Re-read by RPC to avoid the provider cache masking a reorganisation.
   const again=await provider.send('eth_getBlockByNumber',['0x'+blockNumber.toString(16),false]);
   if(again?.hash!==block.hash)throw Error('核验期间发生区块重组，请重试');
+  if (errors.length) clearHistory(contract);
   return {ok:errors.length===0,errors,electionId:id,snapshotBlock:blockNumber,snapshotHash:block.hash,chainTotal:e.totalVotes,eventTotal:logs.length,uniqueVoters:seen.size,counts,options:e.options,logs:logs.map(l=>({voter:l.args.voter,optionId:Number(l.args.optionId),timestamp:Number(l.args.timestamp),transactionHash:l.transactionHash,blockNumber:l.blockNumber,logIndex:l.index}))};
 }
 export const ERROR_ZH={UnknownElection:'活动不存在',NotCreator:'只有该活动的组织方可以操作',NotAdmin:'只有平台管理员可以授权',NotOrganizer:'当前钱包尚未获得组织方权限',RulesFrozen:'活动已发布，资格名单已锁定',AlreadyVoted:'该钱包在本场活动中已经投过票',NotEligible:'当前钱包不在本场活动的资格名单中',VotingClosed:'当前不在投票时间内',NotPublished:'活动尚未发布',StartPassed:'开始时间已过，请重新创建活动',NoVoters:'请先添加至少一名有资格的投票者',AlreadyPublished:'活动已经发布',InvalidTime:'开始时间须晚于链上当前时间，结束时间须晚于开始时间',InvalidOption:'选项编号无效',DuplicateOption:'选项名称不能重复',InvalidDescription:'说明须为 1–2400 个 UTF-8 字节',InvalidBatch:'每次可添加 1–150 个地址',ZeroAddress:'不能使用零地址',InvalidTitle:'标题须为 1–240 个 UTF-8 字节',InvalidOptions:'请填写 2–20 个选项',InvalidOptionName:'选项须为 1–120 个 UTF-8 字节',AdminRequired:'不能取消管理员自身的组织方权限'};
