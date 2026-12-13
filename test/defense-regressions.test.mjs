@@ -1,9 +1,49 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {requestProfile} from '../src/profile-api.js';
-import {queryLogs, readElectionPage} from '../src/chain.js';
+import {queryLogs, readElectionPage, readEligibility} from '../src/chain.js';
+import {FormDrafts} from '../src/ui-state.js';
 
 const endpoints = ['', 'https://fallback.example'];
+
+test('核验页重绘时旧表单不能覆盖本次核验编号', () => {
+  const drafts = new FormDrafts();
+  const input = {id:'audit-id',type:'number',value:'1'};
+  const form = {id:'audit-form',querySelectorAll:()=>[input]};
+  const root = {querySelectorAll:()=>[form]};
+  drafts.capture(root,'audit:2');
+  input.value = '2';
+  drafts.restore(root,'audit:2');
+  assert.equal(input.value,'2');
+});
+
+test('资格名单随活动快照读取，同人数换人后补读新增事件', async () => {
+  const provider = {
+    getNetwork: async () => ({chainId:71n}),
+    send: async (method,[tag]) => {
+      assert.equal(method,'eth_getBlockByNumber');
+      return {hash:'hash-'+tag};
+    }
+  };
+  const ranges = [];
+  const events = [
+    {blockNumber:1,index:0,args:{voter:'A',allowed:true}},
+    {blockNumber:2,index:0,args:{voter:'A',allowed:false}},
+    {blockNumber:3,index:0,args:{voter:'B',allowed:true}}
+  ];
+  const contract = {
+    runner:provider, deploymentBlock:async()=>1,
+    filters:{EligibilityChanged:id=>({getTopicFilter:async()=>['eligibility',id]})},
+    queryFilter:async (_,from,to)=>{
+      ranges.push([from,to]);
+      return events.filter(e=>e.blockNumber>=from&&e.blockNumber<=to);
+    },
+    getElection:async (_, {blockTag})=>({eligibleCount:blockTag===2?0:1})
+  };
+  assert.deepEqual(await readEligibility(contract,provider,1,{blockTag:1}),{snapshot:1,addresses:['A']});
+  assert.deepEqual(await readEligibility(contract,provider,1,{blockTag:3}),{snapshot:3,addresses:['B']});
+  assert.deepEqual(ranges,[[1,1],[2,3]]);
+});
 
 test('写请求响应丢失时，提示核对且不会向备用入口重发', async () => {
   for (const method of ['POST', 'PUT', 'DELETE']) {

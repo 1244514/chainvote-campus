@@ -123,9 +123,9 @@ export async function queryLogs(contract,filter,fromBlock,toBlock,onProgress=()=
   if (fisco) return scan(fromBlock);
   return readHistory(contract, filter, fromBlock, toBlock, scan, onProgress, signal);
 }
-export async function readEligibility(contract,provider,id,{signal,onProgress}={}){
+export async function readEligibility(contract,provider,id,{signal,onProgress,blockTag}={}){
   signal?.throwIfAborted();
-  const snapshot=Number(BigInt(await provider.send('eth_blockNumber',[])));
+  const snapshot=blockTag??Number(BigInt(await provider.send('eth_blockNumber',[])));
   signal?.throwIfAborted();
   const from=Number(await contract.deploymentBlock({blockTag:snapshot}));
   const logs=await queryLogs(contract,contract.filters.EligibilityChanged(id),from,snapshot,onProgress,{signal});

@@ -1,5 +1,5 @@
 // Only non-secret working forms are retained, in memory, across UI redraws.
-const forms=new Set(['create-form','vote-form','eligibility-form','settings-form','grant-form','audit-form','profile-form']);
+const forms=new Set(['create-form','vote-form','eligibility-form','settings-form','grant-form','profile-form']);
 export class FormDrafts {
   constructor(){this.values=new Map();}
   key(form,context){return `${context}:${form}`;}

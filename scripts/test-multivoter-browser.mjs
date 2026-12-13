@@ -281,7 +281,32 @@ try {
   const registration = await readEligibility(contract,provider,electionId);
   assert.deepEqual(new Set(registration.addresses.map(s=>s.toLowerCase())),new Set(eligible.map(w=>w.address.toLowerCase())));
   pass('实际撤销 1 个地址，链上剩余 6 个资格', registration);
+  await manager.getByText(/合资格地址 6 个 · 区块/).waitFor();
   await manager.locator('.roster-table').screenshot({path:path.join(output,'01-roster.png')});
+
+  // A second client changes the list while the first is reviewing publication.
+  const replaceMember = async (remove, add) => {
+    for (const [person, allowed] of [[remove,false],[add,true]]) {
+      const tx = await contract.connect(organizer).setEligibility(electionId,[person.address],allowed);
+      await record('另一客户端修改资格',tx.hash);
+    }
+  };
+  const list = manager.locator('pre.prewrap');
+  await list.filter({hasText:abstainer.address}).waitFor();
+  await manager.locator('#publish').click();
+  await manager.locator('dialog.sign-dialog').waitFor();
+  await replaceMember(abstainer,outsider);
+  await sign(manager,'发布活动并锁定规则');
+  await manager.locator('.transaction-panel').filter({hasText:'资格名单已变化'}).waitFor();
+  assert.equal((await readElection(contract,electionId)).published,false);
+  await list.filter({hasText:outsider.address}).waitFor();
+  assert(!(await list.innerText()).includes(abstainer.address));
+  pass('签名确认期间等人数换人，网页中止发布并显示新名单');
+  await replaceMember(outsider,abstainer);
+  await manager.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await list.filter({hasText:abstainer.address}).waitFor();
+  assert(!(await list.innerText()).includes(outsider.address));
+  pass('后台刷新同步等人数替换后的资格名单');
 
   await rejection('草稿阶段拒绝投票','NotPublished',()=>contract.connect(voter[0]).vote.staticCall(electionId,0));
   await captureEvent('ElectionPublished',organizer.address,async()=>{
@@ -416,6 +441,40 @@ try {
   await save('audit-rpc.json',rpcAudit);
   await observer.screenshot({path:path.join(output,'03-public-audit.png'),fullPage:true});
   pass('未登录浏览器与独立 RPC 在同一快照复算为 3、2、0', {snapshotBlock:rpcAudit.snapshotBlock,snapshotHash:rpcAudit.snapshotHash,counts});
+  // Create enough drafts to cross the 24-item page boundary.
+  for(let id=2;id<=25;id++){
+    const tx=await contract.connect(organizer).createElection('分页测试 '+id,'测试',['甲','乙'],created.endsAt+3600,created.endsAt+7200);
+    await record('创建分页测试草稿',tx.hash);
+  }
+  await observer.locator('nav [data-page=home]').click();
+  await observer.locator('#refresh').click();
+  await observer.locator('#load-all').waitFor();
+  assert.equal(await observer.locator('[data-election]').count(),24);
+  // Issue both actions in one browser task, before the first RPC can complete.
+  await observer.evaluate(()=>{
+    document.dispatchEvent(new Event('visibilitychange'));
+    document.querySelector('#load-all').click();
+  });
+  await observer.locator('[data-election="1"]').waitFor();
+  const ids=await observer.locator('[data-election]').evaluateAll(elements=>elements.map(el=>Number(el.dataset.election)));
+  assert.deepEqual(ids,Array.from({length:25},(_,i)=>25-i));
+  pass('后台刷新并发加载全部，跨页活动无遗漏、无重复');
+  await observer.locator('[data-election="2"]').click();
+  await observer.locator('[data-audit="2"]').click();
+  await observer.locator('#download-audit').waitFor();
+  assert.equal(await observer.locator('#audit-id').inputValue(),'2');
+  assert.equal((await download(observer,'#download-audit','audit-second.json')).electionId,2);
+  pass('连续核验不同活动，输入框和下载报告编号一致');
+
+  await observer.route(rpc,route=>route.fulfill({json:{jsonrpc:'2.0',id:route.request().postDataJSON().id,result:'0x1'}}));
+  await observer.reload();
+  await observer.locator('#retry-connection').waitFor();
+  await observer.locator('nav [data-page=help]').click();
+  await observer.locator('nav [data-page=home]').click();
+  await observer.unroute(rpc);
+  await observer.locator('#retry-connection').click();
+  await observer.locator('[data-election="25"]').waitFor();
+  pass('连接失败后切换页面，返回广场可以重新连接');
   report.final = { eligible:6,voted:5,abstained:1,counts,snapshotBlock:rpcAudit.snapshotBlock,snapshotHash:rpcAudit.snapshotHash };
   report.status = 'passed';
 } catch (error) {
