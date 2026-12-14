@@ -34,6 +34,13 @@ export async function broadcastTracked(signer,request,meta,journal,onRecorded=()
   return withBroadcastLock(async()=>{
     const account=await signer.getAddress(),chainId=meta.chainId;
     if(journal.forNetwork(chainId).some(r=>r.status==='pending'&&r.account?.toLowerCase()===account.toLowerCase()))throw Error('此账户还有待确认交易，请先查询回执，确认后再提交新操作');
+    if(signer.sendWalletTransaction){
+      const hash=await signer.sendWalletTransaction(request);
+      onRecorded(hash);
+      try{journal.save({...meta,account,hash,status:'pending',createdAt:new Date().toISOString()});}
+      catch{throw Error('钱包已发送交易，本机保存失败。请保留交易哈希并查询回执，不要重复提交：'+hash);}
+      return {hash};
+    }
     // A caller may have obtained its nonce before another tab submitted.
     const nonce=signer.provider.getTransactionCount?await signer.provider.getTransactionCount(account,'pending'):request.nonce;
     const raw=await signer.signTransaction(await signer.populateTransaction({...request,nonce})),hash=keccak256(raw);

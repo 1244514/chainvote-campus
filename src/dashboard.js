@@ -1,6 +1,6 @@
 const filters = [['all','全部'], ['2','进行中'], ['1','待开始'], ['3','已结束'], ['0','草稿']];
 
-export function dashboardView(state, {heading, empty, card, icon, esc, canCreate}) {
+export function dashboardView(state, {heading, empty, card, icon, esc, canCreate, signup}) {
   const {elections, loaded, count, snapshot, loading, scanning, filter, search} = state;
   const active = elections.filter(e => e.phase === 2).length;
   const ended = elections.filter(e => e.phase === 3).length;
@@ -11,6 +11,7 @@ export function dashboardView(state, {heading, empty, card, icon, esc, canCreate
     e.title.toLowerCase().includes(search.trim().toLowerCase())
   );
   const create = canCreate ? `<button class="btn" data-page="organizer">${icon('plus')}创建投票</button>` : '';
+  const actions=signup?`<div class="row"><button class="btn ${canCreate?'secondary':''}" data-page="signup">${icon('users')}${esc(signup)}</button>${create}</div>`:create;
   const paging = loaded < count;
   let content;
   if (!state.contract) {
@@ -28,7 +29,7 @@ export function dashboardView(state, {heading, empty, card, icon, esc, canCreate
       : empty('暂无投票活动', '组织方创建活动后，这里将显示投票详情。');
   }
 
-  return `${heading('投票广场', '查看活动、参与投票或核对链上计票结果。', create)}
+  return `${heading('投票广场', '查看活动、参与投票或核对链上计票结果。', actions)}
     <section class="stats overview" aria-label="链上数据概览">
       ${stats.map(([label, value]) => `<div class="stat">
         <div class="stat-top">${label}</div>

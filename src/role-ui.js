@@ -1,15 +1,16 @@
 import {ballotAccess} from './access.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export function navigationItems(access,maintenance=false){
+export function navigationItems(access,maintenance=false,demo=false,signup=false){
   const items=[['home','grid','投票广场']];
+  if(signup)items.push(['signup','users',access.admin?'预报名审核':'自助报名']);
   if(access.authenticated)items.push(['participation','ballot','我的参与'],['receipts','ballot','我的选票']);
-  items.push(['wallet','wallet','我的账户']);
+  items.push(['wallet','wallet',signup&&!access.authenticated?'登录 / 注册':'我的账户']);
   if(access.canManage)items.push(['organizer','users',access.organizer?'组织方工作台':'我的活动管理']);
-  if(access.canManage)items.push(['roster','users','人员名册']);
+  if(!demo&&access.canManage)items.push(['roster','users','人员名册']);
   if(access.admin)items.push(['admin','shield','管理员中心']);
   items.push(['audit','shield','公开核验'],['settings','settings','系统信息']);
-  if(access.admin||maintenance)items.push(['maintenance','settings',maintenance?'开发维护环境':'系统维护']);
+  if(!demo&&(access.admin||maintenance))items.push(['maintenance','settings',maintenance?'开发维护环境':'系统维护']);
   items.push(['help','book','使用指南']);return items;
 }
 
@@ -18,7 +19,7 @@ export function canVisit(page,access,maintenance=false){
   if(page==='admin')return access.admin;
   if(page==='maintenance')return maintenance||access.admin;
   if(['participation','organizer'].includes(page))return access.authenticated;
-  return ['home','wallet','receipts','detail','audit','settings','help'].includes(page);
+  return ['home','signup','wallet','receipts','detail','audit','settings','help'].includes(page);
 }
 
 export function adminMarkup({access,pending,lookup,history,historyBusy},{heading,txPanel,txLink}){
@@ -27,12 +28,12 @@ export function adminMarkup({access,pending,lookup,history,historyBusy},{heading
   <section class="panel"><h2>组织方权限管理</h2><p class="muted">系统管理员可以授权其他账户创建活动。撤销后不能新建活动；原创建者仍可管理自己的未发布草稿。管理员不能改动他人的名单、已发布规则或选票。</p>
   <form id="grant-form"><div class="field"><label for="organizer-address">组织方钱包地址</label><input id="organizer-address" placeholder="0x…" required/></div><div class="row"><button class="btn secondary" ${pending?'disabled':''}>授予组织方权限</button><button type="button" class="btn ghost danger-btn" id="revoke" ${pending?'disabled':''}>撤销组织方权限</button><button type="button" class="btn ghost" id="organizer-lookup" ${pending?'disabled':''}>查询当前权限</button></div></form>
   <p id="organizer-status" role="status" class="muted">${lookup?`${esc(lookup.address)}：${lookup.allowed?'已获得组织方权限':'没有组织方权限'}`:'输入公开钱包地址，可以先查询再授权。'}</p></section>
-  <section class="panel"><div class="row spread"><h2>链上授权记录</h2><button class="btn secondary" id="load-role-history" ${pending||historyBusy?'disabled':''}>${historyBusy?'正在读取授权记录…':'读取授权记录'}</button></div><p class="muted">记录来自正式合约的授权事件，展示最近50条。</p>${history?`<div class="table-wrap"><table><thead><tr><th>账户</th><th>操作</th><th>区块</th><th>交易</th></tr></thead><tbody>${history.slice(-50).reverse().map(r=>`<tr><td class="mono">${esc(r.address)}</td><td>${r.allowed?'授予组织方':'撤销组织方'}</td><td>#${r.block}</td><td>${txLink(r.hash)}</td></tr>`).join('')}</tbody></table></div>`:''}</section>`;
+  <section class="panel"><div class="row spread"><h2>链上授权记录</h2><button class="btn secondary" id="load-role-history" ${pending||historyBusy?'disabled':''}>${historyBusy?'正在读取授权记录…':'读取授权记录'}</button></div><p class="muted">记录来自当前合约的授权事件，展示最近50条。</p>${history?`<div class="table-wrap"><table><thead><tr><th>账户</th><th>操作</th><th>区块</th><th>交易</th></tr></thead><tbody>${history.slice(-50).reverse().map(r=>`<tr><td class="mono">${esc(r.address)}</td><td>${r.allowed?'授予组织方':'撤销组织方'}</td><td>#${r.block}</td><td>${txLink(r.hash)}</td></tr>`).join('')}</tbody></table></div>`:''}</section>`;
 }
 
-export function systemMarkup({config,network,connected,maintenance},{heading}){
-  return `${heading(maintenance?'当前测试系统':'正式投票系统','此处可以核对系统身份。投票资格、规则和票数以链上记录为准。')}
-  <section class="panel"><h2>系统身份</h2><dl class="definition"><dt>系统状态</dt><dd>${maintenance?'独立开发维护环境':'固定正式系统'}</dd><dt>网络</dt><dd>${esc(network.name)}</dd><dt>网络 ID</dt><dd>${network.chainId}</dd><dt>合约地址</dt><dd class="mono">${esc(config.address||'尚未配置')}</dd><dt>公开读取节点</dt><dd class="mono">${esc(config.rpc)}</dd><dt>连接校验</dt><dd>${connected?'运行字节码已校验':'正在连接或连接暂不可用'}</dd></dl><p class="muted">${maintenance?'维护环境可以测试其他合约，不改变已发布的正式系统。':'正式站只读取这一份指定合约。其他人部署的合约不会出现在本系统。分享链接和旧浏览器配置不能替换正式合约。'}</p><div class="row"><button id="share-system" class="btn secondary">复制系统链接</button><button id="refresh" class="btn ghost">重新读取链上数据</button></div></section>
+export function systemMarkup({config,network,connected,maintenance,demo},{heading}){
+  return `${heading(demo?'本机演示系统':maintenance?'当前测试系统':'正式投票系统','此处可以核对系统身份。投票资格、规则和票数以链上记录为准。')}
+  <section class="panel"><h2>系统身份</h2><dl class="definition"><dt>系统状态</dt><dd>${demo?'本机隔离演示':maintenance?'独立开发维护环境':'固定正式系统'}</dd><dt>网络</dt><dd>${esc(network.name)}</dd><dt>网络 ID</dt><dd>${network.chainId}</dd><dt>合约地址</dt><dd class="mono">${esc(config.address||'尚未配置')}</dd><dt>公开读取节点</dt><dd class="mono">${esc(config.rpc)}</dd><dt>连接校验</dt><dd>${connected?'运行字节码已校验':'正在连接或连接暂不可用'}</dd></dl><p class="muted">${demo?'所有活动和账户仅在当前进程中有效，重启演示后重置。':maintenance?'维护环境可以测试其他合约，不改变已发布的正式系统。':'正式站只读取这一份指定合约。其他人部署的合约不会出现在本系统。分享链接和旧浏览器配置不能替换正式合约。'}</p><div class="row"><button id="share-system" class="btn secondary">复制系统链接</button><button id="refresh" class="btn ghost">重新读取链上数据</button></div></section>
   <section class="panel"><h2>权限规则</h2><p class="muted">管理员管理组织方；组织方管理自己活动的资格名单并发布。每个账户的投票资格按活动分别确定。活动发布后名单冻结，管理员也不能改票。</p><p class="muted">本版本是公开投票，地址和选择可被任何人核验。不同身份的功能界面不会把公开链上数据变为保密数据。</p></section>`;
 }
 

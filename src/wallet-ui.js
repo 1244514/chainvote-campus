@@ -1,9 +1,28 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function walletMarkup({info,unlocked,busy,progress,balance,network,local,currency='联盟链配额',faucet='',official=false,profileHtml=''}){
+export function connectedWalletMarkup({address,busy,balance,network,demo,profileHtml}){
+  const disabled=busy?'disabled':'';
+  return `<section class="panel"><div class="row spread"><h2>${demo?'演示账户':'浏览器钱包'}</h2><span class="badge active">已连接</span></div>
+    <p class="muted">${demo?'选择上方身份即可切换测试地址。所有演示地址均由本机测试节点管理。':'交易由钱包确认并发送。本站不保存扩展钱包的私钥。切换账户或网络后请重新连接。'}</p>
+    <dl class="definition"><dt>账户地址</dt><dd class="mono">${esc(address)}</dd><dt>当前网络</dt><dd>${esc(network.name)} · ${network.chainId}</dd>
+    <dt>测试币余额</dt><dd id="wallet-balance">${balance==null?'正在读取':esc(balance)+' '+esc(network.currency)}</dd></dl>
+    <div class="row wallet-actions"><button class="btn secondary" id="copy-account" ${disabled}>复制地址</button>
+    <button class="btn secondary" id="wallet-balance-refresh" ${disabled}>刷新余额</button>
+    ${demo?'':`<a class="btn secondary" href="${esc(network.faucet)}" target="_blank" rel="noopener noreferrer">领取测试 CFX</a>
+    <button class="btn ghost" id="disconnect-browser" ${disabled}>断开当前连接</button>`}</div></section>
+    ${demo?`<section class="panel"><h2>可用演示地址</h2><dl class="definition">${demo.members.map(m=>`<dt>${esc(m.label)}</dt><dd class="mono">${esc(m.address)}</dd>`).join('')}</dl></section>`:profileHtml}`;
+}
+
+export function browserConnectMarkup({busy,connecting,unlocked}){
+  return `<section class="panel wallet-connect"><div><h2>连接浏览器钱包</h2>
+    <p>使用 MetaMask 等兼容钱包，在 Conflux eSpace 测试网确认交易。${unlocked?'连接成功后将锁定网页账户。':'无需导入私钥或助记词。'}</p></div>
+    <button id="connect-browser" class="btn" ${busy?'disabled':''}>${connecting?'等待钱包确认…':'连接浏览器钱包'}</button></section>`;
+}
+
+export function walletMarkup({info,unlocked,busy,connecting,progress,balance,network,local,currency='联盟链配额',faucet='',official=false,profileHtml=''}){
   const a=info.active,disabled=busy?'disabled':'';
   return `<div class="page-head"><div><h1>我的网页账户</h1><p class="subtitle">创建、解锁与签名均在本机浏览器完成，无需安装钱包扩展。</p></div>${unlocked?'<span class="badge active">账户已解锁</span>':a?'<span class="badge">账户已锁定</span>':'<span class="badge">尚未创建或导入账户</span>'}</div>
   ${info.error?`<p class="error-text">${esc(info.error)}。原有数据未被覆盖。</p>`:''}
-  ${busy?`<div class="transaction-panel" role="status" id="wallet-progress">正在加密或解密账户，请稍候… ${progress}%</div>`:''}
+  ${busy&&!connecting?`<div class="transaction-panel" role="status" id="wallet-progress">正在加密或解密账户，请稍候… ${progress}%</div>`:''}
   <div class="details-grid"><section>
   ${a?`<div class="panel"><h2>当前账户</h2><div class="field"><label for="wallet-select">切换本机账户</label><select id="wallet-select" ${disabled}>${info.accounts.map(x=>`<option value="${esc(x.address)}" ${x.address===a.address?'selected':''}>${esc(x.label)} · ${esc(x.address.slice(0,8))}…${esc(x.address.slice(-4))}</option>`).join('')}</select><small>切换账户会立即锁定，需使用对应密码重新解锁。</small></div><dl class="definition"><dt>账户地址</dt><dd class="mono">${esc(a.address)}</dd><dt>当前网络</dt><dd>${esc(network)}</dd><dt>${faucet?'测试币余额':'联盟链执行配额'}</dt><dd id="wallet-balance">${balance==null?'正在读取或尚未读取':esc(balance)+' '+esc(currency)}</dd></dl><div class="row" style="margin-top:18px"><button class="btn small secondary" id="copy-account" ${disabled}>复制地址</button><button class="btn small secondary" id="wallet-balance-refresh" ${disabled}>刷新余额</button>${unlocked?`<button class="btn small ghost" id="lock-account" ${disabled}>立即锁定</button>`:''}</div>
   ${!unlocked?`<form id="unlock-form" style="margin-top:22px"><div class="field"><label for="unlock-password">解锁密码</label><input id="unlock-password" type="password" autocomplete="current-password" required maxlength="256" ${disabled}/></div><button class="btn" ${disabled}>解锁账户</button></form>`:'<p class="muted">账户已解锁，功能按链上身份和本场资格开放。每笔链上操作都会先显示确认窗口；闲置 10 分钟后自动锁定。</p>'}

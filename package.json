@@ -10,6 +10,7 @@
     "compile": "node scripts/compile.mjs",
     "build": "npm run compile && vite build",
     "dev": "vite --host 127.0.0.1",
+    "demo": "npm run compile && node scripts/demo.mjs",
     "dev:maintenance": "vite --mode maintenance --host 127.0.0.1",
     "build:maintenance": "npm run compile && vite build --mode maintenance --outDir test-results/maintenance-dist",
     "server": "node server/index.mjs",
@@ -35,7 +36,8 @@
     "package:pages": "npm run build && powershell.exe -NoProfile -File scripts/package-pages.ps1"
   },
   "dependencies": {
-    "ethers": "6.17.0"
+    "ethers": "6.17.0",
+    "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
     "ganache": "7.9.2",

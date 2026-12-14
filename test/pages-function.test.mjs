@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 
 const ORIGIN_OK='https://chainvote-campus-2026.pages.dev';
 const TARGET='https://chainvote-host-api.1163557278.workers.dev';
-const onRequest=(await import('../functions/api/[[path]].js')).onRequest;
+const onRequest=(await import('../workers/legacy-pages-relay.mjs')).onRequest;
 
 function upstream(){const calls=[];const impl=async input=>{const req=input instanceof Request?input:new Request(input);calls.push(req);return new Response(JSON.stringify({ok:true,echo:true}),{status:200,headers:{'Content-Type':'application/json'}});};impl.calls=calls;return impl;}
 

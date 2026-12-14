@@ -278,3 +278,79 @@ h1, h3, .option-name, .result-label, .card-desc { overflow-wrap:anywhere }
   .definition { grid-template-columns:80px minmax(0,1fr) }
   .network { white-space:normal; max-width:100% }
 }
+
+.demo-bar,.wallet-connect{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.demo-bar{padding:15px 20px;margin-bottom:24px;background:#173f36;color:#fff;border-radius:10px}
+.demo-bar strong{font-size:16px}
+.demo-bar span,.wallet-connect p{display:block;font-size:13px;color:#c6ded2;margin:5px 0 0}
+.demo-members{display:flex;gap:4px;flex-wrap:wrap;padding:4px;background:#0f332c;border-radius:8px}
+.demo-members button{padding:9px 14px;border-radius:6px;font-size:13px}
+.demo-members button:hover{background:#245d4e}
+.demo-members button[aria-pressed=true]{background:#dbefa3;color:#153f32;font-weight:600}
+.wallet-connect{background:#e8f2ed;border:1px solid #c3dbce}
+.wallet-connect h2{margin:0}
+.wallet-connect p{color:#436355;line-height:1.7}
+.wallet-actions{margin-top:18px}
+@media(min-width:1280px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){
+  .demo-bar{padding:14px;gap:12px}
+  .demo-members{width:100%}
+  .demo-members button{flex:1;padding:9px 0;font-size:12px}
+}
+
+.signup-head { display:grid; grid-template-columns:minmax(0,1fr) 196px; gap:28px; align-items:start }
+.signup-head h2 { font-size:19px; margin-bottom:10px }
+.signup-head .mono,.signup-list .mono { overflow-wrap:anywhere; color:#465e54; font-size:12px; margin:8px 0 }
+.signup-qr { display:grid; justify-items:center; gap:8px; font-size:13px; background:#f0f6ef; padding:15px; border-radius:10px }
+.signup-qr .row { font-size:12px; color:#245d4e }
+.signup-qr button:hover { text-decoration:underline }
+.signup-panel .ballot-access,#application-form { margin-top:16px }
+.signup-panel .ballot-access { line-height:1.8 }
+.signup-list article { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 0; border-top:1px solid var(--line); font-size:13px; overflow-wrap:anywhere }
+.signup-list article>div { min-width:0 }
+.signup-list { margin-top:20px }
+@media(max-width:850px) {
+  .signup-head { grid-template-columns:minmax(0,1fr); gap:18px }
+  .signup-qr { grid-template-columns:96px 1fr; gap:6px; padding:12px; align-items:center }
+  .signup-qr img { width:96px; height:96px; grid-row:span 2 }
+  .signup-qr .row { justify-content:center; gap:6px }
+}
+
+.account-entry{max-width:888px;margin:clamp(12px,5vh,60px) auto;display:grid;grid-template-columns:42% minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #163d320a}
+.account-intro{background:#163f35;color:white;padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.account-logo,.account-note{display:flex;align-items:center;gap:10px}
+.account-logo{font-weight:650;font-size:21px;letter-spacing:-.6px}
+.account-logo svg{width:29px;height:29px;color:#daef9c}
+.account-note{font-size:12px;color:#c2d8ce}
+.account-intro h1{font-size:32px;letter-spacing:1px}
+.account-intro p{margin:0;font-size:15px;line-height:1.85;color:#d7e6db}
+.account-intro .ballot-art{width:100%;height:auto;stroke:none}
+.account-side{padding:32px 48px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.account-tabs{display:flex;padding:4px;background:#f0f4ef;border-radius:9px}
+.account-tabs button{flex:1;padding:10px 6px;color:#547065;border-radius:7px;font-size:14px}
+.account-tabs [aria-pressed=true]{background:#fff;font-weight:600;color:#194938;box-shadow:0 1px 5px #183d3119}
+.account-side h2{font-size:23px;margin:22px 0}
+.account-side .field{gap:7px;margin-bottom:15px}
+.account-side .field label{font-size:14px;color:#233f35}
+.account-side .field input{font-size:16px;padding:12px;width:100%;background:#fff}
+.account-side .field input::placeholder{font-size:13px}
+.account-side .btn{width:100%;font-size:14px;min-height:45px}
+.account-side .error-text,.account-side .mono{overflow-wrap:anywhere}
+.account-help,.account-hint,.account-alt,.mobile-return{font-size:13px;line-height:1.7;color:#516b61}
+.account-help{margin:-5px 0 14px}
+.account-help summary{cursor:pointer;text-align:right;color:var(--green)}
+.account-divider{display:flex;align-items:center;color:#637b70;margin:18px 0;font-size:12px;gap:10px}
+.account-divider:before,.account-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.account-alt{margin-top:16px;padding:6px;color:#245d4e}
+.account-alt:hover{text-decoration:underline}
+.mobile-return{display:none}
+#connect-wallet{overflow-wrap:anywhere;max-width:235px}
+@media(max-width:1000px){.account-side,.account-intro{padding:26px}}
+@media(max-width:850px){
+  .account-entry{grid-template-columns:minmax(0,1fr);margin:0 auto;max-width:482px}
+  .account-intro{display:none}
+  .account-side{padding:22px}
+  .account-side h2{font-size:21px;margin:16px 0}
+  .mobile-return{display:block;margin:-6px 0 14px}
+  .account-side .field{margin-bottom:12px}
+}

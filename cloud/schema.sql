@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS profiles(address TEXT PRIMARY KEY, display_name TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS challenges(nonce TEXT PRIMARY KEY, address TEXT NOT NULL, message TEXT NOT NULL, expires_at INTEGER NOT NULL, origin TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS expiry_challenges ON challenges(expires_at);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, address TEXT NOT NULL, expires_at INTEGER NOT NULL, origin TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS expiry_sessions ON sessions(expires_at);
+CREATE TABLE IF NOT EXISTS wallet_accounts(username TEXT PRIMARY KEY, address TEXT NOT NULL UNIQUE, salt TEXT NOT NULL, verifier TEXT NOT NULL, keystore TEXT NOT NULL, created INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS roster_people(id TEXT PRIMARY KEY, owner TEXT NOT NULL, name TEXT NOT NULL, group_name TEXT NOT NULL,address TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1,updated_at INTEGER NOT NULL,UNIQUE(owner,address));
+CREATE TABLE IF NOT EXISTS applications(scope TEXT NOT NULL,election INTEGER NOT NULL,address TEXT NOT NULL,name TEXT NOT NULL,class_name TEXT NOT NULL,status TEXT NOT NULL,note TEXT NOT NULL,version TEXT NOT NULL,updated INTEGER NOT NULL,PRIMARY KEY(scope,election,address));
+CREATE INDEX IF NOT EXISTS app_history ON applications(scope,address,updated);
+CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS expiry_limits ON limits(expires);

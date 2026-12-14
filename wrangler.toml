@@ -1,0 +1,8 @@
+name = "chainvote-campus-2026"
+compatibility_date = "2026-10-30"
+pages_build_output_dir = "./releases/cloud-pages"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "chainvote-campus-prod"
+database_id = "83fed492-246f-4436-881c-c21b6b7dfe20"

@@ -1,4 +1,4 @@
 {
   "apiBase": "",
-  "apiFallbacks": ["https://chainvote-host-api.1163557278.workers.dev"]
+  "apiFallbacks": []
 }
