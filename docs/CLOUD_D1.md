@@ -12,8 +12,8 @@
 
 1. 使用 Node.js 24 和已登录的 Wrangler，确认当前账号有 Pages 和 D1 的管理权限。Windows 本机使用系统凭据管理器。不要把授权文件、SQL 导出或 SQLite 备份放进前端目录。
 2. 运行 `npm run build` 和 `npm test`。当前工作区另可运行 `node scripts/test-cloud.mjs`，使用项目工具目录内 Wrangler 配套的 Miniflare 和独立临时 D1 检查业务逻辑。这个测试会模拟链上角色。
-3. 准备一个新的空目录，仅从 `dist` 复制 `index.html`、`recovery.html`、`contract.json`、`deployment.conflux.json` 和 `assets`。核对 `dist/release-policy.json` 为 production。将审核后的发布目录作为 Wrangler 的目录参数，配置默认目录为 `releases/cloud-pages`。
-4. 在仓库根目录执行 `wrangler pages deploy releases/cloud-pages --project-name chainvote-campus-2026 --branch main`。从公网校验首页、资源哈希、健康接口、钱包登录、报名状态及非管理员权限。不要上传只有静态文件的旧压缩包。
+3. 根据[客户端构建说明](../clients/README.md)确认两个发布文件就绪。运行 `node clients/package-pages.mjs`，检查输出的新目录包含正式前端、下载页、APK、EXE、二维码、校验清单和下载响应头。保留已发布的签名安装包，避免用旧目录发布导致下载入口失效。
+4. 在仓库根目录执行 `wrangler pages deploy <新目录> --project-name chainvote-campus-2026 --branch main`。从公网校验首页、资源哈希、客户端下载、健康接口、钱包登录、报名状态及非管理员权限。不要上传只有静态文件的旧压缩包。
 
 ## 数据维护
 

@@ -1,6 +1,6 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export function accountEntry({mode,name,error,busy,progress,connecting,local,returning,icon}){
+export function accountEntry({mode,name,error,busy,progress,connecting,nativeApp,local,returning,icon}){
   const register=mode==='register',bind=mode==='bind',disabled=busy?'disabled':'';
   const title=bind?'绑定原钱包':register?'创建账号':'欢迎回来';
   return `<section class="account-entry">
@@ -36,7 +36,7 @@ export function accountEntry({mode,name,error,busy,progress,connecting,local,ret
       </form>
       ${bind?`<button class="account-alt" data-mode="legacy" ${disabled}>返回本机账户</button>`:`
       <div class="account-divider">其他登录方式</div>
-      <button class="btn secondary" id="connect-browser" ${disabled}>${icon('wallet')}${connecting?'请在钱包中确认…':'使用 MetaMask 登录'}</button>
+      ${nativeApp?'<p class="account-hint">使用 MetaMask 时，请在支持钱包的浏览器中访问原网站。</p>':`<button class="btn secondary" id="connect-browser"  ${disabled}>${icon('wallet')}${connecting?'请在钱包中确认…':'使用 MetaMask 登录'}</button>`}
       <button class="account-alt" data-mode="legacy" ${disabled}>使用原来的网页账户或导入备份</button>`}
     </div></section>`;
 }

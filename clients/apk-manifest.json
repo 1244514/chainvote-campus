@@ -1,0 +1,23 @@
+{
+  "name": "ChainVote-2.0.0-android.apk",
+  "digest": "ee621666c589c2093182219a97badd91d3f31702c6783330af5e9944a6965a94",
+  "length": 81577036,
+  "parts": [
+    {
+      "file": "android-ee621666c589c209-0.bin",
+      "size": 20971520
+    },
+    {
+      "file": "android-ee621666c589c209-1.bin",
+      "size": 20971520
+    },
+    {
+      "file": "android-ee621666c589c209-2.bin",
+      "size": 20971520
+    },
+    {
+      "file": "android-ee621666c589c209-3.bin",
+      "size": 18662476
+    }
+  ]
+}

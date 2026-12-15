@@ -1,0 +1,30 @@
+name: campus
+description: ChainVote 校园投票
+publish_to: none
+version: 2.0.0+2
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  web3dart: ^3.0.2
+  pointycastle: any
+  crypto: any
+  http: ^1.6.0
+  unorm_dart: any
+  qr_flutter: ^4.1.0
+  url_launcher: ^6.3.2
+  file_picker: ^10.3.10
+  shared_preferences: ^2.5.3
+  local_auth: ^3.0.0
+  mobile_scanner: ^7.1.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/contract.json
+    - assets/deployment.conflux.json

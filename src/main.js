@@ -132,7 +132,31 @@ const apiEntries=()=>{const all=[state.config.apiBase||'',...(state.config.apiFa
 const baseOf=()=>state.apiBase??(state.config.apiBase||'');
 const txLink=hash=>net().explorer?`<a class="mono" href="${net().explorer}/tx/${esc(hash)}" target="_blank" rel="noopener noreferrer">${esc(short(hash,12))} ${icon('external')}</a>`:`<span class="mono">${esc(short(hash,12))}</span>`;
 function toast(text,error=false){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast'+(error?' error':'');t.setAttribute('role','status');t.textContent=text;document.body.append(t);clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),9000);}
-function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,(_,v)=>typeof v==='bigint'?v.toString():v,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+const androidApp=navigator.userAgent.includes('ChainVoteAndroid/');
+const nativeApp=androidApp||navigator.userAgent.includes('ChainVoteWindows/');
+if(androidApp){
+  window.chainVoteBack=()=>{
+    const dialog=document.querySelector('dialog[open]');
+    if(dialog){dialog.close('cancel');return true;}
+    if(state.pending||state.walletBusy||state.batching)return true;
+    if(state.page==='home')return false;
+    navigate('home');return true;
+  };
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[download]');
+    if(a&&a.href.startsWith('data:image/gif;base64,')){
+      event.preventDefault();
+      window.prompt('ChainVote.Export.v1',JSON.stringify({name:a.download,data:a.href.split(',')[1]}));
+    }
+  });
+}
+function download(name,value){
+  const data=JSON.stringify(value,(_,v)=>typeof v==='bigint'?v.toString():v,2);
+  if(androidApp){
+    if(window.prompt('ChainVote.Export.v1',JSON.stringify({name,data}))!=='ok')throw Error('未保存文件，请重新导出');
+    return;
+  }
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function navigate(page){
   if(page==='wallet'&&state.page!=='wallet'&&applications.context()&&!state.wallet)signupReturn=applications.context().id;
   if(page!=='wallet'&&(!state.wallet||auth.mode==='bind'))Object.assign(auth,{mode:'login',name:'',error:''});
@@ -165,7 +189,7 @@ function selectMember(index){
   }}};
   syncWallet();
 }
-function shell(content){const names={signup:'自助报名',home:'投票广场',receipts:'我的选票',organizer:'组织方工作台',roster:'人员名册',audit:'链上核验',settings:'系统信息',maintenance:'系统维护',admin:'管理员中心',participation:'我的参与',wallet:'我的账户',help:'使用指南',detail:'投票详情'};return `<div class="layout"><aside class="sidebar"><a class="brand" href="#" data-page="home"><span class="brand-mark">${icon('ballot')}</span><span>ChainVote<small>校园投票 DApp</small></span></a><nav class="nav" aria-label="主导航">${navigationItems(currentAccess(),policy.maintenance,Boolean(demo),signupEnabled).map(([p,i,n])=>`<button data-page="${p}" class="${state.page===p?'active':''}">${icon(i)}${n}</button>`).join('')}</nav><div class="side-bottom"><div class="version"><span>CHAINVOTE</span><span>v${esc(pkg.version)}</span></div></div></aside><div class="workspace"><header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>${names[state.page]}</strong></div><div class="top-actions"><span class="identity" aria-label="当前身份">${esc(currentAccess().label)}</span><button class="network" data-page="settings"><span class="dot ${state.contract?'live':''}"></span>${esc(net().name)} ${state.contract?'已连接':state.error?'连接失败':state.config.address?'连接中':'未配置合约'}</button><button class="btn" id="connect-wallet">${icon('wallet')}${namedAccount()?esc(vault.active.label):state.wallet?esc(short(state.wallet))+(session?' · 已连接':' · 已解锁'):signupEnabled?'登录 / 注册':'连接钱包'}</button></div></header><main class="main">${demo?demoBar():''}${policy.maintenance?'<p class="environment-note">开发维护环境 · 此处的部署和配置不改变正式网站</p>':''}${state.policyWarning?`<div class="connection-banner" role="alert">${esc(state.policyWarning)}</div>`:''}${state.error?`<div class="connection-banner">${esc(state.error)}<button data-page="settings">检查配置</button></div>`:''}${journalPanel()}${content}</main><footer><span>© 2026 ChainVote · 校园电子投票</span><span>公开投票 · 每场每地址一票</span></footer></div></div>`;}
+function shell(content){const names={signup:'自助报名',home:'投票广场',receipts:'我的选票',organizer:'组织方工作台',roster:'人员名册',audit:'链上核验',settings:'系统信息',maintenance:'系统维护',admin:'管理员中心',participation:'我的参与',wallet:'我的账户',help:'使用指南',detail:'投票详情'};return `<div class="layout"><aside class="sidebar"><a class="brand" href="#" data-page="home"><span class="brand-mark">${icon('ballot')}</span><span>ChainVote<small>校园投票 DApp</small></span></a><nav class="nav" aria-label="主导航">${navigationItems(currentAccess(),policy.maintenance,Boolean(demo),signupEnabled).map(([p,i,n])=>`<button data-page="${p}" class="${state.page===p?'active':''}">${icon(i)}${n}</button>`).join('')}${signupEnabled&&!nativeApp?`<a class="download-app" href="/download/" target="_blank" rel="noopener">${icon('download')}下载客户端</a>`:''}</nav><div class="side-bottom"><div class="version"><span>CHAINVOTE</span><span>v${esc(pkg.version)}</span></div></div></aside><div class="workspace"><header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>${names[state.page]}</strong></div><div class="top-actions"><span class="identity" aria-label="当前身份">${esc(currentAccess().label)}</span><button class="network" data-page="settings"><span class="dot ${state.contract?'live':''}"></span>${esc(net().name)} ${state.contract?'已连接':state.error?'连接失败':state.config.address?'连接中':'未配置合约'}</button><button class="btn" id="connect-wallet">${icon('wallet')}${namedAccount()?esc(vault.active.label):state.wallet?esc(short(state.wallet))+(session?' · 已连接':' · 已解锁'):signupEnabled?'登录 / 注册':'连接钱包'}</button></div></header><main class="main">${demo?demoBar():''}${policy.maintenance?'<p class="environment-note">开发维护环境 · 此处的部署和配置不改变正式网站</p>':''}${state.policyWarning?`<div class="connection-banner" role="alert">${esc(state.policyWarning)}</div>`:''}${state.error?`<div class="connection-banner">${esc(state.error)}<button data-page="settings">检查配置</button></div>`:''}${journalPanel()}${content}</main><footer><span>© 2026 ChainVote · 校园电子投票</span><span>公开投票 · 每场每地址一票</span></footer></div></div>`;}
 const heading=(title,sub,action='')=>`<div class="page-head"><div><h1>${title}</h1><p class="subtitle">${sub}</p></div>${action}</div>`;
 const empty=(title,text,action='')=>`<div class="empty"><div class="empty-icon">${icon('ballot')}</div><h3>${title}</h3><p>${text}</p>${action}</div>`;
 function signupPage(){
@@ -844,9 +868,9 @@ function walletPage(){
       profile:profileHtml});
   }
   if(signupEnabled&&!session&&auth.mode!=='legacy'&&(!state.wallet||auth.mode==='bind'))
-    return accountEntry({...auth,busy,connecting,local:vaultInfo().active,returning:signupReturn!==null,icon});
+    return accountEntry({...auth,busy,connecting,nativeApp,local:vaultInfo().active,returning:signupReturn!==null,icon});
   if(session)return reminder+connectedWalletMarkup({address:session.address,busy,balance:state.balance,network:net(),demo,profileHtml})+roles;
-  const browser=net().chainId===71?browserConnectMarkup({busy,connecting,unlocked:vault.unlocked}):'';
+  const browser=net().chainId===71&&!nativeApp?browserConnectMarkup({busy,connecting,unlocked:vault.unlocked}):'';
   const legacy=signupEnabled?`<section class="row panel"><strong>本机网页账户</strong>
     ${!state.wallet?'<button class="btn secondary" data-mode="login">返回用户名登录</button>':''}
     ${vaultInfo().active?'<button class="btn" data-mode="bind">为当前钱包绑定用户名</button>':''}</section>`:'';
@@ -953,7 +977,7 @@ function bindWallet(){
     finally{state.walletBusy=false;render();await refreshBalance();}
   }));
   listen('#lock-account','click',()=>{if(state.pending||state.walletBusy)return;vault.lock();syncWallet();render();toast('账户已锁定');});
-  listen('#export-account','click',safe(async()=>{const a=vault.active;download('chainvote-wallet-'+a.address+'.json',vault.exportBackup());vault.markBackedUp();render();toast('已发起加密备份下载，请确认文件保存成功');}));
+  listen('#export-account','click',safe(async()=>{const a=vault.active;download('chainvote-wallet-'+a.address+'.json',vault.exportBackup());if(!androidApp){vault.markBackedUp();render();toast('已发起加密备份下载，请确认文件保存成功');}}));
   listen('#import-wallet-form','submit',safe(async()=>{const file=$('#wallet-backup-file').files[0];if(!file)throw Error('请选择备份文件');if(file.size>131072)throw Error('钱包备份不能超过 128 KB');const text=await file.text();await runVaultTask(()=>vault.importBackup(text));}));
   listen('#copy-account','click',safe(async()=>{await navigator.clipboard.writeText(activeAddress());toast('公开账户地址已复制');}));
   listen('#wallet-balance-refresh','click',refreshBalance);

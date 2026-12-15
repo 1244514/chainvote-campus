@@ -354,3 +354,7 @@ h1, h3, .option-name, .result-label, .card-desc { overflow-wrap:anywhere }
   .mobile-return{display:block;margin:-6px 0 14px}
   .account-side .field{margin-bottom:12px}
 }
+
+.download-app{display:flex;align-items:center;gap:12px;font-size:14px;color:#245d4e;padding:13px 15px;border-radius:8px}
+.download-app:hover{background:#eff5ef;text-decoration:none}
+@media(max-width:760px){.download-app{font-size:12px;padding:8px;gap:4px}}

@@ -1,5 +1,11 @@
 # ChainVote · 公开可核验投票系统
 
+## Android 和 Windows 客户端
+
+[客户端下载页](https://chainvote-campus-2026.pages.dev/download/) 提供 Android 9 及以上的 APK 和 Windows 10/11 x64 免安装 EXE，以及 SHA-256 校验清单。两端均为 Flutter 独立客户端，直接调用 D1 业务 API 和合约。登录、报名及投票需要联网。已绑定用户名的用户直接登录。仅保存在旧客户端的本机钱包须在升级前导出加密备份，在新版导入。MetaMask 继续使用支持扩展的外部浏览器。
+
+Windows EXE 未做 Authenticode 签名。Android 沿用 1.0 的发布签名。详见[构建说明](clients/README.md)。
+
 ## 当前公网架构 · 2026-12-14
 
 [正式站](https://chainvote-campus-2026.pages.dev/) 使用 Cloudflare Pages 和同域 Pages Functions，生产绑定 `DB` 指向 D1 数据库 `chainvote-campus-prod`。管理员电脑、旧主机 API、Cloudflare Tunnel 均已退出公网请求流程。日常使用无需启动本机服务。合约仍在 Conflux eSpace 测试网 71。
